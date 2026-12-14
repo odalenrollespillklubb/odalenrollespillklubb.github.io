@@ -1135,3 +1135,13 @@ body.mc-page {
 @media (prefers-reduced-motion: reduce) {
   .mc-page *, .mc-page *::before, .mc-page *::after { animation: none !important; transition: none !important; }
 }
+
+/* controls (14 Dec 2026): written by build_keys.py from the pack's default keybinds */
+.mc-keys-note { color: var(--muted, #b9ad98); margin: 0 0 18px; }
+.mc-keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-bottom: 34px; }
+.mc-keys-group { background: rgba(29, 24, 35, .9); border: 1px solid rgba(214, 166, 72, .22); border-radius: 3px; padding: 14px 18px 10px; }
+.mc-keys-group h4 { margin: 0 0 10px; font: 700 17px/1.3 var(--f-head); letter-spacing: .04em; color: var(--gold-hi); }
+.mc-keys-group dl { display: grid; grid-template-columns: max-content 1fr; gap: 7px 14px; margin: 0; align-items: baseline; }
+.mc-keys-group dt { margin: 0; white-space: nowrap; text-align: right; }
+.mc-keys-group dd { margin: 0; }
+@media (max-width: 520px) { .mc-keys { grid-template-columns: 1fr; } }

@@ -90,7 +90,7 @@
   $('mc-lang').addEventListener('click', function () { setLang(lang === 'nb' ? 'en' : 'nb'); });
 
   // ---------- views (hash routing) ----------
-  var ALIASES = { install: 'join', 'step-curseforge': 'join', 'step-zip': 'join', rules: 'about', features: 'about',
+  var ALIASES = { install: 'join', keys: 'join', controls: 'join', 'step-curseforge': 'join', 'step-zip': 'join', rules: 'about', features: 'about',
     skilltree: 'about', status: 'players', map: 'players' };
   var VIEWS = { gate: 1, about: 1, join: 1, players: 1, player: 1 };
   var sheetName = null;
