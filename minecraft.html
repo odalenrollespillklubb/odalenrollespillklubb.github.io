@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft-serveren &middot; Odal Rollespillklubb</title>
+<meta name="description" content="ORK sin Minecraft-server: The Dale of Ouh. En D&amp;D-kampanje i Minecraft med egne raser, klasser, terningkast, laug og bosser. Slik installerer du modpakken, og hvem som spiller.">
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/minecraft.css">
+</head>
+<body class="static-page mc-page" data-lang="nb">
+
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-link">
+      <img class="logo-img" src="assets/images/logo.png" alt="Odal Rollespillklubb">
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <a href="index.html#why">Hvorfor Bli Med Oss</a>
+      <a href="index.html#kalender">Arrangementer</a>
+      <a href="index.html#announcements">Siste nytt</a>
+      <a href="index.html#contact">Kontakt oss</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Åpne meny" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="mc-subnav" aria-label="Minecraft">
+  <div class="container mc-subnav-inner">
+    <a href="#status"><span lang="nb">Status</span><span lang="en">Status</span></a>
+    <a href="#features"><span lang="nb">Funksjoner</span><span lang="en">Features</span></a>
+    <a href="#skilltree"><span lang="nb">Ferdighetstre</span><span lang="en">Skill tree</span></a>
+    <a href="#install"><span lang="nb">Installer</span><span lang="en">Install</span></a>
+    <a href="#players"><span lang="nb">Spillere</span><span lang="en">Players</span></a>
+    <a href="#map" id="map-link" hidden><span lang="nb">Kart</span><span lang="en">Map</span></a>
+    <a href="#rules"><span lang="nb">Regler</span><span lang="en">Rules</span></a>
+    <button class="mc-lang" id="mc-lang" type="button" aria-label="Language / Språk">
+      <span lang="nb">English</span><span lang="en">Norsk</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===================== HERO + STATUS ===================== -->
+  <section class="mc-hero" id="status">
+    <div class="container mc-hero-inner">
+      <div class="mc-hero-text">
+        <p class="mc-kicker">Minecraft &middot; 1.21.1 &middot; NeoForge</p>
+        <h1 class="section-heading">The Dale of Ouh</h1>
+        <span class="wavy wavy--md" aria-hidden="true"></span>
+        <p lang="nb">
+          Klubbens egen Minecraft-server: en D&amp;D-kampanje i Minecraft. Velg rase og klasse, kast terninger,
+          ta oppdrag for laugene i Låvendell, og dra ut i en verden der mørket blir sterkere jo lenger du går fra varmen.
+          Bedre sammen, men mulig alene. Rollespill er valgfritt.
+        </p>
+        <p lang="en">
+          The club's own Minecraft server: a D&amp;D campaign in Minecraft. Pick a race and a class, roll dice, take
+          contracts from the guilds of Låvendell, and head out into a world where the darkness grows stronger the further
+          you go from the warmth. Better together, but possible alone. Roleplay is optional.
+        </p>
+        <div class="mc-address">
+          <span class="mc-address-label"><span lang="nb">Serveradresse</span><span lang="en">Server address</span></span>
+          <code id="mc-address">odalrollespill.no</code>
+          <button type="button" class="btn-pill mc-copy" id="mc-copy" data-copy="odalrollespill.no">
+            <span lang="nb">Kopier</span><span lang="en">Copy</span>
+          </button>
+        </div>
+        <p class="mc-small" lang="nb">Serveren har hviteliste: si fra på Discord med Minecraft-navnet ditt før du kobler til første gang.</p>
+        <p class="mc-small" lang="en">The server has a whitelist: tell us your Minecraft name on Discord before you join the first time.</p>
+        <div class="mc-buttons">
+          <a class="btn-pill" href="#install"><span lang="nb">Slik installerer du</span><span lang="en">How to install</span></a>
+          <a class="btn-pill btn-pill--ghost" href="index.html#contact"><span lang="nb">Spør oss</span><span lang="en">Ask us</span></a>
+        </div>
+      </div>
+
+      <aside class="mc-status" id="mc-status" aria-live="polite">
+        <div class="mc-status-head">
+          <span class="mc-dot" id="st-dot"></span>
+          <strong id="st-title"><span lang="nb">Henter status ...</span><span lang="en">Loading status ...</span></strong>
+        </div>
+        <p class="mc-status-msg" id="st-msg"></p>
+        <dl class="mc-status-list">
+          <div><dt><span lang="nb">Spillere pålogget</span><span lang="en">Players online</span></dt><dd id="st-online">-</dd></div>
+          <div><dt><span lang="nb">Dag i verdenen</span><span lang="en">Day in the world</span></dt><dd id="st-day">-</dd></div>
+          <div><dt><span lang="nb">Årstid</span><span lang="en">Season</span></dt><dd id="st-season">-</dd></div>
+          <div><dt><span lang="nb">Neste omstart</span><span lang="en">Next restart</span></dt><dd id="st-restart">-</dd></div>
+          <div><dt><span lang="nb">Ekkoet nullstilles</span><span lang="en">The Echo resets</span></dt><dd id="st-echo">-</dd></div>
+          <div><dt><span lang="nb">Sist oppdatert</span><span lang="en">Last update</span></dt><dd id="st-updated">-</dd></div>
+        </dl>
+        <p class="mc-names" id="st-names"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURES ===================== -->
+  <section class="mc-section" id="features">
+    <div class="container">
+      <h2 class="section-heading"><span lang="nb">Hva er spesielt her?</span><span lang="en">What makes it special?</span></h2>
+      <span class="wavy wavy--md center" aria-hidden="true"></span>
+      <p class="mc-lead" lang="nb">
+        Rundt 290 mods, pluss vår egen mod <strong>ORK Core</strong>, skrevet for denne serveren. Her er det viktigste.
+        Alt i spillet er på engelsk; norsk går fint i chatten.
+      </p>
+      <p class="mc-lead" lang="en">
+        About 290 mods, plus our own mod <strong>ORK Core</strong>, written for this server. Here are the highlights.
+        Everything in game is in English; Norwegian is fine in chat.
+      </p>
+
+      <h3 class="mc-group"><span lang="nb">Karakteren din</span><span lang="en">Your character</span></h3>
+      <div class="mc-cards">
+        <article class="mc-card">
+          <h4><span lang="nb">14 raser og 14 klasser</span><span lang="en">14 races and 14 classes</span></h4>
+          <p lang="nb">Menneske, alv, dverg, halvling, gnom, tiefling, dragonborn, tabaxi, genasi og flere. Alle tolv klassene fra Player's Handbook, pluss Artificer og Commoner. Hver har styrker, en svakhet, en evne og et hverdagsfortrinn.</p>
+          <p lang="en">Human, Elf, Dwarf, Halfling, Gnome, Tiefling, Dragonborn, Tabaxi, Genasi and more. All twelve Player's Handbook classes, plus Artificer and Commoner. Each has strengths, a weakness, an ability and an everyday perk.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Ekte D&amp;D-verdier</span><span lang="en">Real D&amp;D ability scores</span></h4>
+          <p lang="nb">STR, DEX, CON, INT, WIS og CHA med point buy. De gjør noe: skade, hjerter, fart, mana. Ability Score Improvement eller feat på nivå 4, 8, 12, 16 og 19.</p>
+          <p lang="en">STR, DEX, CON, INT, WIS and CHA with point buy. They matter: damage, hearts, speed, mana. An Ability Score Improvement or a feat at levels 4, 8, 12, 16 and 19.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Nivå 1 til 20</span><span lang="en">Levels 1 to 20</span></h4>
+          <p lang="nb">ORK XP for kamp, utforsking, nye biomer og byggverk, oppskrifter, mat, oppdrag og bosser. Et karakterark viser alt, med sjekklister over det du har funnet.</p>
+          <p lang="en">ORK XP for fighting, exploring, new biomes and structures, crafting, food, quests and bosses. A character sheet shows it all, with checklists of what you have found.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Terninger i alt</span><span lang="en">Dice in everything</span></h4>
+          <p lang="nb">18 ferdigheter som i D&amp;D. Snik deg forbi monstre, finn ekstra skatter, plukk lommer, prut med handelsfolk, lær opp kjæledyret ditt. En d20 ruller over skjermen, med gull ved naturlig 20.</p>
+          <p lang="en">18 skills like in D&amp;D. Sneak past monsters, find extra treasure, pick pockets, haggle with traders, train your pet. A d20 tumbles across the screen, with gold on a natural 20.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Stort ferdighetstre</span><span lang="en">A big skill tree</span></h4>
+          <p lang="nb">Paths of the Dale: åtte grener, et område for hver klasse med underklasser, feats og multiclass, og egne trær for gruvedrift, tømmerhogst, gårdsbruk, fiske og matlaging.</p>
+          <p lang="en">Paths of the Dale: eight branches, a region for every class with subclasses, feats and multiclassing, and separate trees for mining, woodcutting, farming, fishing and cooking.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Ører, horn og haler</span><span lang="en">Ears, horns and tails</span></h4>
+          <p lang="nb">Rasen din vises på figuren: alveører, tieflinghorn og hale, dvergeskjegg, dragonborn-horn, genasi-auraer. Velg stil og farge selv.</p>
+          <p lang="en">Your race shows on your character: elf ears, tiefling horns and tail, dwarf beards, dragonborn horns, genasi auras. Pick the style and colour yourself.</p>
+        </article>
+      </div>
+
+      <h3 class="mc-group"><span lang="nb">Verdenen</span><span lang="en">The world</span></h3>
+      <div class="mc-cards">
+        <article class="mc-card">
+          <h4><span lang="nb">Låvendell og Kjernen</span><span lang="en">Låvendell and the Core</span></h4>
+          <p lang="nb">Byen ligger rundt Kjernen, gløden i hjertet til den sovende guden Ouh. Inne i byen gyter ingen monstre. Jo lenger ut du drar, jo sterkere blir de.</p>
+          <p lang="en">The town sits around the Core, the ember in the heart of the sleeping god Ouh. No monsters spawn in town. The further out you go, the stronger they get.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Kulderiftene</span><span lang="en">Rifts of the Cold</span></h4>
+          <p lang="nb">Rifter åpner seg ute i villmarken og i landsbyer. Slå tilbake bølgene sammen. Alle får sitt eget bytte, så ingen trenger å sloss om det.</p>
+          <p lang="en">Rifts open out in the wilds and in villages. Fight back the waves together. Everyone gets their own loot, so nobody has to race for it.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Egne bosser</span><span lang="en">Our own bosses</span></h4>
+          <p lang="nb">De falne heltene våkner i rifter. Samler du deres fire segl, kan gruppen din møte Reaper, the Souls Collector, i den hule hallen. Og noen ganger våkner noe stort under bakken.</p>
+          <p lang="en">The Fallen Heroes wake in rifts. Gather their four sigils and your group can face Reaper, the Souls Collector, in the Hollow Hall. And sometimes something huge wakes under the ground.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Vinterens grep</span><span lang="en">Winter's Grip</span></h4>
+          <p lang="nb">Fire årstider. Om vinteren har mørket mer makt: monstrene er sterkere og kommer i større flokker.</p>
+          <p lang="en">Four seasons. In winter the darkness has more hold: monsters are stronger and come in bigger packs.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Ekkoet</span><span lang="en">The Echo</span></h4>
+          <p lang="nb">En egen gruveverden gjennom Riften i Låvendell. Nytt land hver mandag, så hovedverdenen kan være til bygging.</p>
+          <p lang="en">A separate mining world through the Rift in Låvendell. New land every Monday, so the main world can be for building.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Drager og ruiner</span><span lang="en">Dragons and ruins</span></h4>
+          <p lang="nb">Sjeldne, farlige drager du kan lære å ri, store fangehull, skip, slott og byer å utforske, og bosser fra L_Ender's Cataclysm.</p>
+          <p lang="en">Rare, dangerous dragons you can learn to ride, big dungeons, ships, castles and towns to explore, and bosses from L_Ender's Cataclysm.</p>
+        </article>
+      </div>
+
+      <h3 class="mc-group"><span lang="nb">Livet i byen</span><span lang="en">Town life</span></h3>
+      <div class="mc-cards">
+        <article class="mc-card">
+          <h4><span lang="nb">Fire laug</span><span lang="en">Four guilds</span></h4>
+          <p lang="nb">Kjøpmannslauget (pakker fra by til by), Wayguard (dusører og forsvar av landsbyer), Kornlageret (mat) og Jernverket (Create-deler). Stig i rang, få rabatter, gaver og titler bak navnet ditt.</p>
+          <p lang="en">The Merchants' Guild (parcels from town to town), the Wayguard (bounties and village defence), the Granary (food) and the Ironworks (Create parts). Rise in rank for discounts, gifts and a title after your name.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Folk i Låvendell</span><span lang="en">The people of Låvendell</span></h4>
+          <p lang="nb">Over 20 innbyggere med egne figurer: prester, smed, healer, jaktmester, bankmann, kjøpmenn og flere. De har oppdrag, terningsjekker, kurs og historier. Ute i villmarken møter du vandrere.</p>
+          <p lang="en">Over 20 townsfolk with their own models: priests, a smith, a healer, a huntmaster, a banker, merchants and more. They have jobs, skill checks, lessons and stories. Out in the wilds you meet wanderers.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Create og mynter</span><span lang="en">Create and coins</span></h4>
+          <p lang="nb">Maskiner, tog og fabrikker med Create. Egen myntøkonomi med bankkonto, auksjonshus og butikker.</p>
+          <p lang="en">Machines, trains and factories with Create. A coin economy with a bank account, an auction house and shops.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Koselig liv</span><span lang="en">Cozy life</span></h4>
+          <p lang="nb">Gårdsbruk, matlaging, vin og bakeri, fiske, årstider, møbler og pynt. Spis variert mat for opptil 30 ekstra hjerter.</p>
+          <p lang="en">Farming, cooking, wine and baking, fishing, seasons, furniture and decoration. Eat a varied diet for up to 30 extra hearts.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Sammen</span><span lang="en">Together</span></h4>
+          <p lang="nb">Lag og grupper, landkrav på kartet, stemmechat når du står nær andre, og et lite fortrinn når du spiller nær venner.</p>
+          <p lang="en">Teams and parties, land claims on the map, proximity voice chat, and a small bonus for playing near friends.</p>
+        </article>
+        <article class="mc-card">
+          <h4><span lang="nb">Død og gjenopplivning</span><span lang="en">Death and revival</span></h4>
+          <p lang="nb">Du beholder tingene dine, men mister litt XP og blir svak en stund. I rifter kan vennene dine vekke deg opp igjen ved gravsteinen din.</p>
+          <p lang="en">You keep your items, but lose some XP and feel weak for a while. In rifts, your friends can bring you back at your tombstone.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SKILL TREE ===================== -->
+  <section class="mc-section mc-section--tint" id="skilltree">
+    <div class="container">
+      <h2 class="section-heading"><span lang="nb">Ferdighetstreet: Paths of the Dale</span><span lang="en">The skill tree: Paths of the Dale</span></h2>
+      <span class="wavy wavy--md center" aria-hidden="true"></span>
+      <div class="mc-split">
+        <div>
+          <p lang="nb">Hvert nivå gir ferdighetspoeng. Du bruker dem i ett stort tre med åtte grener som møtes på midten:</p>
+          <p lang="en">Every level gives skill points. You spend them in one big tree with eight branches that meet in the middle:</p>
+          <ul class="mc-list">
+            <li><strong>Martial</strong> <span lang="nb">kamp, våpen, Second Wind og Action Surge</span><span lang="en">fighting, weapons, Second Wind and Action Surge</span></li>
+            <li><strong>Agility</strong> <span lang="nb">fart, unnamanøvrer, Shadowstep</span><span lang="en">speed, dodging, Shadowstep</span></li>
+            <li><strong>Survival</strong> <span lang="nb">villmark, Hunter's Mark, kamuflasje</span><span lang="en">the wilds, Hunter's Mark, camouflage</span></li>
+            <li><strong>Craftsmanship</strong> <span lang="nb">verktøy, rustning, Stoneskin</span><span lang="en">tools, armour, Stoneskin</span></li>
+            <li><strong>Engineering</strong> <span lang="nb">Create-maskiner, sikting og boring</span><span lang="en">Create machines, sifting and drilling</span></li>
+            <li><strong>Enchanter</strong> <span lang="nb">fortrylling og Apotheosis</span><span lang="en">enchanting and Apotheosis</span></li>
+            <li><strong>Arcane</strong> <span lang="nb">magiskolene i Iron's Spells</span><span lang="en">the schools of Iron's Spells</span></li>
+            <li><strong>Silver Tongue</strong> <span lang="nb">handel, overtalelse, Rally</span><span lang="en">trade, persuasion, Rally</span></li>
+          </ul>
+          <p lang="nb">Rundt treet ligger et eget område for hver klasse, med klassens evne og to underklasser å velge mellom. Feats har sin egen fane. Gruvedrift, tømmerhogst, gårdsbruk, fiske og matlaging har egne små trær som stiger når du gjør arbeidet.</p>
+          <p lang="en">Around the tree lies a region for every class, with the class feature and two subclasses to choose between. Feats have their own tab. Mining, woodcutting, farming, fishing and cooking have their own small trees that grow as you do the work.</p>
+          <p class="mc-small" lang="nb">I spillet: K åpner treet, Alt+E åpner ORK-menyen med alt.</p>
+          <p class="mc-small" lang="en">In game: K opens the tree, Alt+E opens the ORK menu with everything.</p>
+        </div>
+        <figure class="mc-figure">
+          <img src="assets/images/minecraft/skilltree.png" alt="Paths of the Dale skill tree" loading="lazy">
+          <figcaption><span lang="nb">Hele hovedtreet, sett ovenfra.</span><span lang="en">The whole main tree from above.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INSTALL ===================== -->
+  <section class="mc-section" id="install">
+    <div class="container mc-narrow">
+      <h2 class="section-heading"><span lang="nb">Slik installerer du</span><span lang="en">How to install</span></h2>
+      <span class="wavy wavy--md center" aria-hidden="true"></span>
+      <p class="mc-lead" lang="nb">Steg for steg. Det tar 20 til 40 minutter første gang, mest venting på nedlasting.</p>
+      <p class="mc-lead" lang="en">Step by step. It takes 20 to 40 minutes the first time, mostly waiting for downloads.</p>
+
+      <div class="mc-callout">
+        <h3><span lang="nb">Du trenger</span><span lang="en">You need</span></h3>
+        <ul class="mc-list" lang="nb">
+          <li><strong>Minecraft: Java Edition</strong> (kjøpt, med Microsoft-konto). Bedrock-versjonen (Xbox, Switch, mobil, «Minecraft for Windows») virker ikke.</li>
+          <li>En PC med <strong>minst 16 GB minne (RAM)</strong>. 8 GB av dem går til spillet.</li>
+          <li><strong>Rundt 15 GB ledig plass</strong> på disken.</li>
+          <li>At du er lagt til på <strong>hvitelisten</strong>: send Minecraft-navnet ditt på Discord.</li>
+        </ul>
+        <ul class="mc-list" lang="en">
+          <li><strong>Minecraft: Java Edition</strong> (bought, with a Microsoft account). The Bedrock version (Xbox, Switch, mobile, "Minecraft for Windows") does not work.</li>
+          <li>A PC with <strong>at least 16 GB of memory (RAM)</strong>. 8 GB of it goes to the game.</li>
+          <li><strong>About 15 GB of free disk space.</strong></li>
+          <li>To be on the <strong>whitelist</strong>: send your Minecraft name on Discord.</li>
+        </ul>
+      </div>
+
+      <ol class="mc-steps">
+        <li class="mc-step" id="step-curseforge">
+          <h3><span lang="nb">Installer CurseForge</span><span lang="en">Install CurseForge</span></h3>
+          <p class="mc-skip" lang="nb">Har du CurseForge allerede? Hopp til <a href="#step-zip">steg 2</a>.</p>
+          <p class="mc-skip" lang="en">Already have CurseForge? Skip to <a href="#step-zip">step 2</a>.</p>
+          <ol class="mc-substeps" lang="nb">
+            <li>Gå til <a href="https://www.curseforge.com/download/app" target="_blank" rel="noopener">curseforge.com/download/app</a>.</li>
+            <li>Last ned appen for Windows (eller Mac). Velg den vanlige versjonen (<em>Standalone</em>) hvis du får spørsmål.</li>
+            <li>Åpne filen du lastet ned, og følg installasjonen.</li>
+            <li>Når CurseForge åpner, velg <strong>Minecraft</strong> i listen over spill. Godta standard mappe for mods.</li>
+          </ol>
+          <ol class="mc-substeps" lang="en">
+            <li>Go to <a href="https://www.curseforge.com/download/app" target="_blank" rel="noopener">curseforge.com/download/app</a>.</li>
+            <li>Download the app for Windows (or Mac). Pick the regular version (<em>Standalone</em>) if asked.</li>
+            <li>Open the file you downloaded and follow the installer.</li>
+            <li>When CurseForge opens, pick <strong>Minecraft</strong> in the list of games. Accept the default folder for mods.</li>
+          </ol>
+          <figure class="mc-shot" data-shot="cf-download"><img src="assets/images/minecraft/install/cf-download.png" alt="CurseForge download page" loading="lazy"></figure>
+        </li>
+
+        <li class="mc-step" id="step-zip">
+          <h3><span lang="nb">Last ned ORK-profilen</span><span lang="en">Download the ORK profile</span></h3>
+          <p lang="nb">Last ned den nyeste profilen (en <code>.zip</code>-fil). <strong>Ikke pakk den ut.</strong> La den ligge i Nedlastinger.</p>
+          <p lang="en">Download the newest profile (a <code>.zip</code> file). <strong>Do not unzip it.</strong> Leave it in Downloads.</p>
+          <p><a class="btn-pill" id="zip-link" href="#" data-href-missing="1"><span lang="nb">Last ned ORK-profilen</span><span lang="en">Download the ORK profile</span></a></p>
+          <p class="mc-small" id="zip-note" lang="nb">Lenken ligger også fast øverst i Minecraft-kanalen på Discord.</p>
+          <p class="mc-small" lang="en">The link is also pinned in the Minecraft channel on Discord.</p>
+        </li>
+
+        <li class="mc-step">
+          <h3><span lang="nb">Importer profilen i CurseForge</span><span lang="en">Import the profile in CurseForge</span></h3>
+          <ol class="mc-substeps" lang="nb">
+            <li>I CurseForge: velg <strong>Minecraft</strong> til venstre.</li>
+            <li>Trykk <strong>Create Custom Profile</strong> (oppe til høyre).</li>
+            <li>I vinduet som åpner, trykk den lille lenken <strong>import</strong> nederst.</li>
+            <li>Velg zip-filen fra steg 2, og trykk <strong>Open</strong>.</li>
+            <li>Vent. CurseForge laster ned Minecraft, NeoForge og nesten 300 mods. Det kan ta 10 til 30 minutter.</li>
+          </ol>
+          <ol class="mc-substeps" lang="en">
+            <li>In CurseForge: pick <strong>Minecraft</strong> on the left.</li>
+            <li>Click <strong>Create Custom Profile</strong> (top right).</li>
+            <li>In the window that opens, click the small <strong>import</strong> link at the bottom.</li>
+            <li>Pick the zip file from step 2 and click <strong>Open</strong>.</li>
+            <li>Wait. CurseForge downloads Minecraft, NeoForge and almost 300 mods. It can take 10 to 30 minutes.</li>
+          </ol>
+          <figure class="mc-shot" data-shot="cf-import"><img src="assets/images/minecraft/install/cf-import.png" alt="Create Custom Profile and the import link" loading="lazy"></figure>
+        </li>
+
+        <li class="mc-step">
+          <h3><span lang="nb">Gi spillet nok minne</span><span lang="en">Give the game enough memory</span></h3>
+          <ol class="mc-substeps" lang="nb">
+            <li>Klikk på profilen <strong>ORK</strong>, og trykk de tre prikkene <strong>&#8942;</strong> ved siden av Play.</li>
+            <li>Velg <strong>Profile Options</strong>.</li>
+            <li>Slå av <strong>Use System Memory Settings</strong>, og sett minnet til <strong>8192 MB</strong> (8 GB). Har PC-en bare 8 GB totalt, sett 6144 MB.</li>
+          </ol>
+          <ol class="mc-substeps" lang="en">
+            <li>Click the <strong>ORK</strong> profile, then the three dots <strong>&#8942;</strong> next to Play.</li>
+            <li>Pick <strong>Profile Options</strong>.</li>
+            <li>Turn off <strong>Use System Memory Settings</strong> and set the memory to <strong>8192 MB</strong> (8 GB). If the PC only has 8 GB in total, set 6144 MB.</li>
+          </ol>
+          <figure class="mc-shot" data-shot="cf-memory"><img src="assets/images/minecraft/install/cf-memory.png" alt="Profile Options with the memory slider" loading="lazy"></figure>
+        </li>
+
+        <li class="mc-step mc-step--warn">
+          <h3><span lang="nb">Ikke oppdater noen mods!</span><span lang="en">Do not update any mods!</span></h3>
+          <p lang="nb">
+            CurseForge viser ofte en <strong>Update</strong>-knapp eller piler ved mods som har nyere versjoner. <strong>Ikke trykk på dem</strong>,
+            og ikke trykk <strong>Update All</strong>. Serveren og alle spillerne må ha nøyaktig de samme versjonene. Én oppdatert mod
+            kan gjøre at du ikke kommer inn («mod mismatch»), eller at spillet krasjer.
+          </p>
+          <p lang="en">
+            CurseForge often shows an <strong>Update</strong> button or arrows next to mods with newer versions. <strong>Don't click them</strong>,
+            and don't click <strong>Update All</strong>. The server and every player must have exactly the same versions. One updated mod
+            can stop you from joining ("mod mismatch") or crash the game.
+          </p>
+          <p lang="nb">Når vi oppdaterer pakken, legger vi ut en ny zip på Discord. Da importerer du den på nytt (steg 3).</p>
+          <p lang="en">When we update the pack, we post a new zip on Discord. Then you import that one again (step 3).</p>
+          <figure class="mc-shot" data-shot="cf-update"><img src="assets/images/minecraft/install/cf-update.png" alt="The update buttons you must not click" loading="lazy"></figure>
+        </li>
+
+        <li class="mc-step">
+          <h3><span lang="nb">Start spillet</span><span lang="en">Start the game</span></h3>
+          <ol class="mc-substeps" lang="nb">
+            <li>Trykk <strong>Play</strong> på ORK-profilen. Minecraft Launcher åpner seg.</li>
+            <li>Logg inn med Microsoft-kontoen din hvis den spør, og trykk <strong>Play</strong> igjen.</li>
+            <li>Første oppstart tar flere minutter. Du ser ORK-logoen mens det laster. Vent til hovedmenyen kommer.</li>
+          </ol>
+          <ol class="mc-substeps" lang="en">
+            <li>Click <strong>Play</strong> on the ORK profile. The Minecraft Launcher opens.</li>
+            <li>Log in with your Microsoft account if asked, and click <strong>Play</strong> again.</li>
+            <li>The first start takes several minutes. You see the ORK logo while it loads. Wait for the main menu.</li>
+          </ol>
+        </li>
+
+        <li class="mc-step">
+          <h3><span lang="nb">Koble til serveren</span><span lang="en">Join the server</span></h3>
+          <ol class="mc-substeps" lang="nb">
+            <li>Trykk <strong>Multiplayer</strong>, så <strong>Add Server</strong>.</li>
+            <li>Server Name: <code>ORK</code>. Server Address: <code>odalrollespill.no</code>. Trykk <strong>Done</strong>.</li>
+            <li>Velg serveren og trykk <strong>Join Server</strong>.</li>
+          </ol>
+          <ol class="mc-substeps" lang="en">
+            <li>Click <strong>Multiplayer</strong>, then <strong>Add Server</strong>.</li>
+            <li>Server Name: <code>ORK</code>. Server Address: <code>odalrollespill.no</code>. Click <strong>Done</strong>.</li>
+            <li>Pick the server and click <strong>Join Server</strong>.</li>
+          </ol>
+        </li>
+
+        <li class="mc-step">
+          <h3><span lang="nb">De første minuttene</span><span lang="en">Your first minutes</span></h3>
+          <ol class="mc-substeps" lang="nb">
+            <li>Velg <strong>rase</strong> og <strong>klasse</strong>. Les beskrivelsene; du kan spørre en admin hvis du vil bytte senere.</li>
+            <li>Godta reglene.</li>
+            <li>Fordel ability scores med <strong>point buy</strong>. Knappen «Suggest» gir et godt forslag for klassen din.</li>
+            <li>Du får en ryggsekk og en håndbok. Les håndboken (<code>/handbook</code>), og trykk <strong>Alt+E</strong> for ORK-menyen.</li>
+            <li>Snakk med folkene i Låvendell. Oppdragsboken (FTB Quests) viser deg veien.</li>
+          </ol>
+          <ol class="mc-substeps" lang="en">
+            <li>Pick a <strong>race</strong> and a <strong>class</strong>. Read the descriptions; you can ask an admin if you want to change later.</li>
+            <li>Accept the rules.</li>
+            <li>Set your ability scores with <strong>point buy</strong>. The "Suggest" button gives a good pick for your class.</li>
+            <li>You get a backpack and a handbook. Read the handbook (<code>/handbook</code>), and press <strong>Alt+E</strong> for the ORK menu.</li>
+            <li>Talk to the people of Låvendell. The quest book (FTB Quests) shows you the way.</li>
+          </ol>
+        </li>
+      </ol>
+
+      <h3 class="mc-group"><span lang="nb">Hvis noe går galt</span><span lang="en">If something goes wrong</span></h3>
+      <dl class="mc-faq">
+        <dt><span lang="nb">«Mod mismatch» eller «Mismatched mod channel list» når jeg kobler til</span><span lang="en">"Mod mismatch" or "Mismatched mod channel list" when joining</span></dt>
+        <dd lang="nb">Du har en annen versjon av pakken enn serveren, ofte fordi en mod ble oppdatert. Importer den nyeste zip-filen på nytt (steg 3).</dd>
+        <dd lang="en">You have a different version of the pack than the server, often because a mod got updated. Import the newest zip again (step 3).</dd>
+        <dt><span lang="nb">Spillet krasjer eller fryser under lasting</span><span lang="en">The game crashes or freezes while loading</span></dt>
+        <dd lang="nb">Som regel for lite minne. Sjekk steg 4. Lukk nettleser og andre tunge programmer mens du spiller.</dd>
+        <dd lang="en">Usually too little memory. Check step 4. Close your browser and other heavy programs while playing.</dd>
+        <dt><span lang="nb">Lav FPS / hakking</span><span lang="en">Low FPS / stuttering</span></dt>
+        <dd lang="nb">Skru ned Render Distance til 6 i Options &rarr; Video Settings, og slå av shaders. Spør på Discord om den lette profilen «ORK Lite».</dd>
+        <dd lang="en">Lower Render Distance to 6 in Options &rarr; Video Settings, and turn shaders off. Ask on Discord for the lighter "ORK Lite" profile.</dd>
+        <dt><span lang="nb">«You are not white-listed on this server»</span><span lang="en">"You are not white-listed on this server"</span></dt>
+        <dd lang="nb">Send Minecraft-navnet ditt på Discord, så legger vi deg til.</dd>
+        <dd lang="en">Send your Minecraft name on Discord and we will add you.</dd>
+        <dt><span lang="nb">Stemmechatten virker ikke</span><span lang="en">Voice chat doesn't work</span></dt>
+        <dd lang="nb">Trykk V i spillet for innstillingene, og velg riktig mikrofon. Windows kan spørre om Java får bruke mikrofonen: svar ja.</dd>
+        <dd lang="en">Press V in game for the settings and pick the right microphone. Windows may ask whether Java may use the microphone: say yes.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===================== PLAYERS ===================== -->
+  <section class="mc-section mc-section--tint" id="players">
+    <div class="container">
+      <h2 class="section-heading"><span lang="nb">Eventyrerne</span><span lang="en">The adventurers</span></h2>
+      <span class="wavy wavy--md center" aria-hidden="true"></span>
+      <p class="mc-lead" lang="nb">Oppdateres hvert tiende minutt mens serveren kjører. Vil du ikke stå her, skriv <code>/orkstats web off</code> i spillet.</p>
+      <p class="mc-lead" lang="en">Updated every ten minutes while the server runs. Don't want to be listed? Type <code>/orkstats web off</code> in game.</p>
+
+      <div class="mc-totals" id="mc-totals"></div>
+      <div class="mc-boards" id="mc-boards"></div>
+
+      <div class="mc-table-tools">
+        <input type="search" id="pl-search" placeholder="Søk / Search" aria-label="Search players">
+      </div>
+      <div class="mc-table-wrap">
+        <table class="mc-table" id="pl-table">
+          <thead>
+            <tr>
+              <th data-sort="name"><span lang="nb">Navn</span><span lang="en">Name</span></th>
+              <th data-sort="race"><span lang="nb">Rase</span><span lang="en">Race</span></th>
+              <th data-sort="class"><span lang="nb">Klasse</span><span lang="en">Class</span></th>
+              <th data-sort="level" class="num"><span lang="nb">Nivå</span><span lang="en">Level</span></th>
+              <th data-sort="mobKills" class="num"><span lang="nb">Drept</span><span lang="en">Kills</span></th>
+              <th data-sort="deaths" class="num"><span lang="nb">Dødsfall</span><span lang="en">Deaths</span></th>
+              <th data-sort="playHours" class="num"><span lang="nb">Timer</span><span lang="en">Hours</span></th>
+              <th data-sort="lastSeen"><span lang="nb">Sist sett</span><span lang="en">Last seen</span></th>
+            </tr>
+          </thead>
+          <tbody id="pl-body">
+            <tr><td colspan="8" class="mc-empty"><span lang="nb">Henter spillere ...</span><span lang="en">Loading players ...</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mc-player" id="pl-detail" hidden></div>
+    </div>
+  </section>
+
+  <!-- ===================== MAP ===================== -->
+  <section class="mc-section" id="map" hidden>
+    <div class="container">
+      <h2 class="section-heading"><span lang="nb">Kartet</span><span lang="en">The map</span></h2>
+      <span class="wavy wavy--md center" aria-hidden="true"></span>
+      <p class="mc-lead" lang="nb">Verdenen sett ovenfra, tegnet på nytt hver natt. Bare land noen har sett, er med.</p>
+      <p class="mc-lead" lang="en">The world from above, redrawn every night. Only land someone has seen is on it.</p>
+      <div class="mc-map" id="mc-map"></div>
+      <p class="mc-small" id="map-updated"></p>
+    </div>
+  </section>
+
+  <!-- ===================== RULES ===================== -->
+  <section class="mc-section mc-section--tint" id="rules">
+    <div class="container mc-narrow">
+      <h2 class="section-heading"><span lang="nb">Regler</span><span lang="en">Rules</span></h2>
+      <span class="wavy wavy--md center" aria-hidden="true"></span>
+      <ol class="mc-rules" lang="nb">
+        <li>Vær ordentlig. Ingen trakassering, hat eller mobbing, verken i chat eller på stemme.</li>
+        <li>Ikke ødelegg eller stjel. Andres bygg og kister er deres, også utenfor landkrav.</li>
+        <li>Ingen juks. Ingen x-ray, hackede klienter eller utnytting av feil. Fant du en feil? Si fra.</li>
+        <li>PvP bare når begge er enige.</li>
+        <li>Rollespill er valgfritt, men oppmuntret. Respekter spillere som er i karakter.</li>
+        <li>Hold det passende for 12+ i bygg, navn, chat og stemme.</li>
+        <li>Adminene har siste ord. Brudd på reglene kan gi advarsel, utestengelse fra serveren, eller at saken går til styret.</li>
+      </ol>
+      <ol class="mc-rules" lang="en">
+        <li>Be decent. No harassment, hate or bullying, in chat or on voice.</li>
+        <li>Don't grief or steal. Other players' builds and chests are theirs, even outside claims.</li>
+        <li>No cheating. No x-ray, hacked clients or bug exploits. Found a bug? Report it.</li>
+        <li>PvP only when both players agree.</li>
+        <li>Roleplay is optional, but encouraged. Respect players who are in character.</li>
+        <li>Keep it suitable for 12+ in builds, names, chat and voice.</li>
+        <li>Admins have the final say. Breaking the rules can lead to a warning, a ban from the server, or the matter going to the club board.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Copyright &copy; Med enerett &middot; Odal Rollespillklubb</p>
+  <p class="footer-links"><a href="index.html">Forsiden</a> &middot; <a href="personvern.html">Personvern og cookies</a></p>
+  <p class="mc-small">Minecraft is a trademark of Mojang. This server is not affiliated with Mojang or Microsoft.</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/minecraft.js"></script>
+</body>
+</html>
