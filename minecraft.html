@@ -596,10 +596,19 @@
 
       <section class="mc-mapbox" id="map" hidden>
         <h3 class="mc-rule"><span lang="nb">Kartet</span><span lang="en">The map</span></h3>
-        <p class="mc-center" lang="nb">Verdenen sett ovenfra, tegnet på nytt hver natt. Bare land noen har sett, er med. Dra for å flytte, rull for å zoome.</p>
-        <p class="mc-center" lang="en">The world from above, redrawn every night. Only land someone has seen is on it. Drag to move, scroll to zoom.</p>
+        <p class="mc-center" lang="nb">Verdenen sett ovenfra, tegnet på nytt hver natt. Bare land noen har sett, er med. Fargede ruter er land spillerne har tatt, den stiplede ringen er Låvendells trygge sone. Dra for å flytte, rull for å zoome.</p>
+        <p class="mc-center" lang="en">The world from above, redrawn every night. Only land someone has seen is on it. Coloured squares are claimed land; the dashed ring is Låvendell's safe haven. Drag to move, scroll to zoom.</p>
         <div class="mc-map" id="mc-map"><span class="mc-map-core" aria-hidden="true"></span></div>
         <p class="mc-small mc-center" id="map-updated"></p>
+      </section>
+
+      <section class="mc-ahbox" id="ah" hidden>
+        <h3 class="mc-rule"><span lang="nb">Auksjonshuset</span><span lang="en">The auction house</span></h3>
+        <p class="mc-center" lang="nb">Det som ligger ute til salgs i Låvendell nå. Pris i Numismatics-mynter. Kjøp og selg i spillet.</p>
+        <p class="mc-center" lang="en">What is for sale in Låvendell right now. Prices in Numismatics coins. Buy and sell in game.</p>
+        <div class="mc-ah-tools"><label class="mc-search"><span aria-hidden="true">&#9906;</span><input type="search" id="ah-search" placeholder="Søk / Search" aria-label="Search the auction house"></label></div>
+        <div class="mc-ah-list" id="ah-list"></div>
+        <p class="mc-small mc-center" id="ah-count"></p>
       </section>
     </div>
   </section>
@@ -621,6 +630,8 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/minecraft-origins.js"></script>
+<script src="js/minecraft-looks.js"></script>
 <script src="js/minecraft.js"></script>
 </body>
 </html>

@@ -913,7 +913,52 @@ body.mc-page {
 }
 .mc-map-core { position: absolute; z-index: 2; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: radial-gradient(circle, #fff4c2, var(--ember) 60%, transparent 70%); box-shadow: 0 0 16px 6px rgba(255, 138, 61, .6); pointer-events: none; animation: mc-glow 1.6s ease-in-out infinite alternate; }
 
+.mc-map-claims { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.mc-map-tip { position: absolute; z-index: 4; padding: 5px 9px; font: 600 13px/1.3 var(--f-body, Georgia, serif); color: var(--gold-hi); background: rgba(14, 10, 20, .92); border: 1px solid rgba(214, 166, 72, .6); border-radius: 3px; pointer-events: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, .5); }
+
+/* the auction house */
+.mc-ahbox { margin-top: 46px; }
+.mc-ah-tools { display: flex; justify-content: center; margin: 14px 0; }
+.mc-ah-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; }
+.mc-ah-row { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: rgba(20, 15, 26, .78); border: 1px solid rgba(214, 166, 72, .22); border-radius: 3px; cursor: default; outline: 0; transition: border-color .15s, background .15s; }
+.mc-ah-row:hover, .mc-ah-row:focus { border-color: rgba(214, 166, 72, .7); background: rgba(30, 22, 38, .9); }
+.mc-ah-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mc-ah-name { font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mc-ah-mid small, .mc-ah-price small { color: var(--muted, #a99bb5); font-size: 13px; }
+.mc-ah-price { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.mc-ah-empty { grid-column: 1 / -1; text-align: center; color: var(--muted, #a99bb5); padding: 18px; }
+
 /* ---------- one player: the character sheet ---------- */
+/* items, coins, purse, equipment (14 Dec 2026) */
+.mc-item-ico { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; background: rgba(8, 6, 12, .8); border: 1px solid rgba(214, 166, 72, .35); border-radius: 3px; box-shadow: inset 0 0 8px rgba(0, 0, 0, .7); font: 700 18px var(--f-head); color: rgba(214, 166, 72, .5); }
+.mc-item-ico img { width: 32px; height: 32px; image-rendering: pixelated; }
+.mc-item-ico em { position: absolute; right: 2px; bottom: 0; font: 700 13px var(--f-pixel, monospace); font-style: normal; color: #fff; text-shadow: 1px 1px 0 #3f3f3f; }
+.mc-coins { display: inline-flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.mc-coin { display: inline-flex; align-items: center; gap: 4px; }
+.mc-coin img { width: 20px; height: 20px; image-rendering: pixelated; }
+.mc-coin b { font: 700 15px var(--f-body); color: var(--gold-hi); }
+.mc-coin.is-empty { color: var(--muted, #a99bb5); font-style: italic; }
+.mc-coins.is-small .mc-coin img { width: 16px; height: 16px; }
+.mc-coins.is-small .mc-coin b { font-size: 14px; }
+.mc-purse { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 12px 16px; background: linear-gradient(90deg, rgba(214, 166, 72, .12), rgba(214, 166, 72, .02)); border: 1px solid rgba(214, 166, 72, .3); border-radius: 3px; }
+.mc-purse-total { display: flex; align-items: baseline; gap: 8px; }
+.mc-purse-total b { font: 900 30px/1 var(--f-head); color: var(--gold-hi); text-shadow: 0 0 14px rgba(214, 166, 72, .4); }
+.mc-purse-total span { color: var(--gold); font-variant: small-caps; letter-spacing: .06em; }
+.mc-gear-main, .mc-gear-extra { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.mc-gear-sub { margin: 14px 0 8px; font: 600 13px var(--f-head); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.mc-slot { display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; background: rgba(20, 15, 26, .7); border: 1px solid rgba(214, 166, 72, .2); border-radius: 3px; outline: 0; min-width: 0; }
+.mc-slot:not(.is-empty):hover, .mc-slot:not(.is-empty):focus { border-color: rgba(214, 166, 72, .7); }
+.mc-slot.is-empty { opacity: .45; }
+.mc-slot-text { display: flex; flex-direction: column; min-width: 0; }
+.mc-slot-text b { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mc-slot-text small { color: var(--muted, #a99bb5); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+/* a Minecraft-style tooltip */
+.mc-itip { position: fixed; z-index: 200; max-width: 340px; padding: 7px 9px; background: rgba(16, 0, 16, .94); border: 2px solid #28007a; outline: 1px solid rgba(16, 0, 16, .94); border-radius: 2px; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); pointer-events: none; font: 15px/1.35 var(--f-pixel, monospace); color: #aaa; }
+.mc-itip p { margin: 0; }
+.mc-itip-name { color: #fff; font-size: 16px; margin-bottom: 3px !important; }
+.mc-itip-line { color: #a8a8a8; }
+.mc-itip-id { margin-top: 5px !important; font-size: 12px; color: #555; }
+
 .mc-back { display: inline-block; margin-bottom: 18px; font: 700 14px/1 var(--f-head); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
 .mc-back:hover { text-shadow: 0 0 10px rgba(247, 220, 142, .5); }
 .mc-sheet { display: grid; grid-template-columns: minmax(280px, 400px) minmax(0, 1fr); gap: 36px; align-items: start; }
@@ -1145,3 +1190,87 @@ body.mc-page {
 .mc-keys-group dt { margin: 0; white-space: nowrap; text-align: right; }
 .mc-keys-group dd { margin: 0; }
 @media (max-width: 520px) { .mc-keys { grid-template-columns: 1fr; } }
+
+/* profile cosmetics (14 Dec 2026): worn banner and background from players.json "cosmetics" */
+.mc-backdrop { position: absolute; inset: 0; background-position: center; background-size: cover; image-rendering: pixelated; }
+.mc-backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 8, 16, .1), rgba(11, 8, 16, .6) 85%); }
+.mc-sheet-head.has-banner { padding-right: 180px; }
+.mc-sheet-banner {
+  position: absolute;
+  right: 106px; top: 0;
+  width: 40px; height: 80px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .6));
+  transform-origin: 50% 0;
+  animation: mc-banner-sway 5s ease-in-out infinite alternate;
+}
+@keyframes mc-banner-sway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+.mc-sheet-title.is-cosmetic, .mc-pc-title.is-cosmetic { font-style: normal; color: var(--text); }
+.mc-pc-title.is-cosmetic { font-size: 13px; }
+
+/* race and class window: hover (or tap) a race or class chip on the character sheet */
+.mc-origin { position: relative; display: inline-block; }
+.mc-sheet-head:has(.mc-origin.is-open) { z-index: 50; }
+.mc-chip-origin { display: inline-flex; align-items: center; gap: 7px; cursor: help; transition: border-color .15s, background .15s; }
+.mc-chip-origin:hover, .mc-origin.is-open .mc-chip-origin { border-color: var(--gold); background: rgba(214, 166, 72, .12); }
+.mc-chip-origin:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.mc-origin-ico { width: 18px; height: 18px; image-rendering: pixelated; }
+.mc-otip {
+  position: absolute;
+  left: 0; top: calc(100% + 8px);
+  z-index: 40;
+  width: min(420px, calc(100vw - 32px));
+  max-height: min(70vh, 560px);
+  overflow-y: auto;
+  padding: 16px 18px 14px;
+  color: var(--text);
+  background: linear-gradient(180deg, #221a29, #120d17);
+  border: 1px solid rgba(214, 166, 72, .55);
+  border-radius: 3px;
+  box-shadow: 0 0 0 3px #0b080e, 0 20px 50px rgba(0, 0, 0, .7);
+  font: 400 15px/1.4 var(--f-body);
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity .15s, transform .15s, visibility 0s .15s;
+}
+.mc-otip.is-left { left: auto; right: 0; }
+.mc-otip.is-sheet { position: fixed; left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; max-height: 72vh; z-index: 200; }
+.mc-otip.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity .15s, transform .15s; }
+.mc-otip-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.mc-otip-head img { width: 40px; height: 40px; image-rendering: pixelated; padding: 4px; background: rgba(0, 0, 0, .35); border: 1px solid rgba(214, 166, 72, .35); }
+.mc-otip-head b { display: block; font: 700 20px/1.1 var(--f-head); color: var(--gold-hi); }
+.mc-otip-head span { font: 700 11px/1 var(--f-head); letter-spacing: .2em; text-transform: uppercase; color: var(--text-dim); }
+.mc-otip-desc { margin: 0 0 10px; font-style: italic; color: var(--text-dim); }
+.mc-otip-facts { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0 0 10px; font-size: 14px; }
+.mc-otip-facts dt { font: 700 12px/1.6 var(--f-head); letter-spacing: .06em; color: var(--gold); }
+.mc-otip-facts dd { margin: 0; }
+.mc-otip-group { margin: 10px 0 0; padding-left: 10px; border-left: 3px solid var(--gold-lo); }
+.mc-otip-group h5 { margin: 0 0 4px; font: 700 12px/1.3 var(--f-head); letter-spacing: .12em; text-transform: uppercase; }
+.mc-otip-group ul { margin: 0; padding: 0; list-style: none; }
+.mc-otip-group li { margin: 0 0 5px; font-size: 14px; }
+.mc-otip-group li b { margin-right: 6px; color: #fff3d6; }
+.mc-otip-group li span { color: var(--text-dim); }
+.mc-otip-group.is-ability { border-color: var(--royal-hi); } .mc-otip-group.is-ability h5 { color: var(--royal-hi); }
+.mc-otip-group.is-pro { border-color: #6ec95a; } .mc-otip-group.is-pro h5 { color: #8fe07c; }
+.mc-otip-group.is-perk { border-color: var(--ember-2); } .mc-otip-group.is-perk h5 { color: var(--ember-2); }
+.mc-otip-group.is-con { border-color: var(--blood-hi); } .mc-otip-group.is-con h5 { color: #ff7a6b; }
+.mc-otip-group.is-subs { border-color: #b48cff; } .mc-otip-group.is-subs h5 { color: #c9aaff; }
+.mc-otip-kit { margin: 10px 0 0; font-size: 14px; color: var(--text-dim); }
+.mc-otip-kit b { color: var(--gold); font-family: var(--f-head); font-size: 12px; letter-spacing: .06em; }
+.mc-otip-note { margin: 10px 0 0; font-size: 12px; font-style: italic; color: var(--text-dim); opacity: .75; }
+@media (max-width: 760px) {
+  .mc-sheet-head.has-banner { padding-right: 0; }
+  .mc-sheet-banner { position: static; display: block; margin: 0 0 8px; }
+}
+
+/* race features on the 3D figure (14 Dec 2026): shapes from js/minecraft-looks.js */
+.mc-look, .mc-look-g, .mc-look-in { position: absolute; transform-style: preserve-3d; }
+.mc-look-box .mc-face { box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .18); }
+.mc-look.is-flap .is-left > .mc-look-in { animation: mc-flap-l 4s ease-in-out infinite alternate; }
+.mc-look.is-flap .is-right > .mc-look-in { animation: mc-flap-r 4s ease-in-out infinite alternate; }
+@keyframes mc-flap-l { from { transform: rotateY(-8deg); } to { transform: rotateY(10deg); } }
+@keyframes mc-flap-r { from { transform: rotateY(8deg); } to { transform: rotateY(-10deg); } }
+.mc-look.is-sway .is-seg > .mc-look-in { animation: mc-sway 2.6s ease-in-out infinite alternate; }
+@keyframes mc-sway { from { transform: rotateY(-9deg); } to { transform: rotateY(9deg); } }

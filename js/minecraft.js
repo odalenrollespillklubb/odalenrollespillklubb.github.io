@@ -16,7 +16,7 @@
 
   var page = document.body;
   var lang = /^(nb|en)$/.test(qs.get('lang') || '') ? qs.get('lang') : (localStorage.getItem('ork_mc_lang') || 'nb');
-  var status = null, players = [], loadedPlayers = false, sortKey = 'level', view = 'gate', mapMeta = null, mapReady = false;
+  var status = null, players = [], loadedPlayers = false, sortKey = 'level', view = 'gate', mapMeta = null, mapReady = false, mapClaims = null, mapRedraw = null;
 
   // ---------- small helpers ----------
   function t(nb, en) { return lang === 'nb' ? nb : en; }
@@ -270,7 +270,9 @@
       a.appendChild(head(p, 6));
       var tx = el('span', 'mc-pc-text');
       tx.appendChild(el('span', 'mc-pc-name', p.name));
-      if (p.title) tx.appendChild(el('span', 'mc-pc-title', p.title));
+      var ct = (p.cosmetics || {}).title;
+      if (ct && ct.text) tx.appendChild(mcText(ct.text, 'mc-pc-title is-cosmetic', 'span'));
+      else if (p.title) tx.appendChild(el('span', 'mc-pc-title', p.title));
       tx.appendChild(el('span', 'mc-pc-line', [p.race, p['class']].filter(Boolean).join(' · ') || t('Ingen rase valgt ennå', 'No race chosen yet')));
       var seen = el('span', 'mc-pc-seen' + (p.online ? ' is-online' : ''), p.online ? t('Pålogget nå', 'Online now') : t('Sist sett ', 'Last seen ') + ago(p.lastSeen));
       tx.appendChild(seen);
@@ -332,12 +334,273 @@
     });
   }
 
+  // ---------- Minecraft text with & colour codes (cosmetic titles) ----------
+  var MC_COLORS = { '0': '#000000', '1': '#0000aa', '2': '#00aa00', '3': '#00aaaa', '4': '#aa0000', '5': '#aa00aa',
+    '6': '#ffaa00', '7': '#aaaaaa', '8': '#555555', '9': '#5555ff', a: '#55ff55', b: '#55ffff', c: '#ff5555',
+    d: '#ff55ff', e: '#ffff55', f: '#ffffff' };
+  function mcText(str, cls, tag) {
+    var box = el(tag || 'p', cls);
+    var color = null, bold = false, italic = false, under = false, strike = false, buf = '';
+    function flush() {
+      if (!buf) return;
+      var sp = el('span', '', buf);
+      if (color) sp.style.color = color;
+      if (bold) sp.style.fontWeight = '700';
+      if (italic) sp.style.fontStyle = 'italic';
+      var deco = [under ? 'underline' : '', strike ? 'line-through' : ''].join(' ').trim();
+      if (deco) sp.style.textDecoration = deco;
+      box.appendChild(sp);
+      buf = '';
+    }
+    var s = String(str).replace(/\u00a7/g, '&');
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i), k = s.charAt(i + 1).toLowerCase();
+      if (c === '&' && /[0-9a-fk-or]/.test(k)) {
+        flush();
+        if (MC_COLORS[k]) { color = MC_COLORS[k]; bold = italic = under = strike = false; }
+        else if (k === 'l') bold = true;
+        else if (k === 'o') italic = true;
+        else if (k === 'n') under = true;
+        else if (k === 'm') strike = true;
+        else if (k === 'r') { color = null; bold = italic = under = strike = false; }
+        i++;
+      } else if (c === '&' && k === '#' && /^[0-9a-f]{6}$/i.test(s.substr(i + 2, 6))) {
+        flush(); color = '#' + s.substr(i + 2, 6); i += 7;
+      } else buf += c;
+    }
+    flush();
+    return box;
+  }
+
+  // ---------- race and class window ----------
+  // window.ORK_ORIGINS comes from js/minecraft-origins.js (design/website/build_origins.py). Power texts are English.
+  var tipOpen = null;
+  function originChip(name) {
+    var o = (window.ORK_ORIGINS || {})[name];
+    if (!o) return el('span', 'mc-chip', name);
+    var wrap = el('span', 'mc-origin');
+    var b = el('button', 'mc-chip mc-chip-origin');
+    b.type = 'button';
+    b.setAttribute('aria-expanded', 'false');
+    if (o.icon) {
+      var ic = el('img', 'mc-origin-ico');
+      ic.src = 'assets/images/minecraft/origins/' + o.icon + '.png';
+      ic.alt = '';
+      b.appendChild(ic);
+    }
+    b.appendChild(document.createTextNode(name));
+    var tip = originCard(o);
+    wrap.appendChild(b);
+    wrap.appendChild(tip);
+    wrap.close = function () { show(false); };
+    function show(on) {
+      if (on && tipOpen && tipOpen !== wrap) tipOpen.close();
+      wrap.classList.toggle('is-open', on);
+      b.setAttribute('aria-expanded', on ? 'true' : 'false');
+      tipOpen = on ? wrap : (tipOpen === wrap ? null : tipOpen);
+      // On small screens the window is a panel at the bottom of the screen; it has to live in <body> then,
+      // because the view's entry animation (a transform) would pin a fixed panel to the view instead.
+      var sheet = on && matchMedia('(max-width: 760px)').matches;
+      tip.classList.toggle('is-sheet', sheet);
+      tip.classList.toggle('is-shown', on);
+      if (sheet) document.body.appendChild(tip); else if (tip.parentNode !== wrap) wrap.appendChild(tip);
+      if (on && !sheet) {
+        tip.classList.remove('is-left');
+        var r = tip.getBoundingClientRect();
+        if (r.right > window.innerWidth - 8) tip.classList.add('is-left');
+      }
+    }
+    wrap.addEventListener('mouseenter', function () { if (matchMedia('(hover: hover)').matches) show(true); });
+    wrap.addEventListener('mouseleave', function () { if (matchMedia('(hover: hover)').matches) show(false); });
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); show(!wrap.classList.contains('is-open')); });
+    b.addEventListener('focus', function () { show(true); });
+    wrap.addEventListener('focusout', function (ev) { if (!wrap.contains(ev.relatedTarget) && !tip.contains(ev.relatedTarget)) show(false); });
+    wrap.tip = tip;
+    return wrap;
+  }
+  document.addEventListener('click', function (ev) {
+    if (tipOpen && !tipOpen.contains(ev.target) && !tipOpen.tip.contains(ev.target)) tipOpen.close();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && tipOpen) tipOpen.close();
+  });
+
+  function originCard(o) {
+    var c = el('div', 'mc-otip');
+    c.setAttribute('role', 'tooltip');
+    var h = el('div', 'mc-otip-head');
+    if (o.icon) { var ic = el('img'); ic.src = 'assets/images/minecraft/origins/' + o.icon + '.png'; ic.alt = ''; h.appendChild(ic); }
+    var ht = el('div');
+    ht.appendChild(el('b', '', o.name));
+    ht.appendChild(el('span', '', o.kind === 'race' ? t('Rase', 'Race') : t('Klasse', 'Class')));
+    h.appendChild(ht);
+    c.appendChild(h);
+    if (o.desc) c.appendChild(el('p', 'mc-otip-desc', o.desc));
+    var facts = el('dl', 'mc-otip-facts');
+    function fact(label, value) {
+      if (!value || (value.join && !value.length)) return;
+      facts.appendChild(el('dt', '', label));
+      facts.appendChild(el('dd', '', value.join ? value.join(', ') : value));
+    }
+    fact(t('Evneverdier', 'Ability scores'), o.scores);
+    fact(t('Redningskast', 'Saving throws'), o.saves);
+    fact(t('Trylleevne', 'Casting'), o.casting);
+    fact(t('Ferdigheter', 'Skills'), o.skills);
+    if (facts.children.length) c.appendChild(facts);
+    function group(cls, label, rows) {
+      if (!rows || !rows.length) return;
+      var g = el('div', 'mc-otip-group ' + cls);
+      g.appendChild(el('h5', '', label));
+      var ul = el('ul');
+      rows.forEach(function (r) {
+        var li = el('li');
+        li.appendChild(el('b', '', r.t));
+        if (r.d) li.appendChild(el('span', '', r.d));
+        ul.appendChild(li);
+      });
+      g.appendChild(ul);
+      c.appendChild(g);
+    }
+    var key = o.kind === 'race' ? 'Z' : 'X';
+    group('is-ability', t('Evne (tast ', 'Ability (key ') + key + ')', o.ability);
+    group('is-pro', t('Styrker', 'Strengths'), o.traits.concat(o.feature ? [o.feature] : []));
+    group('is-perk', t('Hverdagsfordel', 'Everyday perk'), o.perk);
+    group('is-con', t('Svakhet', 'Weakness'), o.weakness);
+    if (o.subs && o.subs.length) {
+      group('is-subs', t('Underklasser (ferdighetstreet)', 'Subclasses (skill tree)'),
+        o.subs.map(function (s) { return { t: s.t, d: s.d + (s.cap ? ' ' + t('Topp: ', 'Capstone: ') + s.cap + '.' : '') }; }));
+    }
+    if (o.kit) { var k = el('p', 'mc-otip-kit'); k.appendChild(el('b', '', t('Startutstyr: ', 'Starting kit: '))); k.appendChild(document.createTextNode(o.kit)); c.appendChild(k); }
+    if (lang === 'nb') c.appendChild(el('p', 'mc-otip-note', 'Teksten er hentet fra spillet, derfor på engelsk.'));
+    return c;
+  }
+
   // ---------- one player: the character sheet ----------
+  // ---------- items: icons, Minecraft-style tooltips, coins (14 Dec 2026) ----------
+  // Items come as { id, count, name, color, lines: [ [ [text, "#rrggbb"], ... ], ... ] } (ORK Core web export);
+  // icons are drawn by server_tools/web/item_icons.py into items/<ns>/<path>.png next to the data.
+  var COINS = [['sun', 4096, 'sun', 'suns'], ['crown', 512, 'crown', 'crowns'], ['cog', 64, 'cog', 'cogs'],
+    ['sprocket', 16, 'sprocket', 'sprockets'], ['bevel', 8, 'bevel', 'bevels'], ['spur', 1, 'spur', 'spurs']];
+  function coinRow(spurs, cls) {
+    var row = el('span', 'mc-coins' + (cls ? ' ' + cls : ''));
+    var left = Math.max(0, Math.floor(spurs || 0)), any = false;
+    COINS.forEach(function (c) {
+      var n = Math.floor(left / c[1]);
+      left -= n * c[1];
+      if (!n) return;
+      any = true;
+      var b = el('span', 'mc-coin');
+      var im = el('img'); im.src = 'assets/images/minecraft/coins/' + c[0] + '.png'; im.alt = '';
+      b.appendChild(im);
+      b.appendChild(el('b', '', fmtNum(n)));
+      b.title = fmtNum(n) + ' ' + (n === 1 ? c[2] : c[3]);
+      row.appendChild(b);
+    });
+    if (!any) row.appendChild(el('span', 'mc-coin is-empty', t('Ingen mynter', 'No coins')));
+    return row;
+  }
+  function itemIcon(it, cls) {
+    var box = el('span', 'mc-item-ico' + (cls ? ' ' + cls : ''));
+    var id = String(it.id || ''), i = id.indexOf(':');
+    var ns = i < 0 ? 'minecraft' : id.slice(0, i), path = i < 0 ? id : id.slice(i + 1);
+    if (/^[a-z0-9_.-]+$/.test(ns) && /^[a-z0-9_./-]+$/.test(path)) {
+      var im = el('img');
+      im.alt = '';
+      im.loading = 'lazy';
+      im.src = DATA + 'items/' + ns + '/' + path + '.png';
+      im.onerror = function () { im.remove(); box.classList.add('is-blank'); box.textContent = (it.name || '?').charAt(0); };
+      box.appendChild(im);
+    }
+    if (it.count > 1) box.appendChild(el('em', '', it.count));
+    return box;
+  }
+  var itemTipEl = null;
+  function itemTipHide() { if (itemTipEl) { itemTipEl.remove(); itemTipEl = null; } }
+  function itemTipShow(anchor, it, extra) {
+    itemTipHide();
+    var c = el('div', 'mc-itip');
+    c.setAttribute('role', 'tooltip');
+    var nm = el('p', 'mc-itip-name', it.name || it.id);
+    if (it.color) nm.style.color = it.color;
+    c.appendChild(nm);
+    (it.lines || []).forEach(function (line) {
+      var p = el('p', 'mc-itip-line');
+      if (!line.length) p.innerHTML = '&nbsp;';
+      line.forEach(function (seg) {
+        var sp = el('span', '', seg[0]);
+        if (seg[1]) sp.style.color = seg[1];
+        p.appendChild(sp);
+      });
+      c.appendChild(p);
+    });
+    if (extra) c.appendChild(extra);
+    c.appendChild(el('p', 'mc-itip-id', it.id));
+    document.body.appendChild(c);
+    var r = anchor.getBoundingClientRect(), w = c.offsetWidth, h = c.offsetHeight;
+    var x = r.right + 10, y = r.top;
+    if (x + w > window.innerWidth - 8) x = Math.max(8, r.left - w - 10);
+    if (y + h > window.innerHeight - 8) y = Math.max(8, window.innerHeight - h - 8);
+    c.style.left = x + 'px'; c.style.top = y + 'px';
+    itemTipEl = c;
+  }
+  function itemTipOn(node, it, extra) {
+    node.tabIndex = 0;
+    node.addEventListener('mouseenter', function () { itemTipShow(node, it, extra && extra()); });
+    node.addEventListener('mouseleave', itemTipHide);
+    node.addEventListener('focus', function () { itemTipShow(node, it, extra && extra()); });
+    node.addEventListener('blur', itemTipHide);
+  }
+  window.addEventListener('scroll', itemTipHide, { passive: true });
+  var SLOT_NAMES = { head: ['Hjelm', 'Helmet'], chest: ['Brynje', 'Chest'], legs: ['Bein', 'Legs'], feet: ['Støvler', 'Boots'],
+    mainhand: ['Hovedhånd', 'Main hand'], offhand: ['Annen hånd', 'Off hand'] };
+  function slotName(slot) {
+    if (SLOT_NAMES[slot]) return t(SLOT_NAMES[slot][0], SLOT_NAMES[slot][1]);
+    var s = String(slot).replace(/^curios:/, '').replace(/_/g, ' ');
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function gearPanel(gear) {
+    var wrap = el('div', 'mc-gear');
+    var main = el('div', 'mc-gear-main'), extra = el('div', 'mc-gear-extra');
+    ['head', 'chest', 'legs', 'feet', 'mainhand', 'offhand'].forEach(function (slot) {
+      var g = gear.filter(function (x) { return x.slot === slot; })[0];
+      main.appendChild(gearSlot(slot, g && g.item));
+    });
+    gear.forEach(function (g) { if (/^curios:/.test(g.slot)) extra.appendChild(gearSlot(g.slot, g.item)); });
+    wrap.appendChild(main);
+    if (extra.children.length) {
+      wrap.appendChild(el('p', 'mc-gear-sub', t('Relikvier og trinkets', 'Relics and trinkets')));
+      wrap.appendChild(extra);
+    }
+    return wrap;
+  }
+  function gearSlot(slot, it) {
+    var d = el('div', 'mc-slot' + (it ? '' : ' is-empty'));
+    if (it) {
+      d.appendChild(itemIcon(it));
+      var tx = el('span', 'mc-slot-text');
+      var nm = el('b', '', it.name || it.id);
+      if (it.color) nm.style.color = it.color;
+      tx.appendChild(nm);
+      tx.appendChild(el('small', '', slotName(slot)));
+      d.appendChild(tx);
+      itemTipOn(d, it);
+    } else {
+      d.appendChild(el('span', 'mc-item-ico is-blank'));
+      var tx2 = el('span', 'mc-slot-text');
+      tx2.appendChild(el('b', '', t('Tom', 'Empty')));
+      tx2.appendChild(el('small', '', slotName(slot)));
+      d.appendChild(tx2);
+    }
+    return d;
+  }
+
   function renderSheet() {
     var box = $('pl-sheet');
     if (!loadedPlayers) { box.innerHTML = ''; box.appendChild(el('p', 'mc-sheet-missing', t('Henter ...', 'Loading ...'))); return; }
     var p = players.filter(function (x) { return x.name.toLowerCase() === String(sheetName || '').toLowerCase(); })[0];
     stopFigure();
+    if (tipOpen) tipOpen.close();
+    itemTipHide();
     box.innerHTML = '';
     if (!p) {
       box.appendChild(el('p', 'mc-sheet-missing', t('Fant ingen eventyrer med det navnet.', 'No adventurer by that name.')));
@@ -347,6 +610,12 @@
 
     // left: stage with the 3D figure
     var stage = el('div', 'mc-stage');
+    if ((p.cosmetics || {}).background) {
+      var bd = el('div', 'mc-backdrop');
+      bd.style.backgroundImage = 'url("assets/images/minecraft/cosmetics/backdrop_' + p.cosmetics.background + '.png")';
+      stage.appendChild(bd);
+      if (p.cosmetics.backgroundName) stage.title = p.cosmetics.backgroundName;
+    }
     stage.appendChild(el('div', 'mc-rays'));
     stage.appendChild(el('div', 'mc-pedestal'));
     var fig = el('div', 'mc-figure');
@@ -364,10 +633,21 @@
     lv.appendChild(el('b', '', p.level || 1));
     hd.appendChild(lv);
     hd.appendChild(el('h2', 'mc-sheet-name', p.name));
-    if (p.title) hd.appendChild(el('p', 'mc-sheet-title', p.title));
+    var cos = p.cosmetics || {};
+    if (cos.title && cos.title.text) hd.appendChild(mcText(cos.title.text, 'mc-sheet-title is-cosmetic'));
+    else if (p.title) hd.appendChild(el('p', 'mc-sheet-title', p.title));
+    if (cos.banner) {
+      var bn = el('img', 'mc-sheet-banner');
+      bn.src = 'assets/images/minecraft/cosmetics/banner_' + cos.banner + '.png';
+      bn.alt = cos.bannerName || '';
+      bn.title = cos.bannerName || '';
+      bn.onerror = function () { bn.remove(); };
+      hd.appendChild(bn);
+      hd.classList.add('has-banner');
+    }
     var line = el('div', 'mc-sheet-line');
-    if (p.race) line.appendChild(el('span', 'mc-chip', p.race));
-    if (p['class']) line.appendChild(el('span', 'mc-chip', p['class']));
+    if (p.race) line.appendChild(originChip(p.race));
+    if (p['class']) line.appendChild(originChip(p['class']));
     line.appendChild(el('span', 'mc-chip' + (p.online ? ' is-online' : ''), p.online ? t('Pålogget nå', 'Online now') : t('Sist sett ', 'Last seen ') + ago(p.lastSeen)));
     hd.appendChild(line);
     r.appendChild(hd);
@@ -402,6 +682,21 @@
       });
       sec.appendChild(sc);
     }
+
+    // purse: the Numismatics bank (exact, unless the player hid it with /orkstats web bank off)
+    if (typeof p.bank === 'number') {
+      var ps = section(r, t('Pungen', 'The purse'));
+      var purse = el('div', 'mc-purse');
+      var big = el('div', 'mc-purse-total');
+      big.appendChild(el('b', '', fmtNum(p.bank)));
+      big.appendChild(el('span', '', p.bank === 1 ? 'spur' : 'spurs'));
+      purse.appendChild(big);
+      purse.appendChild(coinRow(p.bank));
+      ps.appendChild(purse);
+    }
+
+    // equipment: armour, hands, Curios slots
+    if (p.gear && p.gear.length) section(r, t('Utstyr', 'Equipment')).appendChild(gearPanel(p.gear));
 
     // guilds
     var gs = section(r, t('Laugene', 'The guilds'));
@@ -472,7 +767,7 @@
 
     var foot = [];
     if (p.advancements) foot.push(t('Advancements: ', 'Advancements: ') + p.advancements.done + ' / ' + p.advancements.total);
-    if (p.bank !== undefined) foot.push(t('Banken: ', 'Bank: ') + (typeof p.bank === 'number' ? fmtNum(p.bank) + ' spurs' : p.bank));
+    if (p.bank !== undefined && typeof p.bank !== 'number') foot.push(t('Banken: ', 'Bank: ') + p.bank);
     if (foot.length) r.appendChild(el('p', 'mc-sheet-foot', foot.join(' · ')));
     box.appendChild(r);
   }
@@ -529,7 +824,8 @@
         if (grow) b.style.transform = 'scale3d(' + (w + grow) / w + ',' + (h + grow) / h + ',' + (d + grow) / d + ')';
         return b;
       }
-      // a pivot at (x, y) in skin pixels from the feet (y up); the box hangs from it by dy
+      // a pivot at (x, y) in skin pixels from the feet (y up); the box hangs from it by dy. Returns the inner box
+      // holder, so race features can be hung on the head and body.
       function part(x, y, dy, cls, boxes) {
         var pv = el('div', 'mc-pivot' + (cls ? ' ' + cls : ''));
         pv.style.transform = 'translate3d(' + x * PX + 'px,' + -y * PX + 'px,0)';
@@ -543,19 +839,25 @@
         pv.style.transform = '';
         wrap.appendChild(pv);
         rot.appendChild(wrap);
+        return inner;
       }
       var ax = 4 + aw / 2;
       part(-2, 12, -6, '', [box(4, 12, 4, 0, 16), legacy ? null : box(4, 12, 4, 0, 32, .5)]);                       // right leg
       part(2, 12, -6, '', [legacy ? box(4, 12, 4, 0, 16) : box(4, 12, 4, 16, 48), legacy ? null : box(4, 12, 4, 0, 48, .5)]); // left leg
-      part(0, 18, 0, '', [box(8, 12, 4, 16, 16), legacy ? null : box(8, 12, 4, 16, 32, .5)]);                        // body
+      var bodyIn = part(0, 18, 0, '', [box(8, 12, 4, 16, 16), legacy ? null : box(8, 12, 4, 16, 32, .5)]);           // body
       part(-ax, 24, -6, 'is-arm-r', [box(aw, 12, 4, 40, 16), legacy ? null : box(aw, 12, 4, 40, 32, .5)]);           // right arm
       part(ax, 24, -6, 'is-arm-l', [legacy ? box(aw, 12, 4, 40, 16) : box(aw, 12, 4, 32, 48), legacy ? null : box(aw, 12, 4, 48, 48, .5)]); // left arm
-      part(0, 24, 4, 'is-head', [box(8, 8, 8, 0, 0), box(8, 8, 8, 32, 0, 1)]);                                    // head and hat
+      var headIn = part(0, 24, 4, 'is-head', [box(8, 8, 8, 0, 0), box(8, 8, 8, 32, 0, 1)]);                       // head and hat
+      addLooks(p, headIn, bodyIn, colors);
     }
+
+    // Auto colours for race features come from the skin, as in the game (LookRender): skin tone, hair, horn.
+    var colors = [0xC8946B, 0x4A3020, 0x2E1E16];
 
     if (url) {
       var img = new Image();
       img.onload = function () { if (fig === state) draw(img.naturalHeight === 32 ? 32 : 64); };
+      if (p.looks) sampleSkin(url, function (c) { colors = c; if (fig === state) draw(img.naturalHeight === 32 ? 32 : 64); });
       img.onerror = function () { if (fig === state) { url = null; host.classList.add('is-blank'); draw(64); } };
       img.src = url;
     } else {
@@ -590,6 +892,109 @@
     state.raf = requestAnimationFrame(tick);
   }
 
+  // ---------- race features on the 3D figure ----------
+  // window.ORK_LOOKS (js/minecraft-looks.js) holds the same shapes the game draws (design/orkui/make_look_models.py).
+  // players.json "looks": { part: { s: style, c: 0xRRGGBB or -1 = Auto } }. Model units: +x = the model's left,
+  // y down, -z = the face; CSS here has the same x and y and +z towards the viewer, so z and the x/y turns flip.
+  function addLooks(p, headIn, bodyIn, auto) {
+    var data = window.ORK_LOOKS, looks = p.looks;
+    if (!data || !looks) return;
+    Object.keys(looks).forEach(function (id) {
+      var part = data.parts[id], sel = looks[id];
+      if (!part || !sel) return;
+      var m = part.styles[String(sel.s)];
+      if (!m) return;
+      var col = sel.c >= 0 ? sel.c : lookAuto(m.auto, auto);
+      // the model's origin: the neck for the head (4 px under the head's centre), the top of the body (6 px above its centre)
+      var host = el('div', 'mc-look' + (m.anim ? ' is-' + m.anim : ''));
+      host.style.transform = part.bone === 'body' ? 'translate3d(0,' + -6 * PX + 'px,0)' : 'translate3d(0,' + 4 * PX + 'px,0)';
+      m.groups.forEach(function (g) {
+        if (g.mirror) { host.appendChild(lookGroup(g, 1, col, 'is-left')); host.appendChild(lookGroup(g, -1, col, 'is-right')); }
+        else host.appendChild(lookGroup(g, 1, col, g.name === 'left' ? 'is-left' : g.name === 'right' ? 'is-right' : ''));
+      });
+      (part.bone === 'body' ? bodyIn : headIn).appendChild(host);
+    });
+  }
+  function lookAuto(from, auto) {
+    if (from === 'hair') return auto[1];
+    if (from === 'horn') return auto[2];
+    if (from && from.charAt(0) === '#') return parseInt(from.slice(1), 16);
+    return auto[0];
+  }
+  function lookGroup(g, side, col, cls) {
+    var pz = g.pose, d = el('div', 'mc-look-g' + (cls ? ' ' + cls : '') + (g.name && /^s\d/.test(g.name) ? ' is-seg' : ''));
+    d.style.transform = 'translate3d(' + pz[0] * side * PX + 'px,' + pz[1] * PX + 'px,' + -pz[2] * PX + 'px) rotateZ(' +
+      pz[5] * side + 'rad) rotateY(' + -pz[4] * side + 'rad) rotateX(' + -pz[3] + 'rad)';
+    var inner = el('div', 'mc-look-in');
+    d.appendChild(inner);
+    g.boxes.forEach(function (b) {
+      var x = side > 0 ? b[0] : -b[0] - b[3];
+      inner.appendChild(lookBox(x, b[1], b[2], b[3], b[4], b[5], col));
+    });
+    (g.children || []).forEach(function (c) { inner.appendChild(lookGroup(c, side, col, '')); });
+    return d;
+  }
+  function shade(rgb, f) {
+    var r = Math.min(255, Math.round((rgb >> 16 & 255) * f)), gg = Math.min(255, Math.round((rgb >> 8 & 255) * f)),
+      b = Math.min(255, Math.round((rgb & 255) * f));
+    return 'rgb(' + r + ',' + gg + ',' + b + ')';
+  }
+  function lookBox(x, y, z, w, h, d, col) {
+    var b = el('div', 'mc-box mc-look-box');
+    b.style.transform = 'translate3d(' + (x + w / 2) * PX + 'px,' + (y + h / 2) * PX + 'px,' + -(z + d / 2) * PX + 'px)';
+    function f(fw, fh, tf, light) {
+      var e = el('div', 'mc-face');
+      e.style.width = fw * PX + 'px';
+      e.style.height = fh * PX + 'px';
+      e.style.left = -fw * PX / 2 + 'px';
+      e.style.top = -fh * PX / 2 + 'px';
+      e.style.background = shade(col, light);
+      e.style.transform = tf;
+      b.appendChild(e);
+    }
+    var hw = w * PX / 2, hh = h * PX / 2, hd = d * PX / 2;
+    f(w, h, 'translateZ(' + hd + 'px)', 1);                       // front (the model's -z)
+    f(w, h, 'rotateY(180deg) translateZ(' + hd + 'px)', 0.72);    // back
+    f(d, h, 'rotateY(-90deg) translateZ(' + hw + 'px)', 0.84);    // sides
+    f(d, h, 'rotateY(90deg) translateZ(' + hw + 'px)', 0.84);
+    f(w, d, 'rotateX(90deg) translateZ(' + hh + 'px)', 1.12);     // top
+    f(w, d, 'rotateX(-90deg) translateZ(' + hh + 'px)', 0.6);     // bottom
+    return b;
+  }
+  /** [skin tone, hair, horn] from the skin, like the game: the commonest colour of the forehead rows and of the
+   *  top of the head. Needs the skin served with CORS (GitHub Pages does); otherwise the fallbacks stay. */
+  function sampleSkin(url, done) {
+    var im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = function () {
+      try {
+        var w = im.naturalWidth, h = im.naturalHeight, k = w / 64;
+        var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+        var cx = cv.getContext('2d'); cx.drawImage(im, 0, 0);
+        var px = cx.getImageData(0, 0, w, h).data;
+        function mode(rects, def) {
+          var bk = {}, best = null;
+          rects.forEach(function (r) {
+            for (var y = r[1] * k; y < r[3] * k; y++) for (var x = r[0] * k; x < r[2] * k; x++) {
+              var i = (y * w + x) * 4;
+              if (px[i + 3] < 128) continue;
+              var key = (px[i] >> 5) << 6 | (px[i + 1] >> 5) << 3 | (px[i + 2] >> 5);
+              var s = bk[key] || (bk[key] = [0, 0, 0, 0]);
+              s[0]++; s[1] += px[i]; s[2] += px[i + 1]; s[3] += px[i + 2];
+            }
+          });
+          Object.keys(bk).forEach(function (q) { if (!best || bk[q][0] > best[0]) best = bk[q]; });
+          if (!best) return def;
+          return Math.round(best[1] / best[0]) << 16 | Math.round(best[2] / best[0]) << 8 | Math.round(best[3] / best[0]);
+        }
+        var skin = mode([[8, 10, 16, 14]], 0xC8946B), hair = mode([[8, 0, 16, 8], [24, 8, 32, 10]], 0x4A3020);
+        var horn = Math.round((hair >> 16 & 255) * 0.6) << 16 | Math.round((hair >> 8 & 255) * 0.6) << 8 | Math.round((hair & 255) * 0.6);
+        done([skin, hair, horn]);
+      } catch (e) { /* no CORS: keep the fallbacks */ }
+    };
+    im.src = url;
+  }
+
   // ---------- roster controls ----------
   $('pl-search').addEventListener('input', renderPlayers);
   $('pl-sort').addEventListener('change', function () { sortKey = this.value; renderPlayers(); });
@@ -612,9 +1017,13 @@
     var box = $('mc-map'), core = box.querySelector('.mc-map-core');
     var size = meta.tileSize || 512;
     var spawn = meta.spawn || [0, 0];
-    var view = { x: spawn[0], z: spawn[1], bpp: 2 };   // centre in blocks, blocks per screen pixel
+    var view = { x: spawn[0], z: spawn[1], bpp: 1 };   // centre in blocks, blocks per screen pixel
     var layer = el('div'); layer.style.position = 'absolute'; layer.style.inset = '0';
     box.insertBefore(layer, box.firstChild);
+    // claims and the Låvendell ring are drawn on a canvas over the tiles (map/claims.json)
+    var cv = el('canvas', 'mc-map-claims'), ctx = cv.getContext('2d');
+    box.insertBefore(cv, layer.nextSibling);
+    var tip = el('div', 'mc-map-tip'); tip.hidden = true; box.appendChild(tip);
     var cache = {};
     function levelFor(bpp) {
       var best = meta.levels[0];
@@ -645,7 +1054,100 @@
       Object.keys(cache).forEach(function (k) { if (!want[k]) cache[k].style.display = 'none'; });
       core.style.left = (spawn[0] - view.x) / view.bpp + w / 2 + 'px';
       core.style.top = (spawn[1] - view.z) / view.bpp + h / 2 + 'px';
+      drawClaims(w, h);
     }
+    function drawClaims(w, h) {
+      var dpr = window.devicePixelRatio || 1;
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      var c = mapClaims;
+      if (!c) return;
+      function sx(bx) { return (bx - view.x) / view.bpp + w / 2; }
+      function sz(bz) { return (bz - view.z) / view.bpp + h / 2; }
+      var cpx = 16 / view.bpp;
+      (c.teams || []).forEach(function (tm) {
+        var town = tm.kind === 'server', col = town ? '#f7dc8e' : (tm.color || '#ffffff');
+        var set = tm._set;
+        if (!set) { set = tm._set = {}; tm.chunks.forEach(function (k) { set[k[0] + ',' + k[1]] = 1; }); }
+        ctx.globalAlpha = town ? 0.16 : 0.3;
+        ctx.fillStyle = col;
+        tm.chunks.forEach(function (k) {
+          var x = sx(k[0] * 16), z = sz(k[1] * 16);
+          if (x > w || z > h || x + cpx < 0 || z + cpx < 0) return;
+          ctx.fillRect(x, z, cpx + 0.5, cpx + 0.5);
+        });
+        // outline: only edges with no claimed neighbour of the same team
+        ctx.globalAlpha = 0.95;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = town ? 2 : 1.5;
+        ctx.beginPath();
+        tm.chunks.forEach(function (k) {
+          var x = sx(k[0] * 16), z = sz(k[1] * 16);
+          if (x > w || z > h || x + cpx < 0 || z + cpx < 0) return;
+          if (!set[k[0] + ',' + (k[1] - 1)]) { ctx.moveTo(x, z); ctx.lineTo(x + cpx, z); }
+          if (!set[k[0] + ',' + (k[1] + 1)]) { ctx.moveTo(x, z + cpx); ctx.lineTo(x + cpx, z + cpx); }
+          if (!set[(k[0] - 1) + ',' + k[1]]) { ctx.moveTo(x, z); ctx.lineTo(x, z + cpx); }
+          if (!set[(k[0] + 1) + ',' + k[1]]) { ctx.moveTo(x + cpx, z); ctx.lineTo(x + cpx, z + cpx); }
+        });
+        ctx.stroke();
+        // a name over each team's land once it is big enough on screen (Låvendell has its own label)
+        if (!town && tm.chunks.length) {
+          var mx = 0, mz = 0;
+          tm.chunks.forEach(function (k) { mx += k[0]; mz += k[1]; });
+          mx = (mx / tm.chunks.length + 0.5) * 16; mz = (mz / tm.chunks.length + 0.5) * 16;
+          if (Math.sqrt(tm.chunks.length) * cpx > 28) label(tm.name, sx(mx), sz(mz), 13, '#fff');
+        }
+      });
+      var hv = c.haven;
+      if (hv) {
+        var hx = sx(hv.x), hz = sz(hv.z), r = hv.radius / view.bpp;
+        ctx.globalAlpha = 0.85;
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = '#ff8a3d';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(hx, hz, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        label(hv.name || 'Låvendell', hx, hz - Math.max(18, Math.min(r * 0.55, 60)), view.bpp > 8 ? 13 : 17, '#f7dc8e');
+      }
+      ctx.globalAlpha = 1;
+    }
+    function label(text, x, y, px, col) {
+      ctx.globalAlpha = 1;
+      ctx.font = '700 ' + px + "px Cinzel, Georgia, serif";
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(10, 8, 16, .85)'; ctx.lineJoin = 'round';
+      ctx.strokeText(text, x, y);
+      ctx.fillStyle = col; ctx.fillText(text, x, y);
+    }
+    // hover: whose land is this?
+    function whoAt(bx, bz) {
+      var c = mapClaims;
+      if (!c) return null;
+      var key = Math.floor(bx / 16) + ',' + Math.floor(bz / 16), hit = null;
+      (c.teams || []).forEach(function (tm) { if (!hit && tm._set && tm._set[key]) hit = tm; });
+      if (hit) return hit.kind === 'server'
+        ? t('Låvendell, byen', 'Låvendell, the town')
+        : t('Land som tilhører ', 'Land of ') + hit.name;
+      var hv = c.haven;
+      if (hv && Math.hypot(bx - hv.x, bz - hv.z) <= hv.radius)
+        return t('Låvendells trygge sone: ingen monstre', "Låvendell's safe haven: no monsters");
+      return null;
+    }
+    box.addEventListener('mousemove', function (e) {
+      if (drag) { tip.hidden = true; return; }
+      var r = box.getBoundingClientRect(), mx = e.clientX - r.left, mz = e.clientY - r.top;
+      var bx = view.x + (mx - r.width / 2) * view.bpp, bz = view.z + (mz - r.height / 2) * view.bpp;
+      var who = whoAt(bx, bz);
+      if (!who) { tip.hidden = true; return; }
+      tip.textContent = who;
+      tip.hidden = false;
+      tip.style.left = mx + 14 + 'px'; tip.style.top = mz + 14 + 'px';
+    });
+    box.addEventListener('mouseleave', function () { tip.hidden = true; });
+    mapRedraw = draw;
     var drag = null;
     box.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY }; box.setPointerCapture(e.pointerId); });
     box.addEventListener('pointermove', function (e) {
@@ -666,7 +1168,75 @@
     box.style.touchAction = 'none';
     draw();
   }
+  // ---------- the auction house (auction.json from ORK Core's web export) ----------
+  var auction = null, ahQuery = '';
+  function loadAuction() {
+    getJson('auction.json').then(function (a) {
+      if (!a || !a.listings) return;
+      auction = a;
+      $('ah').hidden = false;
+      renderAuction();
+    }).catch(function () { /* no auction house data */ });
+  }
+  function renderAuction() {
+    if (!auction) return;
+    var list = $('ah-list');
+    itemTipHide();
+    list.innerHTML = '';
+    var q = ahQuery.trim().toLowerCase();
+    var rows = auction.listings.filter(function (l) {
+      if (!q) return true;
+      return (l.item.name || '').toLowerCase().indexOf(q) >= 0 || (l.seller || '').toLowerCase().indexOf(q) >= 0 ||
+        (l.item.id || '').toLowerCase().indexOf(q) >= 0;
+    });
+    $('ah-count').textContent = auction.listings.length
+      ? fmtNum(auction.listings.length) + t(' varer til salgs', ' items for sale') + ' · ' + t('oppdatert ', 'updated ') + ago(auction.generated)
+      : '';
+    if (!rows.length) {
+      list.appendChild(el('p', 'mc-ah-empty', auction.listings.length ? t('Ingen treff.', 'Nothing matches.')
+        : t('Ingen varer til salgs akkurat nå. Bruk en Auction House-blokk i spillet for å legge ut noe.',
+          'Nothing for sale right now. Use an Auction House in game to list something.')));
+      return;
+    }
+    rows.forEach(function (l) {
+      var d = el('div', 'mc-ah-row');
+      d.appendChild(itemIcon(l.item));
+      var mid = el('div', 'mc-ah-mid');
+      var nm = el('b', 'mc-ah-name', l.item.name || l.item.id);
+      if (l.item.color) nm.style.color = l.item.color;
+      mid.appendChild(nm);
+      var sub = el('small');
+      sub.textContent = '×' + fmtNum(l.quantity) + (l.seller ? ' · ' + l.seller : '') +
+        (l.expires ? ' · ' + t('slutter ', 'ends ') + untilText(l.expires) : '');
+      mid.appendChild(sub);
+      d.appendChild(mid);
+      var pr = el('div', 'mc-ah-price');
+      pr.appendChild(coinRow(Math.round(l.price), 'is-small'));
+      var sp = Math.round(l.price);
+      pr.appendChild(el('small', '', fmtNum(sp) + (sp === 1 ? ' spur' : ' spurs') + (l.quantity > 1 ? t(' per stk.', ' each') : '')));
+      d.appendChild(pr);
+      itemTipOn(d, l.item);
+      list.appendChild(d);
+    });
+  }
+  function untilText(ms) {
+    var m = Math.round((ms - Date.now()) / 60000);
+    if (m <= 0) return t('snart', 'soon');
+    if (m < 60) return t('om ' + m + ' min', 'in ' + m + ' min');
+    var h = Math.round(m / 60);
+    if (h < 48) return t('om ' + h + ' t', 'in ' + h + ' h');
+    return t('om ' + Math.round(h / 24) + ' d', 'in ' + Math.round(h / 24) + ' d');
+  }
+
+  function loadClaims() {
+    getJson('map/claims.json').then(function (c) {
+      if (!c || !c.teams) return;
+      mapClaims = c;
+      if (mapRedraw) mapRedraw();
+    }).catch(function () { /* no claims file yet */ });
+  }
   function loadMap() {
+    loadClaims();
     getJson('map/index.json').then(function (m) {
       if (!m || !m.levels || !m.levels.length) return;
       mapMeta = m;
@@ -684,5 +1254,12 @@
   loadMap();
   setInterval(loadStatus, 60000);
   setInterval(function () { if (view !== 'player') loadPlayers(); }, 300000);
+  setInterval(loadClaims, 600000);
+  loadAuction();
+  setInterval(loadAuction, 600000);
+  (function () {
+    var q = $('ah-search');
+    if (q) q.addEventListener('input', function () { ahQuery = q.value; renderAuction(); });
+  })();
   setInterval(renderStatus, 1000);
 })();
