@@ -51,6 +51,8 @@
       <a href="#about" data-tab="about"><span lang="nb">Hva er det?</span><span lang="en">What is it?</span></a>
       <a href="#join" data-tab="join"><span lang="nb">Bli med</span><span lang="en">How to join</span></a>
       <a href="#players" data-tab="players"><span lang="nb">Spillere og info</span><span lang="en">Players &amp; info</span></a>
+      <a href="#map" data-tab="map"><span lang="nb">Kart</span><span lang="en">Map</span></a>
+      <a href="#auction" data-tab="auction"><span lang="nb">Auksjonshus</span><span lang="en">Auction house</span></a>
     </div>
     <button class="mc-lang" id="mc-lang" type="button" aria-label="Language / Språk">
       <span lang="nb">English</span><span lang="en">Norsk</span>
@@ -104,7 +106,7 @@
           <span class="mc-banner-cloth">
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 14l3 3 7-7"/></svg>
             <span class="mc-banner-title"><span lang="nb">Spillere og info</span><span lang="en">Players &amp; info</span></span>
-            <span class="mc-banner-sub"><span lang="nb">Eventyrerne, serverstatus, toppliste og kart</span><span lang="en">The adventurers, server status, rankings and map</span></span>
+            <span class="mc-banner-sub"><span lang="nb">Eventyrerne, serverstatus og toppliste</span><span lang="en">The adventurers, server status and rankings</span></span>
           </span>
         </a>
       </nav>
@@ -303,13 +305,13 @@
           <li><b>Minecraft: Java Edition</b> (kjøpt, med Microsoft-konto). Bedrock-versjonen (Xbox, Switch, mobil, «Minecraft for Windows») virker ikke.</li>
           <li>En PC med <b>minst 16 GB minne (RAM)</b>. 8 GB av dem går til spillet.</li>
           <li><b>Rundt 15 GB ledig plass</b> på disken.</li>
-          <li>Å stå på <b>hvitelisten</b>: send Minecraft-navnet ditt på Discord.</li>
+          <li>Å være med i <b>klubbens Discord</b>. Der setter du deg selv på hvitelisten (steg 6).</li>
         </ul>
         <ul lang="en">
           <li><b>Minecraft: Java Edition</b> (bought, with a Microsoft account). The Bedrock version (Xbox, Switch, mobile, "Minecraft for Windows") does not work.</li>
           <li>A PC with <b>at least 16 GB of memory (RAM)</b>. 8 GB of it goes to the game.</li>
           <li><b>About 15 GB of free disk space.</b></li>
-          <li>To be on the <b>whitelist</b>: send your Minecraft name on Discord.</li>
+          <li>To be in the <b>club Discord</b>. That is where you put yourself on the whitelist (step 6).</li>
         </ul>
       </div>
 
@@ -396,6 +398,24 @@
             <li>Log in with your Microsoft account if asked, and click <b>Play</b> again.</li>
             <li>The first start takes several minutes. You see the ORK logo while it loads. Wait for the main menu.</li>
           </ol>
+        </li>
+
+        <li class="mc-step" id="step-whitelist">
+          <h3><span lang="nb">Sett deg på hvitelisten</span><span lang="en">Get on the whitelist</span></h3>
+          <ol class="mc-sub" lang="nb">
+            <li>I klubbens Discord, skriv <code>/whitelist</code> og Minecraft-navnet ditt, for eksempel <code>/whitelist Tirco</code>.</li>
+            <li>Det første navnet du legger til regnes som ditt eget. Boten spør om det stemmer: trykk <b>Yes, that's me</b>.</li>
+            <li>Vil du ha med venner? Skriv <code>/whitelist</code> med navnet deres. Det er ingen grense, men det blir notert at det var du som inviterte dem, så velg folk du stoler på.</li>
+            <li><code>/myinvites</code> viser kontoen din og hvem du har invitert.</li>
+          </ol>
+          <ol class="mc-sub" lang="en">
+            <li>In the club Discord, type <code>/whitelist</code> and your Minecraft name, for example <code>/whitelist Tirco</code>.</li>
+            <li>The first name you add counts as your own. The bot asks you to confirm: click <b>Yes, that's me</b>.</li>
+            <li>Bringing friends? Type <code>/whitelist</code> with their names. There is no limit, but it is noted that you invited them, so pick people you trust.</li>
+            <li><code>/myinvites</code> shows your account and who you have invited.</li>
+          </ol>
+          <p class="mc-small" lang="nb">Er serveren nede, står navnet i kø og legges til så snart den starter.</p>
+          <p class="mc-small" lang="en">If the server is down, the name waits in a queue and is added as soon as it starts.</p>
         </li>
 
         <li class="mc-step">
@@ -525,8 +545,8 @@
         </details>
         <details>
           <summary><span lang="nb">«You are not white-listed on this server»</span><span lang="en">"You are not white-listed on this server"</span></summary>
-          <p lang="nb">Send Minecraft-navnet ditt på Discord, så legger vi deg til.</p>
-          <p lang="en">Send your Minecraft name on Discord and we will add you.</p>
+          <p lang="nb">Skriv <code>/whitelist DittNavn</code> i klubbens Discord (steg 6). Sjekk at navnet er stavet riktig. Var serveren nede, legges du til når den starter.</p>
+          <p lang="en">Type <code>/whitelist YourName</code> in the club Discord (step 6). Check the spelling. If the server was down, you are added when it starts.</p>
         </details>
         <details>
           <summary><span lang="nb">Stemmechatten virker ikke</span><span lang="en">Voice chat doesn't work</span></summary>
@@ -593,18 +613,37 @@
       </div>
       <p class="mc-small mc-optout" lang="nb">Oppdateres hvert tiende minutt mens serveren kjører. Vil du ikke stå her, skriv <code>/orkstats web off</code> i spillet.</p>
       <p class="mc-small mc-optout" lang="en">Updated every ten minutes while the server runs. Don't want to be listed? Type <code>/orkstats web off</code> in game.</p>
+    </div>
+  </section>
 
-      <section class="mc-mapbox" id="map" hidden>
-        <h3 class="mc-rule"><span lang="nb">Kartet</span><span lang="en">The map</span></h3>
-        <p class="mc-center" lang="nb">Verdenen sett ovenfra, tegnet på nytt hver natt. Bare land noen har sett, er med. Fargede ruter er land spillerne har tatt, den stiplede ringen er Låvendells trygge sone. Dra for å flytte, rull for å zoome.</p>
-        <p class="mc-center" lang="en">The world from above, redrawn every night. Only land someone has seen is on it. Coloured squares are claimed land; the dashed ring is Låvendell's safe haven. Drag to move, scroll to zoom.</p>
+  <!-- ============================== MAP ============================== -->
+  <section class="mc-view" data-view="map" hidden>
+    <div class="mc-wrap">
+      <header class="mc-hall">
+        <p class="mc-kicker"><span lang="nb">Kartrommet</span><span lang="en">The map room</span></p>
+        <h2><span lang="nb">Kartet</span><span lang="en">The map</span></h2>
+      </header>
+      <p class="mc-empty" id="map-none"><span lang="nb">Kartet er ikke tegnet ennå. Det tegnes hver gang serveren starter.</span><span lang="en">The map isn't drawn yet. It is drawn every time the server starts.</span></p>
+      <section class="mc-mapbox" id="map-box" hidden>
+                <p class="mc-center" lang="nb">Verdenen sett ovenfra, tegnet på nytt hver natt. Med er alt innen 500 blokker fra Låvendell, land rundt hvert krav og land noen har sett. Fargede ruter er land spillerne har tatt, den stiplede ringen er Låvendells trygge sone. Dra for å flytte, rull for å zoome.</p>
+        <p class="mc-center" lang="en">The world from above, redrawn every night. It shows everything within 500 blocks of Låvendell, the land around every claim, and land someone has seen. Coloured squares are claimed land; the dashed ring is Låvendell's safe haven. Drag to move, scroll to zoom.</p>
         <div class="mc-map" id="mc-map"><span class="mc-map-core" aria-hidden="true"></span></div>
         <p class="mc-small mc-center" id="map-updated"></p>
       </section>
 
+    </div>
+  </section>
+
+  <!-- ============================== AUCTION HOUSE ============================== -->
+  <section class="mc-view" data-view="auction" hidden>
+    <div class="mc-wrap mc-wrap--narrow">
+      <header class="mc-hall">
+        <p class="mc-kicker"><span lang="nb">Markedet i Låvendell</span><span lang="en">The market of Låvendell</span></p>
+        <h2><span lang="nb">Auksjonshuset</span><span lang="en">The auction house</span></h2>
+      </header>
+      <p class="mc-empty" id="ah-none"><span lang="nb">Ingen data fra auksjonshuset ennå.</span><span lang="en">No auction house data yet.</span></p>
       <section class="mc-ahbox" id="ah" hidden>
-        <h3 class="mc-rule"><span lang="nb">Auksjonshuset</span><span lang="en">The auction house</span></h3>
-        <p class="mc-center" lang="nb">Det som ligger ute til salgs i Låvendell nå. Pris i Numismatics-mynter. Kjøp og selg i spillet.</p>
+                <p class="mc-center" lang="nb">Det som ligger ute til salgs i Låvendell nå. Pris i Numismatics-mynter. Kjøp og selg i spillet.</p>
         <p class="mc-center" lang="en">What is for sale in Låvendell right now. Prices in Numismatics coins. Buy and sell in game.</p>
         <div class="mc-ah-tools"><label class="mc-search"><span aria-hidden="true">&#9906;</span><input type="search" id="ah-search" placeholder="Søk / Search" aria-label="Search the auction house"></label></div>
         <div class="mc-ah-list" id="ah-list"></div>

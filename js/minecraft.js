@@ -91,8 +91,8 @@
 
   // ---------- views (hash routing) ----------
   var ALIASES = { install: 'join', keys: 'join', controls: 'join', 'step-curseforge': 'join', 'step-zip': 'join', rules: 'about', features: 'about',
-    skilltree: 'about', status: 'players', map: 'players' };
-  var VIEWS = { gate: 1, about: 1, join: 1, players: 1, player: 1 };
+    skilltree: 'about', status: 'players', ah: 'auction', market: 'auction' };
+  var VIEWS = { gate: 1, about: 1, join: 1, players: 1, player: 1, map: 1, auction: 1 };
   var sheetName = null;
 
   function route() {
@@ -115,7 +115,7 @@
     });
     if (view !== 'player') stopFigure();
     if (view === 'player') renderSheet();
-    if (view === 'players' && mapMeta && !mapReady) initMap(mapMeta);
+    if (view === 'map' && mapMeta && !mapReady) initMap(mapMeta);
     if (anchor && $(anchor)) $(anchor).scrollIntoView({ behavior: 'smooth', block: 'start' });
     else if (changed || view === 'player') window.scrollTo(0, 0);
   }
@@ -1175,6 +1175,7 @@
       if (!a || !a.listings) return;
       auction = a;
       $('ah').hidden = false;
+      $('ah-none').hidden = true;
       renderAuction();
     }).catch(function () { /* no auction house data */ });
   }
@@ -1240,9 +1241,10 @@
     getJson('map/index.json').then(function (m) {
       if (!m || !m.levels || !m.levels.length) return;
       mapMeta = m;
-      $('map').hidden = false;
+      $('map-box').hidden = false;
+      $('map-none').hidden = true;
       $('map-updated').textContent = t('Tegnet ', 'Drawn ') + fmtTime(m.generated);
-      if (view === 'players' && !mapReady) initMap(m);
+      if (view === 'map' && !mapReady) initMap(m);
     }).catch(function () { /* no map yet */ });
   }
 

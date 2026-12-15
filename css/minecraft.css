@@ -1274,3 +1274,6 @@ body.mc-page {
 @keyframes mc-flap-r { from { transform: rotateY(8deg); } to { transform: rotateY(-10deg); } }
 .mc-look.is-sway .is-seg > .mc-look-in { animation: mc-sway 2.6s ease-in-out infinite alternate; }
 @keyframes mc-sway { from { transform: rotateY(-9deg); } to { transform: rotateY(9deg); } }
+
+/* map and auction house have their own views (15 Dec 2026) */
+.mc-view[data-view="auction"] .mc-ahbox, .mc-view[data-view="map"] .mc-mapbox { margin-top: 0; }
