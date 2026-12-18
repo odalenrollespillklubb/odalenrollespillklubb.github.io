@@ -10,13 +10,16 @@
   var DATA = 'https://tirco.github.io/ork-mc-data/';      // where push-stats.ps1 publishes (ends with /)
   var qs = new URLSearchParams(location.search);
   if (qs.get('data')) DATA = qs.get('data');               // ?data=/test/ for a local preview
-  var PROFILE_ZIP = '';                                    // link to the newest CurseForge profile zip ('' = hidden)
+  var PROFILE_ZIP_HD = '';                                 // links to the newest CurseForge profile zips ('' = hidden),
+  var PROFILE_ZIP_LITE = '';                               // made by client_profiles/make_editions.py
+  var LAUNCH = '';                                         // fallback opening time if status.json has none, e.g. '2027-01-15T18:00:00+01:00'
+  var OPEN_DAYS = 7;                                       // "the gates are open" shows this long after the opening
   var TZ = 'Europe/Oslo';
   var STALE_MIN = 25;                                      // a status older than this = server unavailable
 
   var page = document.body;
   var lang = /^(nb|en)$/.test(qs.get('lang') || '') ? qs.get('lang') : (localStorage.getItem('ork_mc_lang') || 'nb');
-  var status = null, players = [], loadedPlayers = false, sortKey = 'level', view = 'gate', mapMeta = null, mapReady = false, mapClaims = null, mapRedraw = null;
+  var status = null, players = [], loadedPlayers = false, sortKey = 'level', view = 'gate', mapMeta = null, mapReady = false, mapClaims = null, mapVillages = null, mapRedraw = null;
 
   // ---------- small helpers ----------
   function t(nb, en) { return lang === 'nb' ? nb : en; }
@@ -142,8 +145,11 @@
   });
 
   // ---------- profile zip link and missing screenshots ----------
-  var zip = $('zip-link');
-  if (PROFILE_ZIP) zip.href = PROFILE_ZIP; else zip.parentNode.style.display = 'none';
+  [['zip-link-hd', PROFILE_ZIP_HD], ['zip-link-lite', PROFILE_ZIP_LITE]].forEach(function (z) {
+    var a = $(z[0]);
+    if (!a) return;
+    if (z[1]) a.href = z[1]; else a.parentNode.style.display = 'none';
+  });
   all('.mc-shot img').forEach(function (img) {
     function gone() { img.parentNode.classList.add('is-missing'); }
     img.addEventListener('error', gone);
@@ -187,6 +193,15 @@
           'The server restarted at ' + fmtTime(status.generated) + '. It is usually back within a couple of minutes.');
         short = t('Tilbake om et par minutter.', 'Back in a couple of minutes.');
         online = '0';
+      } else if (status.maintenance && !stale) {
+        // /orkmaintenance on (ORK Core link/Maintenance): up, but only staff may join
+        state = 'maintenance';
+        title = t('Stengt for vedlikehold', 'Closed for maintenance');
+        msg = (status.maintenance.reason ? status.maintenance.reason + ' ' : '') +
+          t('Bare stab kan logge inn akkurat nå. Vi sier fra på Discord når den åpner igjen.',
+            'Only staff can join right now. We will say on Discord when it opens again.');
+        short = t('Stengt for vedlikehold.', 'Closed for maintenance.');
+        online = status.online + ' / ' + status.maxPlayers;
       } else if (status.state === 'stopped' || stale) {
         title = t('Serveren er utilgjengelig', 'The server is unavailable');
         msg = t('Den kan være til vedlikehold. Spør på Discord for mer informasjon. Sist svar: ' + fmtTime(status.generated) + ' (' + ago(status.generated) + ').',
@@ -201,7 +216,7 @@
       }
     }
     st('box', function (b) {
-      b.classList.remove('is-online', 'is-down', 'is-restarting');
+      b.classList.remove('is-online', 'is-down', 'is-restarting', 'is-maintenance');
       b.classList.add('is-' + state);
     });
     setText('title', title);
@@ -209,7 +224,46 @@
     setText('short', short);
     setText('online', online);
     setText('names', names);
+    renderLaunch();
   }
+  // ---------- the opening countdown ----------
+  // launchAt comes from status.json (ORK Core, cosmetics.json launchDate + launchTime); LAUNCH is the fallback.
+  var icsFor = 0;
+  function launchAt() {
+    if (status && status.launchAt) return +status.launchAt;
+    var f = LAUNCH ? Date.parse(LAUNCH) : NaN;
+    return isNaN(f) ? 0 : f;
+  }
+  function ics(ms) {
+    var z = function (d) { return new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+    return 'data:text/calendar;charset=utf-8,' + encodeURIComponent([
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ORK//The Dale of Ouh//EN', 'BEGIN:VEVENT',
+      'UID:dale-of-ouh-opening-' + ms + '@odalrollespill.no', 'DTSTAMP:' + z(Date.now()),
+      'DTSTART:' + z(ms), 'DTEND:' + z(ms + 3 * 3600000),
+      'SUMMARY:The Dale of Ouh opens', 'DESCRIPTION:The ORK Minecraft server opens. ' + location.href.split('#')[0],
+      'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:The Dale of Ouh opens in one hour', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n'));
+  }
+  function renderLaunch() {
+    var ms = launchAt(), now = Date.now();
+    var box = $('launch'), soon = $('launch-soon'), open = $('launch-open'), notice = $('alpha-notice');
+    if (!box) return;
+    var before = ms && now < ms, after = ms && now >= ms;
+    box.hidden = !before;
+    soon.hidden = !!ms || !status;                       // only say "soon" once the server has answered
+    open.hidden = !(after && now < ms + OPEN_DAYS * 86400000);
+    if (notice) notice.hidden = !!after;                 // the "not released yet" notice goes at the opening
+    if (!before) return;
+    var s = Math.floor((ms - now) / 1000);
+    var two = function (x) { return x < 10 ? '0' + x : '' + x; };
+    var parts = { d: Math.floor(s / 86400), h: two(Math.floor(s % 86400 / 3600)), m: two(Math.floor(s % 3600 / 60)), s: two(s % 60) };
+    Object.keys(parts).forEach(function (k) { all('[data-lc="' + k + '"]').forEach(function (e) { e.textContent = parts[k]; }); });
+    var when = new Date(ms).toLocaleString(lang === 'nb' ? 'nb-NO' : 'en-GB',
+      { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    all('[data-lc="when"]').forEach(function (e) { e.textContent = when + ' (' + t('norsk tid', 'Norwegian time') + ').'; });
+    if (icsFor !== ms) { $('launch-ics').href = ics(ms); icsFor = ms; }
+  }
+
   function loadStatus() {
     getJson('status.json').then(function (s) { status = s; renderStatus(); })
       .catch(function () { status = null; renderStatus(); });
@@ -1063,13 +1117,12 @@
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      var c = mapClaims;
-      if (!c) return;
+      var c = mapClaims || {};
       function sx(bx) { return (bx - view.x) / view.bpp + w / 2; }
       function sz(bz) { return (bz - view.z) / view.bpp + h / 2; }
       var cpx = 16 / view.bpp;
       (c.teams || []).forEach(function (tm) {
-        var town = tm.kind === 'server', col = town ? '#f7dc8e' : (tm.color || '#ffffff');
+        var town = isTown(c, tm), col = town ? '#f7dc8e' : (tm.color || '#ffffff');
         var set = tm._set;
         if (!set) { set = tm._set = {}; tm.chunks.forEach(function (k) { set[k[0] + ',' + k[1]] = 1; }); }
         ctx.globalAlpha = town ? 0.16 : 0.3;
@@ -1094,12 +1147,55 @@
         });
         ctx.stroke();
         // a name over each team's land once it is big enough on screen (Låvendell has its own label)
-        if (!town && tm.chunks.length) {
+        if (!town && tm.kind !== 'server' && tm.chunks.length) {
           var mx = 0, mz = 0;
           tm.chunks.forEach(function (k) { mx += k[0]; mz += k[1]; });
           mx = (mx / tm.chunks.length + 0.5) * 16; mz = (mz / tm.chunks.length + 0.5) * 16;
           if (Math.sqrt(tm.chunks.length) * cpx > 28) label(tm.name, sx(mx), sz(mz), 13, '#fff');
         }
+      });
+      // the world border (map/claims.json "border", a square from level.dat): the land past it is shaded and the edge
+      // is drawn as a bright cold line with its name along every side in view
+      var bd = c.border;
+      if (bd && bd.size > 0) {
+        var half = bd.size / 2, x0 = sx(bd.x - half), z0 = sz(bd.z - half), x1 = sx(bd.x + half), z1 = sz(bd.z + half);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = 'rgba(4, 6, 14, 0.62)';
+        ctx.beginPath();
+        ctx.rect(-10, -10, w + 20, h + 20);
+        ctx.rect(x0, z0, x1 - x0, z1 - z0);
+        ctx.fill('evenodd');
+        ctx.lineJoin = 'miter';
+        ctx.strokeStyle = 'rgba(4, 6, 14, .9)'; ctx.lineWidth = 7;
+        ctx.strokeRect(x0, z0, x1 - x0, z1 - z0);
+        ctx.strokeStyle = '#8fdcff'; ctx.lineWidth = 3;
+        ctx.strokeRect(x0, z0, x1 - x0, z1 - z0);
+        var btxt = t('Verdensgrensen: ', 'World border: ') + fmtNum(half) + t(' blokker fra Låvendell', ' blocks from Låvendell');
+        var bpx = view.bpp > 24 ? 12 : 14;
+        ctx.font = '700 ' + bpx + "px Cinzel, Georgia, serif";
+        var bw = ctx.measureText(btxt).width + 24;
+        // [edge position, start, end, along x?, inward offset]
+        [[z0, x0, x1, true, 16], [z1, x0, x1, true, -16], [x0, z0, z1, false, 16], [x1, z0, z1, false, -16]].forEach(function (e) {
+          var lim = e[3] ? h : w, a = Math.max(e[1], 0), b = Math.min(e[2], e[3] ? w : h);
+          if (e[0] < 0 || e[0] > lim || b - a < bw) return;
+          var mid = (a + b) / 2;
+          if (e[3]) { label(btxt, mid, e[0] + e[4], bpx, '#bfeaff'); return; }
+          ctx.save();
+          ctx.translate(e[0] + e[4], mid);
+          ctx.rotate(e[4] > 0 ? Math.PI / 2 : -Math.PI / 2);
+          label(btxt, 0, 0, bpx, '#bfeaff');
+          ctx.restore();
+        });
+      }
+      // villages of the charted lands (map/villages.json): a small marker, the name once zoomed in
+      (mapVillages || []).forEach(function (v) {
+        var x = sx(v.x), z = sz(v.z);
+        if (x < -80 || z < -20 || x > w + 80 || z > h + 20) return;
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#f7dc8e'; ctx.strokeStyle = 'rgba(10, 8, 16, .9)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(x, z - 5); ctx.lineTo(x + 5, z); ctx.lineTo(x, z + 5); ctx.lineTo(x - 5, z); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        if (view.bpp <= 6) label(v.name, x, z - 14, view.bpp > 3 ? 12 : 14, '#f3ead2');
       });
       var hv = c.haven;
       if (hv) {
@@ -1114,6 +1210,18 @@
       }
       ctx.globalAlpha = 1;
     }
+    // Låvendell is the server team holding the spawn chunk ("home"); older data without it: any server team
+    // "The village of X", or "The ruins of X" for a Ruin Town ("Ruins of X" in the game)
+    function placeName(name) {
+      var m = /^Ruins of (.+)$/.exec(name || '');
+      return m ? t('Ruinene av ', 'The ruins of ') + m[1] : t('Landsbyen ', 'The village of ') + name;
+    }
+
+    function isTown(c, tm) {
+      if (tm.kind !== 'server') return false;
+      var any = (c.teams || []).some(function (o) { return o.home; });
+      return any ? !!tm.home : true;
+    }
     function label(text, x, y, px, col) {
       ctx.globalAlpha = 1;
       ctx.font = '700 ' + px + "px Cinzel, Georgia, serif";
@@ -1124,13 +1232,32 @@
     }
     // hover: whose land is this?
     function whoAt(bx, bz) {
-      var c = mapClaims;
-      if (!c) return null;
+      var c = mapClaims || {};
+      var bd = c.border;
+      if (bd && bd.size > 0 && (Math.abs(bx - bd.x) > bd.size / 2 || Math.abs(bz - bd.z) > bd.size / 2))
+        return t('Utenfor verdensgrensen: her slutter dalen', 'Beyond the world border: the Dale ends here');
       var key = Math.floor(bx / 16) + ',' + Math.floor(bz / 16), hit = null;
       (c.teams || []).forEach(function (tm) { if (!hit && tm._set && tm._set[key]) hit = tm; });
-      if (hit) return hit.kind === 'server'
-        ? t('Låvendell, byen', 'Låvendell, the town')
-        : t('Land som tilhører ', 'Land of ') + hit.name;
+      var vh = null;
+      (mapVillages || []).forEach(function (v) {
+        if (!vh && Math.hypot(bx - v.x, bz - v.z) <= Math.max(48, 7 * view.bpp)) vh = v;
+      });
+      if (vh && !hit) return placeName(vh.name);
+      if (hit && isTown(c, hit)) return t('Låvendell', 'Låvendell');
+      if (hit && hit.kind === 'server') {
+        // land the server holds out in the dale: since 18 Dec 2026 each village has its own team named after it;
+        // older catch-all teams fall back to the nearest village on the map
+        var own = null, nv = null, nd = 1e9;
+        (mapVillages || []).forEach(function (v) {
+          if (v.name === hit.name) own = v;
+          var d = Math.hypot(bx - v.x, bz - v.z);
+          if (d < nd && d <= 200) { nd = d; nv = v; }
+        });
+        var pl = own || nv;
+        return pl ? placeName(pl.name) + t(', holdt åpen av Låvendell', ', kept open by Låvendell')
+                  : t('Holdt åpen av Låvendell', 'Kept open by Låvendell');
+      }
+      if (hit) return t('Land som tilhører ', 'Land of ') + hit.name;
       var hv = c.haven;
       if (hv && Math.hypot(bx - hv.x, bz - hv.z) <= hv.radius)
         return t('Låvendells trygge sone: ingen monstre', "Låvendell's safe haven: no monsters");
@@ -1230,6 +1357,11 @@
   }
 
   function loadClaims() {
+    getJson('map/villages.json').then(function (v) {
+      if (!v || !v.villages) return;
+      mapVillages = v.villages;
+      if (mapRedraw) mapRedraw();
+    }).catch(function () { /* no villages file yet */ });
     getJson('map/claims.json').then(function (c) {
       if (!c || !c.teams) return;
       mapClaims = c;

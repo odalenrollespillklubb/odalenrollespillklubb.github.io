@@ -65,7 +65,7 @@
   <!-- ============================== THE GATE (landing) ============================== -->
   <section class="mc-view mc-gate" data-view="gate">
     <div class="mc-wrap">
-      <div class="mc-notice" role="note">
+      <div class="mc-notice" role="note" id="alpha-notice">
         <span class="mc-notice-seal" aria-hidden="true">!</span>
         <div>
           <strong lang="nb">Ikke lansert ennå</strong><strong lang="en">Not released yet</strong>
@@ -78,6 +78,20 @@
       <h1 class="mc-title"><span>The Dale</span> <span>of Ouh</span></h1>
       <p class="mc-tagline" lang="nb">En D&amp;D-kampanje i Minecraft. Varmen fra en sovende gud holder mørket unna Låvendell. Utenfor muren venter resten.</p>
       <p class="mc-tagline" lang="en">A D&amp;D campaign in Minecraft. The warmth of a sleeping god keeps the darkness away from Låvendell. Beyond the wall, the rest awaits.</p>
+
+      <!-- The opening countdown (15 Dec 2026): runs to status.json's launchAt, set in game with /orkcosmetic launch. -->
+      <div class="mc-launch" id="launch" hidden>
+        <p class="mc-launch-head"><span lang="nb">Portene til dalen åpnes om</span><span lang="en">The gates of the Dale open in</span></p>
+        <div class="mc-launch-clock" role="timer" aria-live="off">
+          <div><b data-lc="d">0</b><small><span lang="nb">dager</span><span lang="en">days</span></small></div>
+          <div><b data-lc="h">00</b><small><span lang="nb">timer</span><span lang="en">hours</span></small></div>
+          <div><b data-lc="m">00</b><small><span lang="nb">min</span><span lang="en">min</span></small></div>
+          <div><b data-lc="s">00</b><small><span lang="nb">sek</span><span lang="en">sec</span></small></div>
+        </div>
+        <p class="mc-launch-when"><span data-lc="when"></span> <a href="#" id="launch-ics" download="the-dale-of-ouh.ics"><span lang="nb">Legg i kalenderen</span><span lang="en">Add to calendar</span></a></p>
+      </div>
+      <p class="mc-launch-soon" id="launch-soon" hidden><span lang="nb">Åpningsdato kommer snart. Følg med på Discord.</span><span lang="en">Opening date coming soon. Keep an eye on Discord.</span></p>
+      <p class="mc-launch-open" id="launch-open" hidden><span lang="nb">Portene er åpne! Varm peis til deg, eventyrer.</span><span lang="en">The gates are open! Warm hearth to you, adventurer.</span></p>
 
       <div class="mc-beacon" data-st="box">
         <span class="mc-beacon-flame" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -130,8 +144,8 @@
       </header>
 
       <div class="mc-lore">
-        <p lang="nb"><span class="mc-drop">I</span> midten av Låvendell gløder Kjernen, en glo fra hjertet til Ouh, dalens vokter. Han la seg ned for å verne dalen og sovnet. Varmen hans holder monstrene svake nær byen. Jo lenger ut du våger deg, jo mindre når den fram, og jo farligere blir det. Rundt 290 mods og vår egen mod, <strong>ORK Core</strong>, bygger verdenen. Alt i spillet er på engelsk; norsk går fint i chatten.</p>
-        <p lang="en"><span class="mc-drop">I</span>n the middle of Låvendell glows the Core, an ember from the heart of Ouh, the Warden of the Dale. He lay down to guard the dale and fell asleep. His warmth keeps monsters weak near the town. The further out you dare, the less of it reaches you, and the more dangerous it gets. About 290 mods and our own mod, <strong>ORK Core</strong>, build the world. Everything in game is in English; Norwegian is fine in chat.</p>
+        <p lang="nb"><span class="mc-drop">D</span>ypt under Låvendell gløder Kjernen, en glo fra hjertet til Ouh, dalens vokter. Han la seg ned for å verne dalen og sovnet. Varmen hans holder monstrene svake nær Låvendell. Jo lenger ut du våger deg, jo mindre når den fram, og jo farligere blir det. Rundt 290 mods og vår egen mod, <strong>ORK Core</strong>, bygger verdenen. Alt i spillet er på engelsk; norsk går fint i chatten.</p>
+        <p lang="en"><span class="mc-drop">D</span>eep beneath Låvendell glows the Core, an ember from the heart of Ouh, the Warden of the Dale. He lay down to guard the dale and fell asleep. His warmth keeps monsters weak near Låvendell. The further out you dare, the less of it reaches you, and the more dangerous it gets. About 290 mods and our own mod, <strong>ORK Core</strong>, build the world. Everything in game is in English; Norwegian is fine in chat.</p>
       </div>
 
       <h3 class="mc-rule"><span lang="nb">Karakteren din</span><span lang="en">Your character</span></h3>
@@ -172,8 +186,8 @@
       <div class="mc-cards">
         <article class="mc-card" data-glyph="&#9832;">
           <h4><span lang="nb">Låvendell og Kjernen</span><span lang="en">Låvendell and the Core</span></h4>
-          <p lang="nb">Byen ligger rundt Kjernen. Inne i byen gyter ingen monstre. Jo lenger ut du drar, jo sterkere blir de.</p>
-          <p lang="en">The town sits around the Core. No monsters spawn in town. The further out you go, the stronger they get.</p>
+          <p lang="nb">Låvendell er bygd over Kjernen. Nær den gyter ingen monstre. Jo lenger ut du drar, jo sterkere blir de.</p>
+          <p lang="en">Låvendell is built over the Core. No monsters spawn near it. The further out you go, the stronger they get.</p>
         </article>
         <article class="mc-card" data-glyph="&#10052;">
           <h4><span lang="nb">Kulderiftene</span><span lang="en">Rifts of the Cold</span></h4>
@@ -202,7 +216,7 @@
         </article>
       </div>
 
-      <h3 class="mc-rule"><span lang="nb">Livet i byen</span><span lang="en">Town life</span></h3>
+      <h3 class="mc-rule"><span lang="nb">Livet i Låvendell</span><span lang="en">Life in Låvendell</span></h3>
       <div class="mc-cards">
         <article class="mc-card" data-glyph="&#9878;">
           <h4><span lang="nb">Fire laug</span><span lang="en">Four guilds</span></h4>
@@ -266,6 +280,7 @@
         <ol class="mc-rules" lang="nb">
           <li>Vær ordentlig. Ingen trakassering, hat eller mobbing, verken i chat eller på stemme.</li>
           <li>Ikke ødelegg eller stjel. Andres bygg og kister er deres, også utenfor landkrav.</li>
+          <li>Dalen er for dem som vil gjøre den bedre, ikke ødelegge den. Bygg med omtanke og rydd etter deg: ingen svevende tretopper, løse søyler eller kratre som blir stående igjen.</li>
           <li>Ingen juks. Ingen x-ray, hackede klienter eller utnytting av feil. Fant du en feil? Si fra.</li>
           <li>PvP bare når begge er enige.</li>
           <li>Rollespill er valgfritt, men oppmuntret. Respekter spillere som er i karakter.</li>
@@ -275,6 +290,7 @@
         <ol class="mc-rules" lang="en">
           <li>Be decent. No harassment, hate or bullying, in chat or on voice.</li>
           <li>Don't grief or steal. Other players' builds and chests are theirs, even outside claims.</li>
+          <li>The Dale is for those who want to make it better, not ruin it. Build with care and clean up after yourself: no floating treetops, stray pillars or craters left behind.</li>
           <li>No cheating. No x-ray, hacked clients or bug exploits. Found a bug? Report it.</li>
           <li>PvP only when both players agree.</li>
           <li>Roleplay is optional, but encouraged. Respect players who are in character.</li>
@@ -303,13 +319,13 @@
         <h3><span lang="nb">Du trenger</span><span lang="en">You need</span></h3>
         <ul lang="nb">
           <li><b>Minecraft: Java Edition</b> (kjøpt, med Microsoft-konto). Bedrock-versjonen (Xbox, Switch, mobil, «Minecraft for Windows») virker ikke.</li>
-          <li>En PC med <b>minst 16 GB minne (RAM)</b>. 8 GB av dem går til spillet.</li>
+          <li>En PC med <b>minst 8 GB minne (RAM)</b>. Med 16 GB eller mer passer <b>ORK HD</b>, med mindre <b>ORK Lite</b> (se steg 2).</li>
           <li><b>Rundt 15 GB ledig plass</b> på disken.</li>
           <li>Å være med i <b>klubbens Discord</b>. Der setter du deg selv på hvitelisten (steg 6).</li>
         </ul>
         <ul lang="en">
           <li><b>Minecraft: Java Edition</b> (bought, with a Microsoft account). The Bedrock version (Xbox, Switch, mobile, "Minecraft for Windows") does not work.</li>
-          <li>A PC with <b>at least 16 GB of memory (RAM)</b>. 8 GB of it goes to the game.</li>
+          <li>A PC with <b>at least 8 GB of memory (RAM)</b>. With 16 GB or more, pick <b>ORK HD</b>; with less, <b>ORK Lite</b> (see step 2).</li>
           <li><b>About 15 GB of free disk space.</b></li>
           <li>To be in the <b>club Discord</b>. That is where you put yourself on the whitelist (step 6).</li>
         </ul>
@@ -336,9 +352,26 @@
 
         <li class="mc-step" id="step-zip">
           <h3><span lang="nb">Last ned ORK-profilen</span><span lang="en">Download the ORK profile</span></h3>
-          <p lang="nb">Last ned den nyeste profilen (en <code>.zip</code>-fil). <b>Ikke pakk den ut.</b> La den ligge i Nedlastinger.</p>
-          <p lang="en">Download the newest profile (a <code>.zip</code> file). <b>Do not unzip it.</b> Leave it in Downloads.</p>
-          <p class="mc-zip"><a class="mc-btn" id="zip-link" href="#"><span lang="nb">Last ned ORK-profilen</span><span lang="en">Download the ORK profile</span></a></p>
+          <p lang="nb">Pakken finnes i to utgaver med <b>nøyaktig de samme modsene</b>. Begge kobler til den samme serveren, og du kan spille sammen med alle. Bare innstillingene er ulike:</p>
+          <p lang="en">The pack comes in two editions with <b>exactly the same mods</b>. Both join the same server, and you can play with everyone. Only the settings differ:</p>
+          <div class="mc-editions">
+            <div class="mc-edition">
+              <h4>ORK HD</h4>
+              <p lang="nb">For gaming-PC-er og nyere bærbare med grafikkort, 16 GB RAM eller mer. Shaders (Complementary Reimagined), fancy grafikk, Fresh Animations, ekko i grotter, alle partikler.</p>
+              <p lang="en">For gaming PCs and newer laptops with a graphics card, 16 GB RAM or more. Shaders (Complementary Reimagined), fancy graphics, Fresh Animations, echo in caves, all particles.</p>
+              <p class="mc-zip"><a class="mc-btn" id="zip-link-hd" href="#"><span lang="nb">Last ned ORK HD</span><span lang="en">Download ORK HD</span></a></p>
+            </div>
+            <div class="mc-edition">
+              <h4>ORK Lite</h4>
+              <p lang="nb">For eldre PC-er og bærbare uten eget grafikkort, 8 til 12 GB RAM. Rask grafikk, kortere synsvidde, færre partikler, enklere lyd. Shaders følger med, men er av.</p>
+              <p lang="en">For older PCs and laptops without their own graphics card, 8 to 12 GB RAM. Fast graphics, shorter view distance, fewer particles, simpler sound. Shaders are included but off.</p>
+              <p class="mc-zip"><a class="mc-btn" id="zip-link-lite" href="#"><span lang="nb">Last ned ORK Lite</span><span lang="en">Download ORK Lite</span></a></p>
+            </div>
+          </div>
+          <p lang="nb">Usikker? Ta <b>ORK Lite</b>. Du kan skru opp alt i Options senere. Du kan også slå av mods bare på din PC for å spare mer, se <a href="#clientmods" data-jump="clientmods">Mods du kan slå av</a>.</p>
+          <p lang="en">Not sure? Take <b>ORK Lite</b>. You can turn everything up in Options later. You can also switch off mods on your PC only to save more, see <a href="#clientmods" data-jump="clientmods">Mods you can switch off</a>.</p>
+          <p lang="nb">Filen er en <code>.zip</code>. <b>Ikke pakk den ut.</b> La den ligge i Nedlastinger.</p>
+          <p lang="en">The file is a <code>.zip</code>. <b>Do not unzip it.</b> Leave it in Downloads.</p>
           <p class="mc-small" lang="nb">Lenken ligger også fast øverst i Minecraft-kanalen på Discord.</p>
           <p class="mc-small" lang="en">The link is also pinned in the Minecraft channel on Discord.</p>
         </li>
@@ -365,14 +398,14 @@
         <li class="mc-step">
           <h3><span lang="nb">Gi spillet nok minne</span><span lang="en">Give the game enough memory</span></h3>
           <ol class="mc-sub" lang="nb">
-            <li>Klikk på profilen <b>ORK</b>, og trykk de tre prikkene <b>&#8942;</b> ved siden av Play.</li>
+            <li>Klikk på profilen (<b>ORK HD</b> eller <b>ORK Lite</b>), og trykk de tre prikkene <b>&#8942;</b> ved siden av Play.</li>
             <li>Velg <b>Profile Options</b>.</li>
-            <li>Slå av <b>Use System Memory Settings</b>, og sett minnet til <b>8192 MB</b> (8 GB). Har PC-en bare 8 GB totalt, sett 6144 MB.</li>
+            <li>Slå av <b>Use System Memory Settings</b>, og sett minnet til <b>8192 MB</b> (8 GB) for ORK HD, eller <b>6144 MB</b> (6 GB) for ORK Lite. Aldri mer enn halvparten av PC-ens minne.</li>
           </ol>
           <ol class="mc-sub" lang="en">
-            <li>Click the <b>ORK</b> profile, then the three dots <b>&#8942;</b> next to Play.</li>
+            <li>Click the profile (<b>ORK HD</b> or <b>ORK Lite</b>), then the three dots <b>&#8942;</b> next to Play.</li>
             <li>Pick <b>Profile Options</b>.</li>
-            <li>Turn off <b>Use System Memory Settings</b> and set the memory to <b>8192 MB</b> (8 GB). If the PC only has 8 GB in total, set 6144 MB.</li>
+            <li>Turn off <b>Use System Memory Settings</b> and set the memory to <b>8192 MB</b> (8 GB) for ORK HD, or <b>6144 MB</b> (6 GB) for ORK Lite. Never more than half of the PC's memory.</li>
           </ol>
           <figure class="mc-shot"><img src="assets/images/minecraft/install/cf-memory.png" alt="Profile Options with the memory slider" loading="lazy"></figure>
         </li>
@@ -471,6 +504,7 @@
             <dt><kbd>K</kbd></dt><dd><span lang="nb">Ferdighetstreet (Paths of the Dale)</span><span lang="en">Skill tree (Paths of the Dale)</span></dd>
             <dt><kbd>Alt</kbd>+<kbd>Y</kbd></dt><dd><span lang="nb">Evner fra treet: slå av og på</span><span lang="en">Abilities from the tree: switch on and off</span></dd>
             <dt><kbd>Alt</kbd>+<kbd>L</kbd></dt><dd><span lang="nb">Terningshjulet: evnesjekker, redningskast, ferdigheter</span><span lang="en">Dice wheel: ability checks, saves, skills</span></dd>
+            <dt><kbd>U</kbd></dt><dd><span lang="nb">Sett deg ned (ved et tent bål: kort hvil)</span><span lang="en">Sit down (by a lit campfire: a short rest)</span></dd>
           </dl>
         </section>
         <section class="mc-keys-group">
@@ -526,6 +560,100 @@
       </div>
       <!-- keys:end -->
 
+      <h3 class="mc-rule" id="clientmods"><span lang="nb">Mods du kan slå av</span><span lang="en">Mods you can switch off</span></h3>
+      <p class="mc-keys-note" lang="nb">Noen mods kjører bare på din PC: grafikk, lyd, menyer og verktøytips. Dem kan du slå av uten problemer, og du kommer fortsatt inn på serveren. I CurseForge: åpne ORK-profilen, gå til <b>Mods</b>, og bruk bryteren til høyre for moden. Slå bare av mods fra listen under. Slår du av en annen mod, slipper serveren deg ikke inn («Mod mismatch»). Når du importerer en ny versjon av pakken, er alle mods på igjen.</p>
+      <p class="mc-keys-note" lang="en">Some mods only run on your PC: graphics, sound, menus and tooltips. You can switch those off safely and still join the server. In CurseForge: open the ORK profile, go to <b>Mods</b>, and use the switch on the right of the mod. Only switch off mods from the list below. Switch off any other mod and the server won't let you in ("Mod mismatch"). When you import a new version of the pack, every mod is on again.</p>
+      <p class="mc-keys-note" lang="nb"><b>Kostnad</b> er hvor mye moden tar av PC-en. Mange ting kan også skrues ned i stedet for av: <b>Options &rarr; Video Settings</b> (synsvidde, grafikk, partikler) og <b>Mods &rarr; ORK Core &rarr; Config</b> (rulleanimasjon, gruppevinduer, hint).</p>
+      <p class="mc-keys-note" lang="en"><b>Cost</b> is how much the mod takes from your PC. Much can also be turned down instead of off: <b>Options &rarr; Video Settings</b> (view distance, graphics, particles) and <b>Mods &rarr; ORK Core &rarr; Config</b> (roll animation, party frames, hints).</p>
+      <!-- clientmods:start -->
+      <div class="mc-cmods">
+        <section class="mc-cmods-group">
+          <h4><span lang="nb">Gjør spillet raskere: la dem stå på</span><span lang="en">Make the game faster: keep them on</span></h4>
+          <p class="mc-cmods-intro"><span lang="nb">Disse hjelper mest på svake PC-er. Slår du dem av, går spillet tregere.</span><span lang="en">These help weak PCs the most. Switching them off makes the game slower.</span></p>
+          <table>
+            <thead><tr><th><span lang="nb">Mod</span><span lang="en">Mod</span></th><th><span lang="nb">Hva den gjør</span><span lang="en">What it does</span></th><th><span lang="nb">Kostnad</span><span lang="en">Cost</span></th><th><span lang="nb">Kan slås av?</span><span lang="en">Switch off?</span></th></tr></thead>
+            <tbody>
+              <tr><td class="mc-cmods-name">Sodium</td><td><span lang="nb">Ny tegnemotor for verden. Mange ganger raskere enn vanlig Minecraft.</span><span lang="en">A new renderer for the world. Many times faster than plain Minecraft.</span></td><td><span class="mc-cost mc-cost--fast"><span lang="nb">Gjør spillet raskere</span><span lang="en">Makes the game faster</span></span></td><td><span class="mc-off mc-off--no"><span lang="nb">Nei</span><span lang="en">No</span></span><span lang="nb"> <small>Iris trenger den.</small></span><span lang="en"> <small>Iris needs it.</small></span></td></tr>
+              <tr><td class="mc-cmods-name">ImmediatelyFast</td><td><span lang="nb">Tegner tekst, ikoner og HUD raskere.</span><span lang="en">Draws text, icons and the HUD faster.</span></td><td><span class="mc-cost mc-cost--fast"><span lang="nb">Gjør spillet raskere</span><span lang="en">Makes the game faster</span></span></td><td><span class="mc-off mc-off--no"><span lang="nb">Nei</span><span lang="en">No</span></span><span lang="nb"></span><span lang="en"></span></td></tr>
+              <tr><td class="mc-cmods-name">Entity Culling</td><td><span lang="nb">Hopper over skapninger og kister du ikke kan se.</span><span lang="en">Skips creatures and chests you cannot see.</span></td><td><span class="mc-cost mc-cost--fast"><span lang="nb">Gjør spillet raskere</span><span lang="en">Makes the game faster</span></span></td><td><span class="mc-off mc-off--no"><span lang="nb">Nei</span><span lang="en">No</span></span><span lang="nb"></span><span lang="en"></span></td></tr>
+              <tr><td class="mc-cmods-name">CreateBetterFps</td><td><span lang="nb">Raskere Create-maskiner og tog.</span><span lang="en">Faster Create machines and trains.</span></td><td><span class="mc-cost mc-cost--fast"><span lang="nb">Gjør spillet raskere</span><span lang="en">Makes the game faster</span></span></td><td><span class="mc-off mc-off--no"><span lang="nb">Nei</span><span lang="en">No</span></span><span lang="nb"></span><span lang="en"></span></td></tr>
+              <tr><td class="mc-cmods-name">Dynamic FPS</td><td><span lang="nb">Senker FPS når spillet er i bakgrunnen, så PC-en blir kjøligere.</span><span lang="en">Lowers FPS while the game is in the background, so the PC stays cooler.</span></td><td><span class="mc-cost mc-cost--fast"><span lang="nb">Gjør spillet raskere</span><span lang="en">Makes the game faster</span></span></td><td><span class="mc-off mc-off--no"><span lang="nb">Nei</span><span lang="en">No</span></span><span lang="nb"></span><span lang="en"></span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="mc-cmods-group">
+          <h4><span lang="nb">Grafikk og lyd: trygge å slå av</span><span lang="en">Looks and sound: safe to switch off</span></h4>
+          <p class="mc-cmods-intro"><span lang="nb">Her sparer du mest. Begynn øverst.</span><span lang="en">This is where you save the most. Start at the top.</span></p>
+          <table>
+            <thead><tr><th><span lang="nb">Mod</span><span lang="en">Mod</span></th><th><span lang="nb">Hva den gjør</span><span lang="en">What it does</span></th><th><span lang="nb">Kostnad</span><span lang="en">Cost</span></th><th><span lang="nb">Kan slås av?</span><span lang="en">Switch off?</span></th></tr></thead>
+            <tbody>
+              <tr><td class="mc-cmods-name">Iris</td><td><span lang="nb">Shaders (lys, skygger, vann). På i ORK HD. Koster ingenting med shaders av, mye med dem på.</span><span lang="en">Shaders (light, shadows, water). On in ORK HD. Costs nothing with shaders off, a lot with them on.</span></td><td><span class="mc-cost mc-cost--high"><span lang="nb">Høy</span><span lang="en">High</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"> <small>Slå av sammen med Iris Flywheel Compat. Eller bare velg OFF under Shader Packs.</small></span><span lang="en"> <small>Switch off together with Iris Flywheel Compat. Or just pick OFF under Shader Packs.</small></span></td></tr>
+              <tr><td class="mc-cmods-name">Iris Flywheel Compat</td><td><span lang="nb">Lar Create-maskiner vises riktig med shaders.</span><span lang="en">Makes Create machines show right with shaders.</span></td><td><span class="mc-cost mc-cost--none"><span lang="nb">Ingen</span><span lang="en">None</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"> <small>Trenger Iris.</small></span><span lang="en"> <small>Needs Iris.</small></span></td></tr>
+              <tr><td class="mc-cmods-name">Entity Model Features + Entity Texture Features</td><td><span lang="nb">Mer levende skapninger: bevegelser (Fresh Animations i ORK HD), varierte drakter, lysende øyne.</span><span lang="en">Livelier creatures: movement (Fresh Animations in ORK HD), varied skins, glowing eyes.</span></td><td><span class="mc-cost mc-cost--med"><span lang="nb">Middels</span><span lang="en">Medium</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"> <small>Slå av begge, ellers går Fresh Animations i stykker.</small></span><span lang="en"> <small>Switch off both, or Fresh Animations breaks.</small></span></td></tr>
+              <tr><td class="mc-cmods-name">Sound Physics Remastered</td><td><span lang="nb">Ekko og lyd som dempes gjennom vegger. Påvirker også stemmechatten.</span><span lang="en">Echo, and sound muffled through walls. Also affects voice chat.</span></td><td><span class="mc-cost mc-cost--med"><span lang="nb">Middels</span><span lang="en">Medium</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"> <small>Av som standard i ORK Lite.</small></span><span lang="en"> <small>Off by default in ORK Lite.</small></span></td></tr>
+              <tr><td class="mc-cmods-name">Falling Leaves</td><td><span lang="nb">Blader som drysser fra trærne.</span><span lang="en">Leaves drifting down from trees.</span></td><td><span class="mc-cost mc-cost--low"><span lang="nb">Lav</span><span lang="en">Low</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"> <small>Færre blader i ORK Lite.</small></span><span lang="en"> <small>Fewer leaves in ORK Lite.</small></span></td></tr>
+              <tr><td class="mc-cmods-name">AmbientSounds</td><td><span lang="nb">Lyder fra natur og grotter: vind, fugler, drypp.</span><span lang="en">Sounds of nature and caves: wind, birds, dripping.</span></td><td><span class="mc-cost mc-cost--low"><span lang="nb">Lav</span><span lang="en">Low</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"></span><span lang="en"></span></td></tr>
+              <tr><td class="mc-cmods-name">Loot Beams Refork + Nirvana Lib</td><td><span lang="nb">Lysstråler over ting på bakken, i fargen til sjeldenheten.</span><span lang="en">Light beams over items on the ground, in the colour of their rarity.</span></td><td><span class="mc-cost mc-cost--low"><span lang="nb">Lav</span><span lang="en">Low</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"> <small>Slå av begge.</small></span><span lang="en"> <small>Switch off both.</small></span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="mc-cmods-group">
+          <h4><span lang="nb">Skjerm og verktøytips: trygge å slå av</span><span lang="en">HUD and tooltips: safe to switch off</span></h4>
+          <p class="mc-cmods-intro"><span lang="nb">Koster lite. Slå av det du ikke vil ha.</span><span lang="en">They cost little. Switch off whatever you do not want.</span></p>
+          <table>
+            <thead><tr><th><span lang="nb">Mod</span><span lang="en">Mod</span></th><th><span lang="nb">Hva den gjør</span><span lang="en">What it does</span></th><th><span lang="nb">Kostnad</span><span lang="en">Cost</span></th><th><span lang="nb">Kan slås av?</span><span lang="en">Switch off?</span></th></tr></thead>
+            <tbody>
+              <tr><td class="mc-cmods-name">Health Bars + Dynamic Difficulty Compat</td><td><span lang="nb">Livsstolper og nivå over skadde skapninger.</span><span lang="en">Health bars and level over hurt creatures.</span></td><td><span class="mc-cost mc-cost--low"><span lang="nb">Lav</span><span lang="en">Low</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"> <small>Slå av begge.</small></span><span lang="en"> <small>Switch off both.</small></span></td></tr>
+              <tr><td class="mc-cmods-name">Chat Heads</td><td><span lang="nb">Spillerens ansikt ved hver chatlinje.</span><span lang="en">The player&#x27;s face next to each chat line.</span></td><td><span class="mc-cost mc-cost--low"><span lang="nb">Lav</span><span lang="en">Low</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"></span><span lang="en"></span></td></tr>
+              <tr><td class="mc-cmods-name">Legendary Tooltips</td><td><span lang="nb">Pyntede rammer rundt sjeldne ting.</span><span lang="en">Fancy borders around rare items.</span></td><td><span class="mc-cost mc-cost--low"><span lang="nb">Lav</span><span lang="en">Low</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"></span><span lang="en"></span></td></tr>
+              <tr><td class="mc-cmods-name">Advancement Plaques</td><td><span lang="nb">Prestasjoner som plaketter øverst på skjermen.</span><span lang="en">Advancements as plaques at the top of the screen.</span></td><td><span class="mc-cost mc-cost--low"><span lang="nb">Lav</span><span lang="en">Low</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"></span><span lang="en"></span></td></tr>
+              <tr><td class="mc-cmods-name">Highlighter</td><td><span lang="nb">Markerer nye ting i inventaret.</span><span lang="en">Marks new items in your inventory.</span></td><td><span class="mc-cost mc-cost--low"><span lang="nb">Lav</span><span lang="en">Low</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"></span><span lang="en"></span></td></tr>
+              <tr><td class="mc-cmods-name">Better Advanced Tooltips</td><td><span lang="nb">Mer info i verktøytips (F3+H).</span><span lang="en">More info in tooltips (F3+H).</span></td><td><span class="mc-cost mc-cost--low"><span lang="nb">Lav</span><span lang="en">Low</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"></span><span lang="en"></span></td></tr>
+              <tr><td class="mc-cmods-name">Better Advancements</td><td><span lang="nb">Større og ryddigere prestasjonsskjerm.</span><span lang="en">A bigger, tidier advancements screen.</span></td><td><span class="mc-cost mc-cost--none"><span lang="nb">Ingen</span><span lang="en">None</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"></span><span lang="en"></span></td></tr>
+              <tr><td class="mc-cmods-name">Pick Up Notifier</td><td><span lang="nb">Viser hva du plukker opp, nede i hjørnet.</span><span lang="en">Shows what you pick up, down in the corner.</span></td><td><span class="mc-cost mc-cost--low"><span lang="nb">Lav</span><span lang="en">Low</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"></span><span lang="en"></span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="mc-cmods-group">
+          <h4><span lang="nb">Menyer og hjelpemidler: trygge å slå av</span><span lang="en">Menus and helpers: safe to switch off</span></h4>
+          <p class="mc-cmods-intro"><span lang="nb">Koster nesten ingenting i spillet, men gjør hverdagen enklere.</span><span lang="en">They cost almost nothing in game, but make life easier.</span></p>
+          <table>
+            <thead><tr><th><span lang="nb">Mod</span><span lang="en">Mod</span></th><th><span lang="nb">Hva den gjør</span><span lang="en">What it does</span></th><th><span lang="nb">Kostnad</span><span lang="en">Cost</span></th><th><span lang="nb">Kan slås av?</span><span lang="en">Switch off?</span></th></tr></thead>
+            <tbody>
+              <tr><td class="mc-cmods-name">Mouse Tweaks + MoreMouseTweaks</td><td><span lang="nb">Flytt stabler ved å dra og rulle med musa.</span><span lang="en">Move stacks by dragging and scrolling the mouse.</span></td><td><span class="mc-cost mc-cost--none"><span lang="nb">Ingen</span><span lang="en">None</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"></span><span lang="en"></span></td></tr>
+              <tr><td class="mc-cmods-name">Controlling + Searchables</td><td><span lang="nb">Søk i tasteinnstillingene.</span><span lang="en">Search in the key settings.</span></td><td><span class="mc-cost mc-cost--none"><span lang="nb">Ingen</span><span lang="en">None</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"> <small>Slå av begge.</small></span><span lang="en"> <small>Switch off both.</small></span></td></tr>
+              <tr><td class="mc-cmods-name">Just Enough Resources + JER Integration</td><td><span lang="nb">Viser i JEI hvor malm finnes og hva skapninger slipper.</span><span lang="en">Shows in JEI where ores are and what creatures drop.</span></td><td><span class="mc-cost mc-cost--low"><span lang="nb">Lav</span><span lang="en">Low</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"> <small>Slå av begge.</small></span><span lang="en"> <small>Switch off both.</small></span></td></tr>
+              <tr><td class="mc-cmods-name">YUNG&#x27;s Menu Tweaks</td><td><span lang="nb">Penere menyer for nye verdener og innstillinger.</span><span lang="en">Nicer menus for new worlds and settings.</span></td><td><span class="mc-cost mc-cost--none"><span lang="nb">Ingen</span><span lang="en">None</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"></span><span lang="en"></span></td></tr>
+              <tr><td class="mc-cmods-name">Default Options</td><td><span lang="nb">Gir nye spillere ORK-innstillingene første gang.</span><span lang="en">Gives new players the ORK settings the first time.</span></td><td><span class="mc-cost mc-cost--none"><span lang="nb">Ingen</span><span lang="en">None</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"> <small>Gjør bare noe ved første start.</small></span><span lang="en"> <small>Only does something at the first start.</small></span></td></tr>
+              <tr><td class="mc-cmods-name">WorldEdit CUI</td><td><span lang="nb">Viser markeringer for byggere med WorldEdit.</span><span lang="en">Shows selections for builders using WorldEdit.</span></td><td><span class="mc-cost mc-cost--none"><span lang="nb">Ingen</span><span lang="en">None</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"> <small>Bare for byggere.</small></span><span lang="en"> <small>Only for builders.</small></span></td></tr>
+              <tr><td class="mc-cmods-name">FancyMenu + Drippy Loading Screen + Konkrete + Melody</td><td><span lang="nb">ORK-hovedmenyen og lasteskjermen.</span><span lang="en">The ORK main menu and loading screen.</span></td><td><span class="mc-cost mc-cost--low"><span lang="nb">Lav</span><span lang="en">Low</span></span></td><td><span class="mc-off mc-off--yes"><span lang="nb">Ja</span><span lang="en">Yes</span></span><span lang="nb"> <small>Slå av alle fire. Du får vanlig Minecraft-meny.</small></span><span lang="en"> <small>Switch off all four. You get the plain Minecraft menu.</small></span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="mc-cmods-group">
+          <h4><span lang="nb">Må stå på</span><span lang="en">Must stay on</span></h4>
+          <p class="mc-cmods-intro"><span lang="nb">Disse er bare på din PC, men andre mods trenger dem.</span><span lang="en">These only run on your PC, but other mods need them.</span></p>
+          <table>
+            <thead><tr><th><span lang="nb">Mod</span><span lang="en">Mod</span></th><th><span lang="nb">Hva den gjør</span><span lang="en">What it does</span></th><th><span lang="nb">Kostnad</span><span lang="en">Cost</span></th><th><span lang="nb">Kan slås av?</span><span lang="en">Switch off?</span></th></tr></thead>
+            <tbody>
+              <tr><td class="mc-cmods-name">Simply Tooltips</td><td><span lang="nb">Verktøytips for Simply Swords-våpen.</span><span lang="en">Tooltips for Simply Swords weapons.</span></td><td><span class="mc-cost mc-cost--low"><span lang="nb">Lav</span><span lang="en">Low</span></span></td><td><span class="mc-off mc-off--no"><span lang="nb">Nei</span><span lang="en">No</span></span><span lang="nb"> <small>Simply Swords starter ikke uten den.</small></span><span lang="en"> <small>Simply Swords will not start without it.</small></span></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+      <!-- clientmods:end -->
+
+      <h3 class="mc-rule" id="credits"><span lang="nb">Shaders og animasjoner i pakken</span><span lang="en">Shaders and animations in the pack</span></h3>
+      <p class="mc-keys-note" lang="nb">Takk til skaperne. Alt lastes ned fra CurseForge når du importerer pakken.</p>
+      <p class="mc-keys-note" lang="en">Thanks to their makers. Everything downloads from CurseForge when you import the pack.</p>
+      <ul class="mc-credits">
+        <li><a href="https://www.complementary.dev/" target="_blank" rel="noopener">Complementary Shaders</a> (Reimagined og Unbound / and Unbound) <span lang="nb">av</span><span lang="en">by</span> Complementary Development. <span lang="nb">På som standard i ORK HD.</span><span lang="en">On by default in ORK HD.</span></li>
+        <li><a href="https://www.curseforge.com/projects/1040578" target="_blank" rel="noopener">Hysteria Shaders</a> <span lang="nb">av</span><span lang="en">by</span> nvb-uy</li>
+        <li><a href="https://www.curseforge.com/projects/1113130" target="_blank" rel="noopener">Mellow</a> <span lang="nb">av</span><span lang="en">by</span> TheCMK</li>
+        <li><a href="https://www.curseforge.com/projects/544096" target="_blank" rel="noopener">Sildur's Vibrant Shaders</a> <span lang="nb">av</span><span lang="en">by</span> Sildur</li>
+        <li><a href="https://www.curseforge.com/projects/453763" target="_blank" rel="noopener">Fresh Animations</a> <span lang="nb">og</span><span lang="en">and</span> Player Extension <span lang="nb">av</span><span lang="en">by</span> FreshLX</li>
+      </ul>
+
       <h3 class="mc-rule"><span lang="nb">Hvis noe går galt</span><span lang="en">If something goes wrong</span></h3>
       <div class="mc-faq">
         <details>
@@ -540,8 +668,13 @@
         </details>
         <details>
           <summary><span lang="nb">Lav FPS eller hakking</span><span lang="en">Low FPS or stuttering</span></summary>
-          <p lang="nb">Skru ned Render Distance til 6 i Options &rarr; Video Settings, og slå av shaders. Spør på Discord om den lette profilen «ORK Lite».</p>
-          <p lang="en">Lower Render Distance to 6 in Options &rarr; Video Settings, and turn shaders off. Ask on Discord for the lighter "ORK Lite" profile.</p>
+          <p lang="nb">Skru ned Render Distance til 6 i Options &rarr; Video Settings, og slå av shaders. Bytt til <b>ORK Lite</b> (steg 2), eller slå av noen av <a href="#clientmods" data-jump="clientmods">modsene du kan slå av</a>, de dyreste først.</p>
+          <p lang="en">Lower Render Distance to 6 in Options &rarr; Video Settings, and turn shaders off. Switch to <b>ORK Lite</b> (step 2), or switch off some of the <a href="#clientmods" data-jump="clientmods">mods you can switch off</a>, the costliest first.</p>
+        </details>
+        <details>
+          <summary><span lang="nb">Hvordan bruker jeg shaders?</span><span lang="en">How do I use shaders?</span></summary>
+          <p lang="nb">Pakken har fem shader-pakker med: Complementary Reimagined, Complementary Unbound, Hysteria, Mellow og Sildur's Vibrant. ORK HD starter med Complementary Reimagined på, ORK Lite med shaders av. Bytt eller slå av i Options &rarr; Video Settings &rarr; <b>Shader Packs</b>. Shaders krever en sterk PC med grafikkort; blir spillet tregt, velg <b>OFF</b> der. Mellow og Complementary Unbound er lettest, Sildur's Vibrant (Extreme) tyngst.</p>
+          <p lang="en">The pack comes with five shader packs: Complementary Reimagined, Complementary Unbound, Hysteria, Mellow and Sildur's Vibrant. ORK HD starts with Complementary Reimagined on, ORK Lite with shaders off. Switch or turn them off in Options &rarr; Video Settings &rarr; <b>Shader Packs</b>. Shaders need a strong PC with a graphics card; if the game gets slow, pick <b>OFF</b> there. Mellow and Complementary Unbound are the lightest, Sildur's Vibrant (Extreme) the heaviest.</p>
         </details>
         <details>
           <summary><span lang="nb">«You are not white-listed on this server»</span><span lang="en">"You are not white-listed on this server"</span></summary>
@@ -625,8 +758,8 @@
       </header>
       <p class="mc-empty" id="map-none"><span lang="nb">Kartet er ikke tegnet ennå. Det tegnes hver gang serveren starter.</span><span lang="en">The map isn't drawn yet. It is drawn every time the server starts.</span></p>
       <section class="mc-mapbox" id="map-box" hidden>
-                <p class="mc-center" lang="nb">Verdenen sett ovenfra, tegnet på nytt hver natt. Med er alt innen 500 blokker fra Låvendell, land rundt hvert krav og land noen har sett. Fargede ruter er land spillerne har tatt, den stiplede ringen er Låvendells trygge sone. Dra for å flytte, rull for å zoome.</p>
-        <p class="mc-center" lang="en">The world from above, redrawn every night. It shows everything within 500 blocks of Låvendell, the land around every claim, and land someone has seen. Coloured squares are claimed land; the dashed ring is Låvendell's safe haven. Drag to move, scroll to zoom.</p>
+                <p class="mc-center" lang="nb">Dalen sett ovenfra, tegnet på nytt hver natt. Landet rundt Låvendell, helt ut til kysten, er kartlagt med veier og landsbyer. Alt du må seile til er ukjent land, vist bare i grått. Fargede ruter er land spillerne har tatt, den stiplede ringen er Låvendells trygge sone, og den lyseblå firkanten er verdensgrensen. Dra for å flytte, rull for å zoome.</p>
+        <p class="mc-center" lang="en">The Dale from above, redrawn every night. The land around Låvendell, out to its coasts, is charted, with its roads and villages. Anything you have to sail to is uncharted and shows only in grey. Coloured squares are claimed land; the dashed ring is Låvendell's safe haven, and the light blue square is the world border. Drag to move, scroll to zoom.</p>
         <div class="mc-map" id="mc-map"><span class="mc-map-core" aria-hidden="true"></span></div>
         <p class="mc-small mc-center" id="map-updated"></p>
       </section>

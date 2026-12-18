@@ -640,7 +640,7 @@ window.ORK_ORIGINS = {
   "order": 13,
   "perk": [
    {
-    "d": "Powder snow never freezes you.",
+    "d": "Powder snow never freezes you, and the cold takes only half as much warmth from you.",
     "t": "Warm Blood"
    }
   ],

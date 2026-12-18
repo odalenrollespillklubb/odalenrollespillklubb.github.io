@@ -388,6 +388,39 @@ body.mc-page {
 }
 .mc-beacon-text strong { display: block; font: 700 16px/1.2 var(--f-head); letter-spacing: .06em; color: var(--gold-hi); }
 .mc-beacon-text small { display: block; font-size: 14px; color: var(--text-dim); }
+/* the opening countdown (15 Dec 2026) */
+.mc-launch { margin: 30px auto 0; text-align: center; }
+.mc-launch[hidden], .mc-launch-soon[hidden], .mc-launch-open[hidden], .mc-notice[hidden] { display: none; }
+.mc-launch-head { font: 700 15px/1.3 var(--f-head); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.mc-launch-clock { display: inline-flex; gap: 12px; margin-top: 12px; }
+.mc-launch-clock > div {
+  min-width: 86px; padding: 12px 10px 8px;
+  background: linear-gradient(180deg, rgba(42, 34, 49, .9), rgba(12, 9, 17, .92));
+  border: 1px solid rgba(214, 166, 72, .55);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .6), 0 0 26px rgba(255, 138, 61, .12);
+  position: relative;
+}
+.mc-launch-clock > div::before, .mc-launch-clock > div::after {   /* gold studs */
+  content: ''; position: absolute; top: 4px; width: 4px; height: 4px; background: var(--gold-lo);
+}
+.mc-launch-clock > div::before { left: 4px; }
+.mc-launch-clock > div::after { right: 4px; }
+.mc-launch-clock b {
+  display: block; font: 400 46px/1 var(--f-pixel); color: var(--gold-hi);
+  text-shadow: 0 0 14px rgba(255, 138, 61, .55), 2px 2px 0 var(--gold-lo);
+  font-variant-numeric: tabular-nums;
+}
+.mc-launch-clock small { display: block; margin-top: 6px; font: 700 11px/1 var(--f-head); letter-spacing: .2em; text-transform: uppercase; color: var(--text-dim); }
+.mc-launch-when { margin-top: 12px; font-size: 16px; color: var(--text-dim); }
+.mc-launch-when a { margin-left: 8px; white-space: nowrap; }
+.mc-launch-soon, .mc-launch-open { margin-top: 26px; text-align: center; font: 700 16px/1.4 var(--f-head); letter-spacing: .08em; color: var(--gold); }
+.mc-launch-open { font-size: 22px; color: var(--ember-2); text-shadow: 0 0 18px rgba(255, 138, 61, .5); }
+@media (max-width: 560px) {
+  .mc-launch-clock { gap: 6px; }
+  .mc-launch-clock > div { min-width: 64px; padding: 10px 6px 6px; }
+  .mc-launch-clock b { font-size: 34px; }
+}
+
 /* a small CSS flame: three teardrops; its colour follows the state */
 .mc-beacon-flame {
   --f1: #ffe27a; --f2: #ff8a3d; --f3: #c0301d; --fg: rgba(255, 138, 61, .55);
@@ -424,6 +457,7 @@ body.mc-page {
 [data-st="box"].is-down .mc-beacon-flame { --f1: #9fb2c8; --f2: #56657a; --f3: #2a3240; --fg: rgba(120, 140, 170, .2); }
 [data-st="box"].is-down .mc-beacon-flame i { animation-play-state: paused; }
 [data-st="box"].is-restarting .mc-beacon-flame { --f1: #fff2b0; --f2: #e6b13a; --f3: #8a5a10; --fg: rgba(230, 177, 58, .5); }
+[data-st="box"].is-maintenance .mc-beacon-flame { --f1: #ffd2a0; --f2: #e08a2e; --f3: #7a3a0c; --fg: rgba(224, 138, 46, .45); }
 
 /* the three banners */
 .mc-banners {
@@ -1190,6 +1224,37 @@ body.mc-page {
 .mc-keys-group dt { margin: 0; white-space: nowrap; text-align: right; }
 .mc-keys-group dd { margin: 0; }
 @media (max-width: 520px) { .mc-keys { grid-template-columns: 1fr; } }
+
+/* shader and resource pack credits (17 Dec 2026, Complementary's licence asks for it) */
+.mc-credits { margin: 0 0 34px; padding-left: 20px; color: var(--text-dim); }
+.mc-credits li { margin: 4px 0; }
+
+/* pack editions (17 Dec 2026): ORK HD and ORK Lite, same mods */
+.mc-editions { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 14px 0; }
+.mc-edition { background: rgba(29, 24, 35, .9); border: 1px solid rgba(214, 166, 72, .22); border-radius: 3px; padding: 12px 16px 4px; }
+.mc-edition h4 { margin: 0 0 6px; font: 700 18px/1.3 var(--f-head); letter-spacing: .04em; color: var(--gold-hi); }
+.mc-edition .mc-zip { margin: 12px 0 10px; }
+
+/* client-side mods players may switch off (17 Dec 2026), written by build_client_mods.py */
+.mc-cmods { display: grid; gap: 18px; margin-bottom: 34px; }
+.mc-cmods-group { background: rgba(29, 24, 35, .9); border: 1px solid rgba(214, 166, 72, .22); border-radius: 3px; padding: 14px 18px 10px; overflow-x: auto; }
+.mc-cmods-group h4 { margin: 0 0 4px; font: 700 17px/1.3 var(--f-head); letter-spacing: .04em; color: var(--gold-hi); }
+.mc-cmods-intro { margin: 0 0 10px; color: var(--text-dim); }
+.mc-cmods table { width: 100%; border-collapse: collapse; font-size: 15px; table-layout: fixed; min-width: 560px; }
+.mc-cmods th:nth-child(1) { width: 27%; } .mc-cmods th:nth-child(2) { width: 41%; } .mc-cmods th:nth-child(3) { width: 14%; } .mc-cmods th:nth-child(4) { width: 18%; }
+.mc-cmods th { text-align: left; font-weight: 700; color: var(--text-dim); border-bottom: 1px solid rgba(214, 166, 72, .22); padding: 4px 10px 6px 0; }
+.mc-cmods td { vertical-align: top; padding: 7px 10px 7px 0; border-bottom: 1px solid rgba(214, 166, 72, .08); }
+.mc-cmods tr:last-child td { border-bottom: 0; }
+.mc-cmods-name { font-weight: 700; }
+.mc-cmods small { display: block; color: var(--text-dim); font-size: 13px; margin-top: 2px; }
+.mc-cost, .mc-off { display: inline-block; padding: 1px 8px; border-radius: 2px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.mc-cost--fast { background: rgba(92, 160, 96, .25); color: #a8e0a0; }
+.mc-cost--none { background: rgba(140, 140, 140, .18); color: #cfc6b6; }
+.mc-cost--low { background: rgba(120, 170, 120, .18); color: #bfe0b0; }
+.mc-cost--med { background: rgba(214, 166, 72, .22); color: #f2d18a; }
+.mc-cost--high { background: rgba(200, 80, 60, .25); color: #f0a090; }
+.mc-off--yes { background: rgba(92, 160, 96, .25); color: #a8e0a0; }
+.mc-off--no { background: rgba(200, 80, 60, .25); color: #f0a090; }
 
 /* profile cosmetics (14 Dec 2026): worn banner and background from players.json "cosmetics" */
 .mc-backdrop { position: absolute; inset: 0; background-position: center; background-size: cover; image-rendering: pixelated; }
