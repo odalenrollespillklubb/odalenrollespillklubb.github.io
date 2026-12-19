@@ -3,7 +3,7 @@ window.ORK_ORIGINS = {
  "Air Genasi": {
   "ability": [
    {
-    "d": "A burst of wind throws creatures within 5 blocks into the air. Never affects players. 20 s cooldown.",
+    "d": "A burst of wind: 1d6 + your DEX modifier damage to hostile creatures within 6 blocks, and it throws them into the air. One more d6 every 5 ORK levels. Never touches players, pets or villagers. 15 s cooldown.",
     "t": "Updraft"
    }
   ],
@@ -330,7 +330,7 @@ window.ORK_ORIGINS = {
  "Dragonborn": {
   "ability": [
    {
-    "d": "Breathe fire: 2d6 + your CON modifier damage to hostile creatures within 5 blocks, and they burn. One more d6 every 5 ORK levels. Never hits players, pets or villagers. 60 s cooldown.",
+    "d": "Breathe fire: 3d6 + your CON modifier damage to hostile creatures within 6 blocks, and they burn. One more d6 every 5 ORK levels. Never hits players, pets or villagers. 30 s cooldown.",
     "t": "Breath Weapon"
    }
   ],
@@ -478,7 +478,7 @@ window.ORK_ORIGINS = {
  "Earth Genasi": {
   "ability": [
    {
-    "d": "The ground grips creatures within 4 blocks: Slowness III for 3 seconds. Never affects players. 30 s cooldown.",
+    "d": "The ground grabs hostile creatures within 5 blocks: 1d8 + your CON modifier damage and Slowness IV for 3 seconds. One more d8 and 1 s longer every 5 ORK levels. Never hits players, pets or villagers. 20 s cooldown.",
     "t": "Stone Grip"
    }
   ],
@@ -627,7 +627,7 @@ window.ORK_ORIGINS = {
  "Fire Genasi": {
   "ability": [
    {
-    "d": "Hurl a firebolt without using mana. It grows with you: spell level 1, +1 every 5 ORK levels. 15 s cooldown.",
+    "d": "Hurl a firebolt without using mana. It grows with you: spell level 1, +1 every 5 ORK levels. 8 s cooldown.",
     "t": "Produce Flame"
    }
   ],
@@ -674,7 +674,7 @@ window.ORK_ORIGINS = {
  "Gnome": {
   "ability": [
    {
-    "d": "Blind and slow nearby creatures for 5 seconds. Never affects players. 90 s cooldown.",
+    "d": "A blinding flash: hostile creatures within 6 blocks are dazed for 4 seconds (they can't pick you or another player as a target, even when hit), and blinded, slowed and weakened. 1 s longer every 5 ORK levels. Bosses only get the effects. Never touches players, pets or villagers. 45 s cooldown.",
     "t": "Dazzling Flash"
    }
   ],
@@ -713,7 +713,7 @@ window.ORK_ORIGINS = {
  "Half-Elf": {
   "ability": [
    {
-    "d": "Beguile creatures within 6 blocks: Slowness III and Weakness II for 6 seconds. Never affects players. 60 s cooldown.",
+    "d": "Beguile hostile creatures within 8 blocks: for 10 seconds they won't pick you or another player as a target, and they are slowed and weakened. Hurting one breaks its charm. 2 s longer every 5 ORK levels. Bosses only get the effects. Never touches players, pets or villagers. 45 s cooldown.",
     "t": "Fey Charm"
    }
   ],
@@ -763,7 +763,7 @@ window.ORK_ORIGINS = {
  "Half-Orc": {
   "ability": [
    {
-    "d": "Strength I for 10 seconds, and Weakness on nearby creatures. Never affects players. 2 min cooldown.",
+    "d": "Roar for battle: Strength I for 20 seconds (Strength II from ORK level 11), and hostile creatures within 6 blocks get Weakness and Slowness for 8 seconds. Every 5 ORK levels it lasts 5 s longer for you and 2 s longer on them. Never touches players, pets or villagers. 45 s cooldown.",
     "t": "Battle Roar"
    }
   ],
@@ -808,7 +808,7 @@ window.ORK_ORIGINS = {
  "Halfling": {
   "ability": [
    {
-    "d": "Turn invisible for 10 seconds. 2 min cooldown.",
+    "d": "Duck out of sight: Hidden and invisible for 15 seconds, a short burst of speed, and creatures hunting you lose track of you (not bosses). Your first strike from hiding has advantage. 5 s longer every 5 ORK levels. Attacking, sprinting or getting hurt ends Hidden. 60 s cooldown.",
     "t": "Naturally Stealthy"
    }
   ],
@@ -1198,7 +1198,7 @@ window.ORK_ORIGINS = {
  "Tabaxi": {
   "ability": [
    {
-    "d": "A burst of speed: Speed III for 3 seconds. 20 s cooldown.",
+    "d": "A cat's burst: Speed III and Jump Boost II for 6 seconds, and you dodge the next creature's hit (Evasion). 2 s longer every 5 ORK levels. 20 s cooldown.",
     "t": "Feline Agility"
    }
   ],
@@ -1349,7 +1349,7 @@ window.ORK_ORIGINS = {
  "Water Genasi": {
   "ability": [
    {
-    "d": "A wave crashes over creatures within 5 blocks: 3 damage and Slowness II for 3 seconds. Also puts out flames on you. Never affects players. 20 s cooldown.",
+    "d": "A wave crashes over hostile creatures within 5 blocks: 2d6 + your CON modifier damage and Slowness II for 4 seconds. Also puts out flames on you. One more d6 and 1 s longer every 5 ORK levels. Never hits players, pets or villagers. 20 s cooldown.",
     "t": "Crashing Wave"
    }
   ],
