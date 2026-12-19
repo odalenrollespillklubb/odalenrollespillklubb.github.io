@@ -52,7 +52,7 @@
       <a href="#join" data-tab="join"><span lang="nb">Bli med</span><span lang="en">How to join</span></a>
       <a href="#players" data-tab="players"><span lang="nb">Spillere og info</span><span lang="en">Players &amp; info</span></a>
       <a href="#map" data-tab="map"><span lang="nb">Kart</span><span lang="en">Map</span></a>
-      <a href="#auction" data-tab="auction"><span lang="nb">Auksjonshus</span><span lang="en">Auction house</span></a>
+      <a href="#auction" data-tab="auction"><span lang="nb">Auksjonshall</span><span lang="en">Auction Hall</span></a>
     </div>
     <button class="mc-lang" id="mc-lang" type="button" aria-label="Language / Språk">
       <span lang="nb">English</span><span lang="en">Norsk</span>
@@ -767,20 +767,24 @@
     </div>
   </section>
 
-  <!-- ============================== AUCTION HOUSE ============================== -->
+  <!-- ============================== THE AUCTION HALL (ORK Core, 19 Dec 2026) ============================== -->
   <section class="mc-view" data-view="auction" hidden>
     <div class="mc-wrap mc-wrap--narrow">
       <header class="mc-hall">
         <p class="mc-kicker"><span lang="nb">Markedet i Låvendell</span><span lang="en">The market of Låvendell</span></p>
-        <h2><span lang="nb">Auksjonshuset</span><span lang="en">The auction house</span></h2>
+        <h2><span lang="nb">Auksjonshallen</span><span lang="en">The Auction Hall</span></h2>
       </header>
-      <p class="mc-empty" id="ah-none"><span lang="nb">Ingen data fra auksjonshuset ennå.</span><span lang="en">No auction house data yet.</span></p>
+      <p class="mc-empty" id="ah-none"><span lang="nb">Ingen data fra auksjonshallen ennå.</span><span lang="en">No Auction Hall data yet.</span></p>
       <section class="mc-ahbox" id="ah" hidden>
-                <p class="mc-center" lang="nb">Det som ligger ute til salgs i Låvendell nå. Pris i Numismatics-mynter. Kjøp og selg i spillet.</p>
-        <p class="mc-center" lang="en">What is for sale in Låvendell right now. Prices in Numismatics coins. Buy and sell in game.</p>
-        <div class="mc-ah-tools"><label class="mc-search"><span aria-hidden="true">&#9906;</span><input type="search" id="ah-search" placeholder="Søk / Search" aria-label="Search the auction house"></label></div>
+        <p class="mc-center" lang="nb">Det som er ute på auksjon i Låvendell nå, i Numismatics-mynter. Gi bud og legg ut ting i spillet med /auction, fra hvor som helst.</p>
+        <p class="mc-center" lang="en">What is up for auction in Låvendell right now, in Numismatics coins. Bid and put things up in game with /auction, from anywhere.</p>
+        <div class="mc-ah-tools"><label class="mc-search"><span aria-hidden="true">&#9906;</span><input type="search" id="ah-search" placeholder="Søk / Search" aria-label="Search the Auction Hall"></label></div>
         <div class="mc-ah-list" id="ah-list"></div>
         <p class="mc-small mc-center" id="ah-count"></p>
+        <div id="ah-soldbox" hidden>
+          <h3 class="mc-rule"><span lang="nb">Nylig solgt</span><span lang="en">Recently sold</span></h3>
+          <div class="mc-ah-list" id="ah-sold"></div>
+        </div>
       </section>
     </div>
   </section>

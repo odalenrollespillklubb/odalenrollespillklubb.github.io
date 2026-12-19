@@ -274,7 +274,8 @@
     ['merchants', "Merchants' Guild", 'Kjøpmannslauget', '⚖'],
     ['wayguard', 'Wayguard', 'Wayguard', '⚔'],
     ['granary', 'Granary', 'Kornlageret', '✿'],
-    ['ironworks', 'Ironworks', 'Jernverket', '⚒']];
+    ['ironworks', 'Ironworks', 'Jernverket', '⚒'],
+    ['pathfinders', "Pathfinders' Lodge", 'Stifinnerlosjen', '⚑']];
   var RANKS = ['Initiate', 'Journeyman', 'Veteran', 'Master'];
   var RANKS_NB = { Initiate: 'Lærling', Journeyman: 'Svenn', Veteran: 'Veteran', Master: 'Mester' };
   var STATS = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
@@ -737,6 +738,9 @@
       sec.appendChild(sc);
     }
 
+    // skill trees: points spent and earned in each Pufferfish tree, and the life trees' levels (19 Dec 2026)
+    if (p.skills && p.skills.length) skillTrees(section(r, t('Ferdighetstrær', 'Skill trees')), p.skills);
+
     // purse: the Numismatics bank (exact, unless the player hid it with /orkstats web bank off)
     if (typeof p.bank === 'number') {
       var ps = section(r, t('Pungen', 'The purse'));
@@ -825,6 +829,71 @@
     if (foot.length) r.appendChild(el('p', 'mc-sheet-foot', foot.join(' · ')));
     box.appendChild(r);
   }
+  // Skill trees on the character sheet: Paths of the Dale and Feats as big tiles, the life trees as a row of five
+  var TREES = {
+    'ork:paths': ['Paths of the Dale', 'Dalens stier', '⚜'],
+    'ork:feats': ['Feats', 'Bragder', '★'],
+    'ork:mining': ['Mining', 'Gruvedrift', '⛏'],
+    'ork:woodcutting': ['Woodcutting', 'Tømmerhogst', '♣'],
+    'ork:farming': ['Farming', 'Jordbruk', '⚘'],
+    'ork:fishing': ['Fishing', 'Fiske', '⚓'],
+    'ork:cooking': ['Cooking', 'Matlaging', '♨']
+  };
+  var LIFE_MAX = 50;
+
+  function treeBar(pct) {
+    var bar = el('div', 'mc-sk-bar'), fill = el('i');
+    fill.style.setProperty('--w', Math.max(0, Math.min(100, pct)).toFixed(1) + '%');
+    bar.appendChild(fill);
+    return bar;
+  }
+
+  function skillTrees(sec, list) {
+    var main = el('div', 'mc-sk-grid'), life = el('div', 'mc-sk-lifes');
+    list.forEach(function (s) {
+      var info = TREES[s.id] || [s.name || s.id, s.name || s.id, '✦'];
+      var name = lang === 'nb' ? info[1] : info[0];
+      var spent = s.spent || 0, total = s.total || 0, left = s.left || 0;
+      if (typeof s.level === 'number') {
+        // a life tree: levels from its own work, one point per level
+        var d = el('div', 'mc-sk-life');
+        d.appendChild(el('span', 'mc-sk-icon', sym(info[2])));
+        d.appendChild(el('span', 'mc-sk-name', name));
+        var lv = el('div', 'mc-sk-life-lv');
+        lv.appendChild(el('small', '', t('Nivå ', 'Level ')));
+        lv.appendChild(el('b', '', s.level));
+        d.appendChild(lv);
+        d.appendChild(treeBar(100 * s.level / LIFE_MAX));
+        d.appendChild(el('span', 'mc-sk-sub', t(spent + ' av ' + total + ' poeng brukt', spent + ' of ' + total + ' points spent')));
+        var tip = name + ': ' + t('nivå ', 'level ') + s.level + t(' av ', ' of ') + LIFE_MAX;
+        if (s.xpNext > 0) tip += ', ' + fmtNum(s.xp) + ' / ' + fmtNum(s.xpNext) + t(' XP til neste nivå', ' XP to the next level');
+        tip += '. ' + t('Noder: ', 'Nodes: ') + (s.nodes || 0) + ' / ' + (s.nodesTotal || 0);
+        if (left > 0) tip += '. ' + t(left + ' poeng ubrukt', left + ' points unspent');
+        d.title = tip;
+        life.appendChild(d);
+        return;
+      }
+      var m = el('div', 'mc-sk');
+      var head = el('div', 'mc-sk-head');
+      head.appendChild(el('span', 'mc-sk-icon', sym(info[2])));
+      head.appendChild(el('span', 'mc-sk-name', name));
+      m.appendChild(head);
+      var big = el('div', 'mc-sk-big');
+      big.appendChild(el('b', '', spent));
+      big.appendChild(el('span', '', t('av ' + total + ' poeng brukt', 'of ' + total + ' points spent')));
+      m.appendChild(big);
+      m.appendChild(treeBar(total > 0 ? 100 * spent / total : 0));
+      var meta = el('div', 'mc-sk-meta');
+      meta.appendChild(el('span', '', t('Noder ', 'Nodes ') + (s.nodes || 0) + ' / ' + (s.nodesTotal || 0)));
+      if (typeof s.classNodes === 'number' && s.classNodes > 0) meta.appendChild(el('span', '', t('Klassenoder ', 'Class nodes ') + s.classNodes));
+      if (left > 0) meta.appendChild(el('span', 'is-unspent', t(left + ' ubrukt', left + ' unspent')));
+      m.appendChild(meta);
+      main.appendChild(m);
+    });
+    if (main.childNodes.length) sec.appendChild(main);
+    if (life.childNodes.length) sec.appendChild(life);
+  }
+
   function section(parent, title) {
     var s = el('section', 'mc-sec');
     s.appendChild(el('h3', 'mc-sec-title', title));
@@ -1295,7 +1364,7 @@
     box.style.touchAction = 'none';
     draw();
   }
-  // ---------- the auction house (auction.json from ORK Core's web export) ----------
+  // ---------- the Auction Hall (auction.json from ORK Core's web export: open lots and the last sales) ----------
   var auction = null, ahQuery = '';
   function loadAuction() {
     getJson('auction.json').then(function (a) {
@@ -1318,12 +1387,14 @@
         (l.item.id || '').toLowerCase().indexOf(q) >= 0;
     });
     $('ah-count').textContent = auction.listings.length
-      ? fmtNum(auction.listings.length) + t(' varer til salgs', ' items for sale') + ' · ' + t('oppdatert ', 'updated ') + ago(auction.generated)
+      ? fmtNum(auction.listings.length) + (auction.hall ? t(' på auksjon', (auction.listings.length === 1 ? ' lot' : ' lots') + ' up for auction')
+        : t(' varer til salgs', ' items for sale')) + ' · ' + t('oppdatert ', 'updated ') + ago(auction.generated)
       : '';
+    renderSales(q);
     if (!rows.length) {
       list.appendChild(el('p', 'mc-ah-empty', auction.listings.length ? t('Ingen treff.', 'Nothing matches.')
-        : t('Ingen varer til salgs akkurat nå. Bruk en Auction House-blokk i spillet for å legge ut noe.',
-          'Nothing for sale right now. Use an Auction House in game to list something.')));
+        : t('Ingen varer til salgs akkurat nå. Åpne Auksjonshallen i spillet (/auction) for å legge ut noe.',
+          'Nothing for sale right now. Open the Auction Hall in game (/auction) to put something up.')));
       return;
     }
     rows.forEach(function (l) {
@@ -1341,9 +1412,48 @@
       var pr = el('div', 'mc-ah-price');
       pr.appendChild(coinRow(Math.round(l.price), 'is-small'));
       var sp = Math.round(l.price);
-      pr.appendChild(el('small', '', fmtNum(sp) + (sp === 1 ? ' spur' : ' spurs') + (l.quantity > 1 ? t(' per stk.', ' each') : '')));
+      if (auction.hall) {
+        // the Auction Hall: the price is for the whole lot, and it is a bid, not a fixed price
+        var how = l.bids ? t('høyeste bud · ', 'top bid · ') + l.bids + (l.bids === 1 ? t(' bud', ' bid') : t(' bud', ' bids'))
+          : t('startpris', 'starting price');
+        if (l.buyNow) how += ' · ' + t('kjøp nå ', 'buy now ') + fmtNum(l.buyNow);
+        pr.appendChild(el('small', '', fmtNum(sp) + (sp === 1 ? ' spur' : ' spurs') + ' · ' + how));
+      } else {
+        pr.appendChild(el('small', '', fmtNum(sp) + (sp === 1 ? ' spur' : ' spurs') + (l.quantity > 1 ? t(' per stk.', ' each') : '')));
+      }
       d.appendChild(pr);
       itemTipOn(d, l.item);
+      list.appendChild(d);
+    });
+  }
+  // what sold lately (lots that went unsold are not in the export): price, and bought outright or after how many bids
+  function renderSales(q) {
+    var box = $('ah-soldbox'), list = $('ah-sold');
+    if (!box || !list) return;
+    var sales = (auction.sales || []).filter(function (s) {
+      if (!s.item) return false;
+      if (!q) return true;
+      return (s.item.name || '').toLowerCase().indexOf(q) >= 0 || (s.item.id || '').toLowerCase().indexOf(q) >= 0;
+    }).slice(0, 24);
+    list.innerHTML = '';
+    box.hidden = !sales.length;
+    sales.forEach(function (s) {
+      var d = el('div', 'mc-ah-row mc-ah-row--sold');
+      d.appendChild(itemIcon(s.item));
+      var mid = el('div', 'mc-ah-mid');
+      var nm = el('b', 'mc-ah-name', s.item.name || s.item.id);
+      if (s.item.color) nm.style.color = s.item.color;
+      mid.appendChild(nm);
+      mid.appendChild(el('small', '', '×' + fmtNum(s.quantity || 1) + (s.time ? ' · ' + t('solgt ', 'sold ') + ago(s.time) : '')));
+      d.appendChild(mid);
+      var pr = el('div', 'mc-ah-price');
+      var sp = Math.round(s.price || 0);
+      pr.appendChild(coinRow(sp, 'is-small'));
+      var how = s.kind === 'buynow' ? t('kjøpt direkte', 'bought outright')
+        : (s.bids || 0) + ((s.bids || 0) === 1 ? t(' bud', ' bid') : t(' bud', ' bids'));
+      pr.appendChild(el('small', '', fmtNum(sp) + (sp === 1 ? ' spur' : ' spurs') + ' · ' + how));
+      d.appendChild(pr);
+      itemTipOn(d, s.item);
       list.appendChild(d);
     });
   }

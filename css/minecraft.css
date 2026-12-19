@@ -960,6 +960,8 @@ body.mc-page {
 .mc-ah-name { font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mc-ah-mid small, .mc-ah-price small { color: var(--muted, #a99bb5); font-size: 13px; }
 .mc-ah-price { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+#ah-soldbox { margin-top: 34px; }
+.mc-ah-row--sold { background: rgba(20, 15, 26, .55); border-style: dashed; }
 .mc-ah-empty { grid-column: 1 / -1; text-align: center; color: var(--muted, #a99bb5); padding: 18px; }
 
 /* ---------- one player: the character sheet ---------- */
@@ -1120,7 +1122,7 @@ body.mc-page {
 .mc-score.is-neg em { background: #b65a4a; color: #fff; }
 
 /* guild banners with rank pips */
-.mc-guilds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.mc-guilds { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .mc-guild {
   --c1: #7a1410; --c2: #3e0806;
   position: relative;
@@ -1133,6 +1135,7 @@ body.mc-page {
 .mc-guild[data-g="wayguard"]  { --c1: #1d5c99; --c2: #0c2a49; }
 .mc-guild[data-g="granary"]   { --c1: #7a6a14; --c2: #3a3006; }
 .mc-guild[data-g="ironworks"] { --c1: #4a4f58; --c2: #1e2126; }
+.mc-guild[data-g="pathfinders"] { --c1: #2f5d3a; --c2: #12261a; }
 .mc-guild-icon { display: block; font: 26px/1 Georgia, 'Segoe UI Symbol', serif; color: var(--gold-hi); text-shadow: 0 0 10px rgba(247, 220, 142, .5); }
 .mc-guild-name { display: block; margin: 6px 0 4px; font: 700 13px/1.2 var(--f-head); letter-spacing: .04em; color: #fbefd5; min-height: 2.4em; }
 .mc-guild-rank { display: block; font: 700 15px/1.2 var(--f-head); color: var(--gold-hi); }
@@ -1163,6 +1166,38 @@ body.mc-page {
 .mc-ring-dial b { display: block; font: 700 20px/1 var(--f-pixel); color: var(--gold-hi); }
 .mc-ring-dial small { display: block; margin-top: 2px; font: 500 11px/1 var(--f-pixel); color: var(--text-dim); }
 .mc-ring > span { font: 700 12px/1.25 var(--f-head); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+
+/* skill trees: two big tiles (Paths of the Dale, Feats), then the five life trees */
+.mc-sk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.mc-sk, .mc-sk-life {
+  position: relative;
+  padding: 14px 16px 12px;
+  background: var(--stone-noise), linear-gradient(180deg, #2c2433, #17121c);
+  border: 1px solid rgba(214, 166, 72, .28);
+  border-radius: 3px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .35);
+  transition: border-color .2s;
+}
+.mc-sk:hover, .mc-sk-life:hover { border-color: rgba(214, 166, 72, .6); }
+.mc-sk-head { display: flex; align-items: center; gap: 10px; }
+.mc-sk-icon { font: 24px/1 Georgia, 'Segoe UI Symbol', serif; color: var(--gold-hi); text-shadow: 0 0 10px rgba(247, 220, 142, .45); }
+.mc-sk-name { font: 700 14px/1.2 var(--f-head); letter-spacing: .05em; color: #fbefd5; }
+.mc-sk-big { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 8px; }
+.mc-sk-big b { font: 700 30px/1 var(--f-pixel); color: var(--gold-hi); }
+.mc-sk-big span { font: 500 13px/1.2 var(--f-pixel); color: var(--text-dim); }
+.mc-sk-bar { height: 8px; background: rgba(255, 255, 255, .07); border-radius: 4px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(214, 166, 72, .2); }
+.mc-sk-bar i { display: block; height: 100%; width: var(--w, 0%); background: linear-gradient(90deg, var(--gold), var(--gold-hi)); animation: mc-sk-grow 1.2s var(--ease-out) both; }
+@keyframes mc-sk-grow { from { width: 0; } }
+.mc-sk-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font: 500 12px/1.3 var(--f-pixel); color: var(--text-dim); }
+.mc-sk-meta .is-unspent { color: var(--gold-hi); }
+.mc-sk-lifes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.mc-sk-life { padding: 12px 10px 10px; text-align: center; cursor: default; }
+.mc-sk-life .mc-sk-icon, .mc-sk-life .mc-sk-name { display: block; }
+.mc-sk-life .mc-sk-name { margin-top: 6px; font-size: 12px; }
+.mc-sk-life-lv { margin: 6px 0 7px; }
+.mc-sk-life-lv small { font: 500 11px/1 var(--f-pixel); color: var(--text-dim); }
+.mc-sk-life-lv b { font: 700 24px/1 var(--f-pixel); color: var(--gold-hi); }
+.mc-sk-sub { display: block; margin-top: 7px; font: 500 11px/1.25 var(--f-pixel); color: var(--text-dim); }
 
 /* stats ledger */
 .mc-ledger { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
@@ -1197,6 +1232,9 @@ body.mc-page {
   .mc-plaque { flex-wrap: wrap; justify-content: center; }
   .mc-scores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mc-guilds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mc-guild[data-g="pathfinders"] { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
+  .mc-sk-grid { grid-template-columns: 1fr; }
+  .mc-sk-lifes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mc-facts { grid-template-columns: repeat(2, 1fr); }
   .mc-totals { grid-template-columns: repeat(2, 1fr); }
   .mc-boards { grid-template-columns: 1fr; }

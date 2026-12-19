@@ -4,7 +4,7 @@ window.ORK_ORIGINS = {
   "ability": [
    {
     "d": "A burst of wind throws creatures within 5 blocks into the air. Never affects players. 20 s cooldown.",
-    "t": "Gust"
+    "t": "Updraft"
    }
   ],
   "desc": "Touched by the Elemental Plane of Air, air genasi are restless and light as a breeze, with hair that never lies still.",
@@ -115,7 +115,7 @@ window.ORK_ORIGINS = {
   "desc": "A fierce warrior who fights on instinct and fury. Tough as old roots.",
   "feature": {
    "d": "+2 attack damage, +10 % knockback resistance.",
-   "t": "Rage"
+   "t": "Primal Fury"
   },
   "icon": "barbarian",
   "id": "class_barbarian",
@@ -177,7 +177,7 @@ window.ORK_ORIGINS = {
   "desc": "A storyteller and musician whose songs carry real magic. Every party needs one.",
   "feature": {
    "d": "Learn Gust (Thunderwave) as an innate spell. +5 % spell power, +0.5 luck.",
-   "t": "Bardic Inspiration"
+   "t": "Thunderous Verse"
   },
   "icon": "bard",
   "id": "class_bard",
@@ -219,7 +219,7 @@ window.ORK_ORIGINS = {
    },
    {
     "d": "Villagers give you better prices.",
-    "t": "Silver Tongue"
+    "t": "Honeyed Words"
    }
   ],
   "weakness": [
@@ -296,7 +296,7 @@ window.ORK_ORIGINS = {
   "desc": "No class and no special training, just you. Pick this if you'd rather not take a class. You get no class powers or drawbacks, but a few extra skill points along the way. No saving-throw proficiencies.",
   "feature": {
    "d": "+10 % experience gained, +10 % block breaking speed, +2 % movement speed.",
-   "t": "Jack of All Trades"
+   "t": "Common Grit"
   },
   "icon": "commoner",
   "id": "class_commoner",
@@ -307,7 +307,7 @@ window.ORK_ORIGINS = {
   "perk": [
    {
     "d": "+1 skill point at ORK levels 5, 10, 15 and 20.",
-    "t": "Jack of All Trades"
+    "t": "Self-Taught"
    }
   ],
   "saves": [],
@@ -830,7 +830,7 @@ window.ORK_ORIGINS = {
   "traits": [
    {
     "d": "10% chance to avoid an attack completely.",
-    "t": "Lucky"
+    "t": "Halfling Luck"
    },
    {
     "d": "You get hungry 25% slower.",
@@ -1029,7 +1029,7 @@ window.ORK_ORIGINS = {
   "perk": [
    {
     "d": "+25% Exploration ORK XP.",
-    "t": "Natural Explorer"
+    "t": "Far Strider"
    }
   ],
   "saves": [
@@ -1074,7 +1074,7 @@ window.ORK_ORIGINS = {
   "ability": [
    {
     "d": "Turn invisible for 8 seconds, with Speed II for 4 seconds. 90 s cooldown.",
-    "t": "Cunning Action"
+    "t": "Vanish"
    }
   ],
   "desc": "A quick and clever scoundrel who strikes from the shadows.",
@@ -1144,7 +1144,7 @@ window.ORK_ORIGINS = {
   "desc": "Magic runs in your blood. Raw, wild and powerful.",
   "feature": {
    "d": "Learn Scorch as an innate spell. +5 % spell power, +5 % cast speed.",
-   "t": "Font of Magic"
+   "t": "Innate Sorcery"
   },
   "icon": "sorcerer",
   "id": "class_sorcerer",
@@ -1191,7 +1191,7 @@ window.ORK_ORIGINS = {
   "weakness": [
    {
     "d": "10% weaker against spells.",
-    "t": "Wild Magic"
+    "t": "Unstable Weave"
    }
   ]
  },
@@ -1295,7 +1295,7 @@ window.ORK_ORIGINS = {
   "desc": "You made a pact with a mysterious patron, trading a promise for power.",
   "feature": {
    "d": "Learn Ray of Siphoning as an innate spell. +8 % eldritch spell power.",
-   "t": "Pact Magic"
+   "t": "Eldritch Invocation"
   },
   "icon": "warlock",
   "id": "class_warlock",
@@ -1404,7 +1404,7 @@ window.ORK_ORIGINS = {
   "desc": "A scholar of the arcane who learned magic through long nights of study.",
   "feature": {
    "d": "Learn Ray of Frost as an innate spell. +10 % mana regeneration.",
-   "t": "Arcane Recovery"
+   "t": "Arcane Tradition"
   },
   "icon": "wizard",
   "id": "class_wizard",
