@@ -53,7 +53,7 @@ window.ORK_ORIGINS = {
   "casting": "INT",
   "desc": "An inventor who mixes arcane sparks with gears and tools. At home at the workbench and among Create's machines.",
   "feature": {
-   "d": "Learn Firecracker as an innate spell. +10 % block breaking speed, +5 % spell power.",
+   "d": "Learn Firecracker as an innate spell. Overdrive (your class ability) also gives you 12 hearts of absorption for 30 s. +15 % block breaking speed, +8 % spell power.",
    "t": "Infuse Item"
   },
   "icon": "artificer",
@@ -79,12 +79,12 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Explosive Cannon",
-    "d": "Arcane cannons and blasts. +10 % spell power, +10 % arrow damage.",
+    "d": "Eldritch Cannon: in combat, an arcane cannon at your side shoots the nearest creature within 10 blocks for 1d6 + INT every 2 s. +15 % spell power, +15 % arrow damage.",
     "t": "Artillerist"
    },
    {
     "cap": "Perfected Armor",
-    "d": "A suit of arcane armour. +2 armor, +1 armor toughness, +2 hearts.",
+    "d": "Guardian Armour: creatures you hit in melee turn on you, and you take 15 % less damage. +2 armor, +1 armor toughness.",
     "t": "Armorer"
    }
   ],
@@ -114,8 +114,8 @@ window.ORK_ORIGINS = {
   ],
   "desc": "A fierce warrior who fights on instinct and fury. Tough as old roots.",
   "feature": {
-   "d": "+2 attack damage, +10 % knockback resistance.",
-   "t": "Primal Fury"
+   "d": "You take 30 % less damage from arrows and explosions. +1 armor.",
+   "t": "Danger Sense"
   },
   "icon": "barbarian",
   "id": "class_barbarian",
@@ -139,13 +139,13 @@ window.ORK_ORIGINS = {
   ],
   "subs": [
    {
-    "cap": "Mindless Rage",
-    "d": "Frenzied fury. +8 % attack speed, +1 attack damage.",
+    "cap": "Unbridled Fury",
+    "d": "Rage also gives you Quickness I for 20 s. While raging, your melee hits heal you 2 hearts (once a second). +8 % attack speed.",
     "t": "Path of the Berserker"
    },
    {
     "cap": "Totemic Attunement",
-    "d": "Spirit of the bear. +3 hearts, +1 armor toughness.",
+    "d": "The bear spirit: while raging you take another 25 % less damage. +4 hearts, +1 armor toughness.",
     "t": "Path of the Totem Warrior"
    }
   ],
@@ -176,13 +176,13 @@ window.ORK_ORIGINS = {
   "casting": "CHA",
   "desc": "A storyteller and musician whose songs carry real magic. Every party needs one.",
   "feature": {
-   "d": "Learn Gust (Thunderwave) as an innate spell. +5 % spell power, +0.5 luck.",
+   "d": "Learn Gust (Thunderwave) as an innate spell. Your songs reach 1 block further. +8 % spell power.",
    "t": "Thunderous Verse"
   },
   "icon": "bard",
   "id": "class_bard",
   "kind": "class",
-  "kit": "Copper spell book.",
+  "kit": "Copper spell book and a Windsong Lyre.",
   "name": "Bard",
   "order": 2,
   "perk": [
@@ -203,12 +203,12 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Peerless Skill",
-    "d": "Secrets of every tradition. +8 % spell power, +5 % cooldown reduction.",
+    "d": "Secrets of every tradition. +12 % spell power, +6 % cooldown reduction. Your bardic songs reach 2 blocks further and their curses bite one step deeper.",
     "t": "College of Lore"
    },
    {
     "cap": "Battle Magic",
-    "d": "Songs on the battlefield. +1 attack damage, +2 armor.",
+    "d": "Songs on the battlefield. +2 attack damage, +2 armor. Your bardic songs strike 25 % harder.",
     "t": "College of Valor"
    }
   ],
@@ -220,6 +220,10 @@ window.ORK_ORIGINS = {
    {
     "d": "Villagers give you better prices.",
     "t": "Honeyed Words"
+   },
+   {
+    "d": "Play an instrument and your song fights: every 1.5 seconds it strikes the monsters around you and helps you and your friends. Play for 5 seconds and close the instrument: you roll Performance and your party gets the Song's Blessing, which lasts through the next fight. Choose the song in the song wheel (G): Song of Rest first, then Rousing Air, War Drums and Dread Dirge as your Bard level grows (Bard nodes in the Classes tab). From Bard level 9 you weave two songs into one, from 17 all four. Your songs grow stronger with every 5 levels.",
+    "t": "Bardic Songs"
    }
   ],
   "weakness": [
@@ -239,7 +243,7 @@ window.ORK_ORIGINS = {
   "casting": "WIS",
   "desc": "A servant of the gods who heals friends and drives back the undead.",
   "feature": {
-   "d": "Learn Guiding Bolt as an innate spell. +8 % holy spell power.",
+   "d": "Learn Guiding Bolt as an innate spell. Healing Word (your class ability) also sears every creature within 6 blocks for 2d6 + WIS. +12 % holy spell power.",
    "t": "Channel Divinity"
   },
   "icon": "cleric",
@@ -265,12 +269,12 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Supreme Healing",
-    "d": "The power of healing. +10 % healing received, +5 % holy spell power.",
+    "d": "Healing Word heals everyone it reaches for another 10 % of their max health. +15 % healing received.",
     "t": "Life Domain"
    },
    {
     "cap": "Corona of Light",
-    "d": "Radiance and fire. +8 % holy and fire spell power.",
+    "d": "Warding Flare: a creature that hits you is dazed for 2 s and glows (once every 10 s, not bosses). +12 % holy and fire spell power.",
     "t": "Light Domain"
    }
   ],
@@ -295,7 +299,7 @@ window.ORK_ORIGINS = {
   "ability": [],
   "desc": "No class and no special training, just you. Pick this if you'd rather not take a class. You get no class powers or drawbacks, but a few extra skill points along the way. No saving-throw proficiencies.",
   "feature": {
-   "d": "+10 % experience gained, +10 % block breaking speed, +2 % movement speed.",
+   "d": "+15 % experience gained, +15 % block breaking speed, +3 % movement speed.",
    "t": "Common Grit"
   },
   "icon": "commoner",
@@ -315,12 +319,12 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Hero of the Dale",
-    "d": "A champion of common people. +3 hearts, +1 attack damage.",
+    "d": "A champion of common people: your hits deal another 25 % while an ally is near. +6 hearts, +2 attack damage.",
     "t": "Folk Hero"
    },
    {
     "cap": "Masterwork",
-    "d": "A master of a trade. +15 % block breaking speed, +1 block reach.",
+    "d": "Well-kept edges: your weapon hits deal 15 % more. +25 % block breaking speed, +1 block reach.",
     "t": "Guild Artisan"
    }
   ],
@@ -380,13 +384,13 @@ window.ORK_ORIGINS = {
   "casting": "WIS",
   "desc": "A keeper of the wild places who draws power from nature itself.",
   "feature": {
-   "d": "Learn Root (Entangle) as an innate spell. +8 % nature spell power.",
+   "d": "Learn Root (Entangle) as an innate spell. Your spell hits slow creatures for 3 s. +12 % nature spell power.",
    "t": "Wild Magic of the Dale"
   },
   "icon": "druid",
   "id": "class_druid",
   "kind": "class",
-  "kit": "Copper spell book and 4 cooked chicken.",
+  "kit": "Copper spell book, 4 cooked chicken and a Collar Tag of Total Recall: put it on your first tamed companion and it can't die, only fall into a recall orb until you let it out.",
   "name": "Druid",
   "order": 4,
   "perk": [
@@ -406,12 +410,12 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Nature's Sanctuary",
-    "d": "Magic of the land itself. +8 % nature spell power, +5 % mana regeneration.",
+    "d": "Your spell hits poison creatures for 4 s. +12 % nature spell power, +8 % mana regeneration.",
     "t": "Circle of the Land"
    },
    {
     "cap": "Elemental Wild Shape",
-    "d": "Wild shape in body, not form. +3 hearts, +1 attack damage.",
+    "d": "Barkskin also gives Strength I and 8 hearts of absorption for 10 s. +6 hearts, +2 attack damage.",
     "t": "Circle of the Moon"
    }
   ],
@@ -572,7 +576,7 @@ window.ORK_ORIGINS = {
   ],
   "desc": "A trained soldier, master of weapons and armour. Reliable in any fight.",
   "feature": {
-   "d": "+1 combat roll, +2 armor, +5 % attack speed.",
+   "d": "Second Wind (your class ability) also gives Quickness II and Speed I for 8 s. +1 combat roll, +2 armor.",
    "t": "Action Surge"
   },
   "icon": "fighter",
@@ -598,12 +602,12 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Superior Critical",
-    "d": "Raw might. +5 % critical chance, +10 % critical damage.",
+    "d": "Your melee hits have a 10 % chance to become critical hits. +8 % critical chance, +15 % critical damage.",
     "t": "Champion"
    },
    {
     "cap": "Relentless",
-    "d": "Tactics and manoeuvres. +2 armor pierce, +5 % attack speed.",
+    "d": "Trip Attack: every 6 s, a melee hit knocks the creature back and slows it (Slowness III, 2 s). +2 armor pierce.",
     "t": "Battle Master"
    }
   ],
@@ -893,7 +897,7 @@ window.ORK_ORIGINS = {
   "casting": "WIS",
   "desc": "A disciplined warrior who turns body and spirit into a weapon.",
   "feature": {
-   "d": "+5 % dodge chance, +5 % attack speed, +1 combat roll.",
+   "d": "Flurry of Blows: your empty-hand hits have a 33 % chance to strike again for 100 % damage. +6 % dodge chance, +1 combat roll.",
    "t": "Ki"
   },
   "icon": "monk",
@@ -919,12 +923,12 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Quivering Palm",
-    "d": "Perfect strikes. +1 attack damage, +5 % attack speed.",
+    "d": "Every 4 s, an empty-hand hit throws the creature back and slows it (Slowness II, 2 s). +2 attack damage.",
     "t": "Way of the Open Hand"
    },
    {
     "cap": "Cloak of Shadows",
-    "d": "Stealth and darkness. +5 % dodge chance, +5 % critical chance.",
+    "d": "Your hits from Hidden or invisibility deal 60 % more. +6 % dodge chance, +8 % critical chance.",
     "t": "Way of Shadow"
    }
   ],
@@ -955,7 +959,7 @@ window.ORK_ORIGINS = {
   "casting": "CHA",
   "desc": "A holy knight bound by a sacred oath to protect the innocent.",
   "feature": {
-   "d": "Learn Fortify as an innate spell. +5 % holy spell power, +2 armor.",
+   "d": "Learn Fortify as an innate spell. Your hits on undead deal 30 % more. +2 armor.",
    "t": "Divine Sense"
   },
   "icon": "paladin",
@@ -981,12 +985,12 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Holy Nimbus",
-    "d": "Honour and protection. +3 hearts, +5 % spell resistance.",
+    "d": "For 8 s after Divine Smite, your melee hits deal another 30 % and make creatures glow. +4 hearts, +8 % spell resistance.",
     "t": "Oath of Devotion"
    },
    {
     "cap": "Avenging Angel",
-    "d": "Punish the wicked. +1 attack damage, +5 % critical chance.",
+    "d": "Divine Smite marks every creature within 8 blocks for 8 s: marked creatures take 15 % more damage from players. +2 attack damage.",
     "t": "Oath of Vengeance"
    }
   ],
@@ -1017,7 +1021,7 @@ window.ORK_ORIGINS = {
   "casting": "WIS",
   "desc": "A hunter and tracker who knows every trail. Deadly with a bow.",
   "feature": {
-   "d": "Learn Arrow Volley as an innate spell. +10 % arrow velocity.",
+   "d": "Learn Arrow Volley as an innate spell. Your arrows deal 15 % more. +15 % arrow velocity.",
    "t": "Hunter's Volley"
   },
   "icon": "ranger",
@@ -1044,12 +1048,12 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Stand Against the Tide",
-    "d": "Bane of great foes. +10 % arrow damage, +5 % critical chance.",
+    "d": "Colossus Slayer: once a second, a weapon hit on a wounded creature deals an extra 1d8. +8 % critical chance.",
     "t": "Hunter"
    },
    {
     "cap": "Share Spells",
-    "d": "A bond with the beasts. +10 % summon damage, +2 hearts.",
+    "d": "Your pets go for whatever you hit, and the collar enchantments on them work one level higher. +15 % summon and pet damage, your pets take 15 % less damage, +4 hearts.",
     "t": "Beast Master"
    }
   ],
@@ -1079,7 +1083,7 @@ window.ORK_ORIGINS = {
   ],
   "desc": "A quick and clever scoundrel who strikes from the shadows.",
   "feature": {
-   "d": "Hide (sneak for a Stealth roll) even while enemies are watching you. +3 % dodge chance, +1 combat roll.",
+   "d": "Hide (sneak for a Stealth roll) even while enemies are watching you. +4 % dodge chance, +1 combat roll.",
    "t": "Cunning Action"
   },
   "icon": "rogue",
@@ -1107,18 +1111,18 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Thief's Reflexes",
-    "d": "Quick hands, quicker feet. +5 % movement speed, +1 luck.",
+    "d": "Your hits from Hidden or invisibility deal 40 % more. +6 % movement speed, +1 luck.",
     "t": "Thief"
    },
    {
     "cap": "Death Strike",
-    "d": "Strike first, strike true. +5 % critical chance, +10 % critical damage.",
+    "d": "Your hits on a creature that is still unhurt deal another 45 %. +8 % critical chance, +15 % critical damage.",
     "t": "Assassin"
    }
   ],
   "traits": [
    {
-    "d": "With a light weapon (dagger, rapier, short sword...) or a bow, hit a foe that hasn't noticed you, while you're Hidden, or while an ally stands next to it: extra d6s, once per foe every 6 seconds. 1d6 at level 1, one more every second level.",
+    "d": "With a light weapon (dagger, rapier, short sword...), a bow, or a thrown dagger, knife or shuriken, hit a foe that hasn't noticed you, while you're Hidden, or while an ally stands next to it: extra d6s, once per foe every 6 seconds. 1d6 at level 1, one more every second level.",
     "t": "Sneak Attack"
    },
    {
@@ -1143,7 +1147,7 @@ window.ORK_ORIGINS = {
   "casting": "CHA",
   "desc": "Magic runs in your blood. Raw, wild and powerful.",
   "feature": {
-   "d": "Learn Scorch as an innate spell. +5 % spell power, +5 % cast speed.",
+   "d": "Learn Scorch as an innate spell. +8 % spell power, +6 % cast speed.",
    "t": "Innate Sorcery"
   },
   "icon": "sorcerer",
@@ -1169,12 +1173,12 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Draconic Presence",
-    "d": "Dragon blood. +10 % fire spell power, +2 armor.",
+    "d": "Your spell hits set creatures alight for 3 s. +15 % fire spell power, +2 armor.",
     "t": "Draconic Bloodline"
    },
    {
     "cap": "Controlled Chaos",
-    "d": "Chaos in the weave. +8 % spell power, +0.5 luck.",
+    "d": "Your spell hits have a 10 % chance to set off a Wild Surge (fire, a bolt from the sky, a ward, healing...). +12 % spell power, +1 luck.",
     "t": "Wild Magic"
    }
   ],
@@ -1294,7 +1298,7 @@ window.ORK_ORIGINS = {
   "casting": "CHA",
   "desc": "You made a pact with a mysterious patron, trading a promise for power.",
   "feature": {
-   "d": "Learn Ray of Siphoning as an innate spell. +8 % eldritch spell power.",
+   "d": "Learn Ray of Siphoning as an innate spell. Your spells deal 15 % more. +12 % eldritch spell power.",
    "t": "Eldritch Invocation"
   },
   "icon": "warlock",
@@ -1320,12 +1324,12 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Hurl Through Hell",
-    "d": "A pact with the burning planes. +10 % fire spell power, +2 hearts.",
+    "d": "Every kill gives 4 hearts of absorption, up to 20. +15 % fire spell power, +4 hearts.",
     "t": "The Fiend"
    },
    {
     "cap": "Dark Delirium",
-    "d": "A pact with the fey. +5 % dodge chance, +10 % nature spell power.",
+    "d": "Every 15 s, a spell hit beguiles the creature: dazed for 3 s (not bosses). +6 % dodge chance, +15 % nature spell power.",
     "t": "The Archfey"
    }
   ],
@@ -1403,7 +1407,7 @@ window.ORK_ORIGINS = {
   "casting": "INT",
   "desc": "A scholar of the arcane who learned magic through long nights of study.",
   "feature": {
-   "d": "Learn Ray of Frost as an innate spell. +10 % mana regeneration.",
+   "d": "Learn Ray of Frost as an innate spell. Your spells deal 15 % more. +15 % mana regeneration.",
    "t": "Arcane Tradition"
   },
   "icon": "wizard",
@@ -1429,12 +1433,12 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Overchannel",
-    "d": "Raw elemental force. +10 % spell power.",
+    "d": "Raw elemental force: your spells deal 25 % more. +15 % spell power.",
     "t": "School of Evocation"
    },
    {
     "cap": "Spell Resistance",
-    "d": "Wards and protection. +10 % spell resistance, +2 armor.",
+    "d": "Magic Missile also gives you 8 hearts of absorption for 20 s. +15 % spell resistance, +2 armor.",
     "t": "School of Abjuration"
    }
   ],

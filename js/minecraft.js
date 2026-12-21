@@ -10,8 +10,12 @@
   var DATA = 'https://tirco.github.io/ork-mc-data/';      // where push-stats.ps1 publishes (ends with /)
   var qs = new URLSearchParams(location.search);
   if (qs.get('data')) DATA = qs.get('data');               // ?data=/test/ for a local preview
-  var PROFILE_ZIP_HD = '';                                 // links to the newest CurseForge profile zips ('' = hidden),
-  var PROFILE_ZIP_LITE = '';                               // made by client_profiles/make_editions.py
+  // the newest CurseForge profile zips ('' = the download buttons stay hidden), made by client_profiles/make_export.py
+  // and make_editions.py and uploaded as a GitHub release of Tirco/ork-modpack (client_profiles/README.md)
+  var PACK_VERSION = 'Alpha-0.05';
+  var PACK_SIZE_MB = 35;
+  var PROFILE_ZIP_HD = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.05/ORK-HD-Alpha-0.05.zip';
+  var PROFILE_ZIP_LITE = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.05/ORK-Lite-Alpha-0.05.zip';
   var LAUNCH = '';                                         // fallback opening time if status.json has none, e.g. '2027-01-15T18:00:00+01:00'
   var OPEN_DAYS = 7;                                       // "the gates are open" shows this long after the opening
   var TZ = 'Europe/Oslo';
@@ -145,11 +149,17 @@
   });
 
   // ---------- profile zip link and missing screenshots ----------
-  [['zip-link-hd', PROFILE_ZIP_HD], ['zip-link-lite', PROFILE_ZIP_LITE]].forEach(function (z) {
-    var a = $(z[0]);
-    if (!a) return;
-    if (z[1]) a.href = z[1]; else a.parentNode.style.display = 'none';
+  var zips = { hd: PROFILE_ZIP_HD, lite: PROFILE_ZIP_LITE };
+  all('[data-zip]').forEach(function (a) {
+    var url = zips[a.getAttribute('data-zip')];
+    if (url) { a.href = url; a.title = url.split('/').pop(); }
+    else (a.closest('[data-zip-box]') || a).style.display = 'none';
   });
+  all('[data-zip-box]').forEach(function (box) {   // the top box hides when neither edition has a link
+    if (!PROFILE_ZIP_HD && !PROFILE_ZIP_LITE) box.style.display = 'none';
+  });
+  all('[data-pack-version]').forEach(function (e) { e.textContent = PACK_VERSION; });
+  all('[data-pack-size]').forEach(function (e) { e.textContent = PACK_SIZE_MB + ' MB'; });
   all('.mc-shot img').forEach(function (img) {
     function gone() { img.parentNode.classList.add('is-missing'); }
     img.addEventListener('error', gone);
@@ -305,7 +315,7 @@
     var box = $('pl-roster');
     var q = ($('pl-search').value || '').trim().toLowerCase();
     var list = players.filter(function (p) {
-      return !q || [p.name, p.race, p['class'], p.title].join(' ').toLowerCase().indexOf(q) >= 0;
+      return !q || [p.name, p.race, classNames(p), p.title].join(' ').toLowerCase().indexOf(q) >= 0;
     });
     var asc = sortKey === 'name';
     list.sort(function (a, b) {
@@ -328,7 +338,7 @@
       var ct = (p.cosmetics || {}).title;
       if (ct && ct.text) tx.appendChild(mcText(ct.text, 'mc-pc-title is-cosmetic', 'span'));
       else if (p.title) tx.appendChild(el('span', 'mc-pc-title', p.title));
-      tx.appendChild(el('span', 'mc-pc-line', [p.race, p['class']].filter(Boolean).join(' · ') || t('Ingen rase valgt ennå', 'No race chosen yet')));
+      tx.appendChild(el('span', 'mc-pc-line', [p.race, classNames(p)].filter(Boolean).join(' · ') || t('Ingen rase valgt ennå', 'No race chosen yet')));
       var seen = el('span', 'mc-pc-seen' + (p.online ? ' is-online' : ''), p.online ? t('Pålogget nå', 'Online now') : t('Sist sett ', 'Last seen ') + ago(p.lastSeen));
       tx.appendChild(seen);
       a.appendChild(tx);
@@ -430,9 +440,27 @@
   // ---------- race and class window ----------
   // window.ORK_ORIGINS comes from js/minecraft-origins.js (design/website/build_origins.py). Power texts are English.
   var tipOpen = null;
-  function originChip(name) {
+  // The classes a player holds (21 Dec 2026, Morten: the website should show multiclassing), from the Classes tab's
+  // nodes per class in players.json: own class first, then every other class with a node bought. The nodes held in a
+  // class are its class level (a full class is 20).
+  function heldClasses(p) {
+    var own = p['class'] || '', per = null;
+    (p.skills || []).forEach(function (s) { if (s && s.id === 'ork:classes' && s.classes) per = s.classes; });
+    var out = [];
+    if (own) out.push({ name: own, nodes: per ? (per[own.toLowerCase()] || 0) : 0 });
+    if (per) Object.keys(per).sort(function (a, b) { return per[b] - per[a]; }).forEach(function (k) {
+      if (k.toLowerCase() !== own.toLowerCase() && per[k] > 0) out.push({ name: k.charAt(0).toUpperCase() + k.slice(1), nodes: per[k] });
+    });
+    return out;
+  }
+
+  function classNames(p) {
+    return heldClasses(p).map(function (c) { return c.name; }).join(' / ');
+  }
+
+  function originChip(name, label) {
     var o = (window.ORK_ORIGINS || {})[name];
-    if (!o) return el('span', 'mc-chip', name);
+    if (!o) return el('span', 'mc-chip', label || name);
     var wrap = el('span', 'mc-origin');
     var b = el('button', 'mc-chip mc-chip-origin');
     b.type = 'button';
@@ -443,7 +471,7 @@
       ic.alt = '';
       b.appendChild(ic);
     }
-    b.appendChild(document.createTextNode(name));
+    b.appendChild(document.createTextNode(label || name));
     var tip = originCard(o);
     wrap.appendChild(b);
     wrap.appendChild(tip);
@@ -702,7 +730,15 @@
     }
     var line = el('div', 'mc-sheet-line');
     if (p.race) line.appendChild(originChip(p.race));
-    if (p['class']) line.appendChild(originChip(p['class']));
+    var held = heldClasses(p);
+    if (held.length > 1) {
+      // multiclassed: every class with its class level, D&D style ("Fighter 12", "Wizard 5")
+      held.forEach(function (c) {
+        var chip = originChip(c.name, c.name + ' ' + c.nodes);
+        chip.title = t('Klassenivå: noder i Klasser-treet (en hel klasse er 20)', 'Class level: nodes held in the Classes tab (a full class is 20)');
+        line.appendChild(chip);
+      });
+    } else if (p['class']) line.appendChild(originChip(p['class']));
     line.appendChild(el('span', 'mc-chip' + (p.online ? ' is-online' : ''), p.online ? t('Pålogget nå', 'Online now') : t('Sist sett ', 'Last seen ') + ago(p.lastSeen)));
     hd.appendChild(line);
     r.appendChild(hd);
@@ -831,6 +867,7 @@
   }
   // Skill trees on the character sheet: Paths of the Dale and Feats as big tiles, the life trees as a row of five
   var TREES = {
+    'ork:classes': ['Classes', 'Klasser', '⚔'],
     'ork:paths': ['Paths of the Dale', 'Dalens stier', '⚜'],
     'ork:feats': ['Feats', 'Bragder', '★'],
     'ork:mining': ['Mining', 'Gruvedrift', '⛏'],
@@ -884,8 +921,14 @@
       m.appendChild(big);
       m.appendChild(treeBar(total > 0 ? 100 * spent / total : 0));
       var meta = el('div', 'mc-sk-meta');
-      meta.appendChild(el('span', '', t('Noder ', 'Nodes ') + (s.nodes || 0) + ' / ' + (s.nodesTotal || 0)));
-      if (typeof s.classNodes === 'number' && s.classNodes > 0) meta.appendChild(el('span', '', t('Klassenoder ', 'Class nodes ') + s.classNodes));
+      if (s.classes && typeof s.classes === 'object') {
+        // the Classes tab (20 Dec 2026): nodes per class, a full class is 20
+        Object.keys(s.classes).forEach(function (k) {
+          meta.appendChild(el('span', '', k.charAt(0).toUpperCase() + k.slice(1) + ' ' + s.classes[k] + ' / 20'));
+        });
+      } else {
+        meta.appendChild(el('span', '', t('Noder ', 'Nodes ') + (s.nodes || 0) + ' / ' + (s.nodesTotal || 0)));
+      }
       if (left > 0) meta.appendChild(el('span', 'is-unspent', t(left + ' ubrukt', left + ' unspent')));
       m.appendChild(meta);
       main.appendChild(m);
