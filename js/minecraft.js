@@ -12,10 +12,10 @@
   if (qs.get('data')) DATA = qs.get('data');               // ?data=/test/ for a local preview
   // the newest CurseForge profile zips ('' = the download buttons stay hidden), made by client_profiles/make_export.py
   // and make_editions.py and uploaded as a GitHub release of Tirco/ork-modpack (client_profiles/README.md)
-  var PACK_VERSION = 'Alpha-0.05';
-  var PACK_SIZE_MB = 35;
-  var PROFILE_ZIP_HD = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.05/ORK-HD-Alpha-0.05.zip';
-  var PROFILE_ZIP_LITE = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.05/ORK-Lite-Alpha-0.05.zip';
+  var PACK_VERSION = 'Alpha-0.07';
+  var PACK_SIZE_MB = 38;
+  var PROFILE_ZIP_HD = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.07/ORK-HD-Alpha-0.07.zip';
+  var PROFILE_ZIP_LITE = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.07/ORK-Lite-Alpha-0.07.zip';
   var LAUNCH = '';                                         // fallback opening time if status.json has none, e.g. '2027-01-15T18:00:00+01:00'
   var OPEN_DAYS = 7;                                       // "the gates are open" shows this long after the opening
   var TZ = 'Europe/Oslo';
@@ -97,7 +97,7 @@
   $('mc-lang').addEventListener('click', function () { setLang(lang === 'nb' ? 'en' : 'nb'); });
 
   // ---------- views (hash routing) ----------
-  var ALIASES = { install: 'join', keys: 'join', controls: 'join', 'step-curseforge': 'join', 'step-zip': 'join', rules: 'about', features: 'about',
+  var ALIASES = { install: 'join', keys: 'join', controls: 'join', 'step-curseforge': 'join', 'step-zip': 'join', 'step-memory': 'join', help: 'join', rules: 'about', features: 'about',
     skilltree: 'about', status: 'players', ah: 'auction', market: 'auction' };
   var VIEWS = { gate: 1, about: 1, join: 1, players: 1, player: 1, map: 1, auction: 1 };
   var sheetName = null;
@@ -181,7 +181,7 @@
   function renderStatus() {
     var now = Date.now();
     var restart = status && status.nextRestart > now ? status.nextRestart : nextOslo(5);
-    var echo = status && status.nextEchoReset > now ? status.nextEchoReset : nextOslo(5, 1);
+    var echo = status && status.nextEchoReset > now ? status.nextEchoReset : null; // every three days since 21 Dec 2026: no weekday to guess
     setText('restart', restart ? countdown(restart) : '-', restart ? fmtTime(restart) : '');
     setText('echo', echo ? countdown(echo) : '-', echo ? fmtTime(echo) : '');
     var state = 'down', title, msg = '', short = '', online = '-', names = '';
@@ -1304,6 +1304,17 @@
         var x = sx(v.x), z = sz(v.z);
         if (x < -80 || z < -20 || x > w + 80 || z > h + 20) return;
         ctx.globalAlpha = 1;
+        if (v.outpost) {
+          // a Wayguard outpost (23 Dec 2026): a blue shield, named at every zoom
+          ctx.fillStyle = '#5b9bd5'; ctx.strokeStyle = 'rgba(10, 8, 16, .9)'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(x - 6, z - 7); ctx.lineTo(x + 6, z - 7); ctx.lineTo(x + 6, z);
+          ctx.quadraticCurveTo(x + 6, z + 5, x, z + 8); ctx.quadraticCurveTo(x - 6, z + 5, x - 6, z); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#f3ead2'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(x, z - 4); ctx.lineTo(x, z + 4); ctx.moveTo(x - 3, z - 1); ctx.lineTo(x + 3, z - 1); ctx.stroke();
+          label(v.name, x, z - 17, view.bpp > 3 ? 12 : 14, '#bfe3ff');
+          return;
+        }
         ctx.fillStyle = '#f7dc8e'; ctx.strokeStyle = 'rgba(10, 8, 16, .9)'; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(x, z - 5); ctx.lineTo(x + 5, z); ctx.lineTo(x, z + 5); ctx.lineTo(x - 5, z); ctx.closePath();
         ctx.fill(); ctx.stroke();
@@ -1354,6 +1365,8 @@
       (mapVillages || []).forEach(function (v) {
         if (!vh && Math.hypot(bx - v.x, bz - v.z) <= Math.max(48, 7 * view.bpp)) vh = v;
       });
+      if (vh && vh.outpost) return t('Vaktvernets utpost i ', 'The Wayguard outpost at ') + vh.name
+          + t(': her tar du på deg oppdrag', ': guild contracts are signed here');
       if (vh && !hit) return placeName(vh.name);
       if (hit && isTown(c, hit)) return t('Låvendell', 'Låvendell');
       if (hit && hit.kind === 'server') {
