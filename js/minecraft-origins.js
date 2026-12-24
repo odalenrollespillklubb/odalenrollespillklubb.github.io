@@ -120,7 +120,7 @@ window.ORK_ORIGINS = {
   "icon": "barbarian",
   "id": "class_barbarian",
   "kind": "class",
-  "kit": "Stone axe and 8 cooked beef.",
+  "kit": "Stone axe (Unbreaking III) and 8 cooked beef.",
   "name": "Barbarian",
   "order": 1,
   "perk": [
@@ -377,7 +377,7 @@ window.ORK_ORIGINS = {
  "Druid": {
   "ability": [
    {
-    "d": "Cast Oakskin without using mana. It grows with you: spell level 1, +1 every 5 ORK levels. 90 s cooldown.",
+    "d": "Cast Oakskin for half its usual mana (13 to 28). It grows with you: spell level 1, +1 every 5 ORK levels. 90 s cooldown. Without enough mana nothing is cast and no cooldown starts.",
     "t": "Barkskin"
    }
   ],
@@ -582,7 +582,7 @@ window.ORK_ORIGINS = {
   "icon": "fighter",
   "id": "class_fighter",
   "kind": "class",
-  "kit": "Iron sword and 8 bread.",
+  "kit": "Iron sword (Unbreaking III) and 8 bread.",
   "name": "Fighter",
   "order": 5,
   "perk": [
@@ -602,7 +602,7 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Superior Critical",
-    "d": "Your melee hits have a 10 % chance to become critical hits. +8 % critical chance, +15 % critical damage.",
+    "d": "Your melee hits have a 5 % chance to become critical hits. +8 % critical chance, +10 % critical damage.",
     "t": "Champion"
    },
    {
@@ -631,7 +631,7 @@ window.ORK_ORIGINS = {
  "Fire Genasi": {
   "ability": [
    {
-    "d": "Hurl a firebolt without using mana. It grows with you: spell level 1, +1 every 5 ORK levels. 8 s cooldown.",
+    "d": "Hurl a firebolt for half its usual mana (5 to 8). It grows with you: spell level 1, +1 every 5 ORK levels. 8 s cooldown. Without enough mana nothing is cast and no cooldown starts.",
     "t": "Produce Flame"
    }
   ],
@@ -843,7 +843,7 @@ window.ORK_ORIGINS = {
   ],
   "weakness": [
    {
-    "d": "You are small, with 0.5 block less reach.",
+    "d": "You are small: a quarter block less reach against creatures. Building and using blocks are as for anyone.",
     "t": "Small Stature"
    }
   ]
@@ -897,7 +897,7 @@ window.ORK_ORIGINS = {
   "casting": "WIS",
   "desc": "A disciplined warrior who turns body and spirit into a weapon.",
   "feature": {
-   "d": "Flurry of Blows: your empty-hand hits have a 33 % chance to strike again for 100 % damage. +6 % dodge chance, +1 combat roll.",
+   "d": "Flurry of Blows: your Monk strikes have a 25 % chance to strike again for 100 % damage. +6 % dodge chance, +1 combat roll.",
    "t": "Ki"
   },
   "icon": "monk",
@@ -923,7 +923,7 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Quivering Palm",
-    "d": "Every 4 s, an empty-hand hit throws the creature back and slows it (Slowness II, 2 s). +2 attack damage.",
+    "d": "Every 4 s, a Monk strike throws the creature back and slows it (Slowness II, 2 s). +1 attack damage.",
     "t": "Way of the Open Hand"
    },
    {
@@ -952,7 +952,7 @@ window.ORK_ORIGINS = {
  "Paladin": {
   "ability": [
    {
-    "d": "Cast Divine Smite without using mana. It grows with you: spell level 1, +1 every 5 ORK levels. 30 s cooldown.",
+    "d": "Cast Divine Smite for half its usual mana (15 to 38). It grows with you: spell level 1, +1 every 5 ORK levels. 30 s cooldown. Without enough mana nothing is cast and no cooldown starts.",
     "t": "Divine Smite"
    }
   ],
@@ -965,7 +965,7 @@ window.ORK_ORIGINS = {
   "icon": "paladin",
   "id": "class_paladin",
   "kind": "class",
-  "kit": "Iron sword.",
+  "kit": "Iron sword (Unbreaking III).",
   "name": "Paladin",
   "order": 7,
   "perk": [
@@ -1089,7 +1089,7 @@ window.ORK_ORIGINS = {
   "icon": "rogue",
   "id": "class_rogue",
   "kind": "class",
-  "kit": "Iron dagger.",
+  "kit": "Iron dagger (Unbreaking III).",
   "name": "Rogue",
   "order": 9,
   "perk": [
@@ -1140,7 +1140,7 @@ window.ORK_ORIGINS = {
  "Sorcerer": {
   "ability": [
    {
-    "d": "Cast Firebolt without using mana. It grows with you: spell level 1, +1 every 5 ORK levels. 5 s cooldown.",
+    "d": "Cast Firebolt for half its usual mana (5 to 8). It grows with you: spell level 1, +1 every 5 ORK levels. 5 s cooldown. Without enough mana nothing is cast and no cooldown starts.",
     "t": "Innate Firebolt"
    }
   ],
@@ -1291,14 +1291,14 @@ window.ORK_ORIGINS = {
  "Warlock": {
   "ability": [
    {
-    "d": "Cast Eldritch Blast without using mana. It grows with you: spell level 1, +1 every 5 ORK levels. Each beam that hits deals 1d10 + your CHA modifier, raised by your spell power. 4 s cooldown.",
+    "d": "Cast Eldritch Blast for a quarter of its usual mana (23 to 34). It grows with you: spell level 1, +1 every 5 ORK levels. Each beam that hits deals 1d10 + your CHA modifier, raised by your spell power. 7 s cooldown. Without enough mana nothing is cast and no cooldown starts.",
     "t": "Eldritch Blast"
    }
   ],
   "casting": "CHA",
   "desc": "You made a pact with a mysterious patron, trading a promise for power.",
   "feature": {
-   "d": "Learn Ray of Siphoning as an innate spell. Your spells deal 15 % more. +12 % eldritch spell power.",
+   "d": "Learn Ray of Siphoning as an innate spell; it hits twice as hard for you. Your spells deal 15 % more. +12 % eldritch spell power.",
    "t": "Eldritch Invocation"
   },
   "icon": "warlock",
@@ -1324,7 +1324,7 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Hurl Through Hell",
-    "d": "Every kill gives 4 hearts of absorption, up to 20. +15 % fire spell power, +4 hearts.",
+    "d": "Every kill gives 2 hearts of absorption, up to 10. +15 % fire spell power.",
     "t": "The Fiend"
    },
    {
@@ -1400,7 +1400,7 @@ window.ORK_ORIGINS = {
  "Wizard": {
   "ability": [
    {
-    "d": "Cast Magic Missile without using mana. It grows with you: spell level 1, +1 every 5 ORK levels. 4 s cooldown.",
+    "d": "Cast Magic Missile for half its usual mana (5 to 8). It grows with you: spell level 1, +1 every 5 ORK levels. 4 s cooldown. Without enough mana nothing is cast and no cooldown starts.",
     "t": "Magic Missile"
    }
   ],
