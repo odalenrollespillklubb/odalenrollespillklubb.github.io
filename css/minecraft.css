@@ -654,6 +654,67 @@ body.mc-page {
 .mc-tree-figure figcaption { margin-top: 14px; font-size: 15px; font-style: italic; color: var(--text-dim); }
 @keyframes mc-spin { to { transform: rotate(360deg); } }
 
+/* the classes ring beside the main tree (24 Dec 2026): picture left, text right */
+.mc-tree--flip .mc-tree-figure { order: -1; }
+.mc-tree--flip .mc-tree-figure img { animation-direction: reverse; }
+
+/* ---------- two ways to live in the Dale (24 Dec 2026, Morten: fighting is optional) ---------- */
+.mc-ways { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; align-items: stretch; }
+.mc-way {
+  position: relative;
+  padding: 26px 28px 24px;
+  border-radius: 3px;
+  border: 1px solid rgba(214, 166, 72, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 14px 30px rgba(0, 0, 0, .4);
+}
+.mc-way--out { background: var(--stone-noise), linear-gradient(160deg, #23283a, var(--stone) 75%); }
+.mc-way--home {
+  background: var(--stone-noise), radial-gradient(ellipse at 18% 100%, rgba(232, 128, 40, .28), transparent 60%),
+              linear-gradient(160deg, #3a2a1c, var(--stone) 80%);
+  border-color: rgba(240, 160, 70, .45);
+}
+.mc-way-glyph {
+  float: right;
+  display: grid; place-items: center;
+  width: 50px; height: 50px; margin: -4px -4px 8px 14px;
+  font: 26px/1 Georgia, 'Segoe UI Symbol', serif;
+  color: var(--gold-hi);
+  background: radial-gradient(circle at 35% 30%, #4a3c2a, #1c160f);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--gold), 0 0 0 4px #1b140b, 0 0 22px rgba(240, 150, 60, .35);
+}
+.mc-way h4 { margin: 0 0 10px; font: 700 23px/1.25 var(--f-head); letter-spacing: .03em; color: var(--gold-hi); }
+.mc-way p { margin: 0 0 12px; font-size: 17px; color: var(--text); }
+.mc-way ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.mc-way li { position: relative; padding: 5px 0 5px 26px; font-size: 16px; line-height: 1.45; color: var(--text); }
+.mc-way li::before { content: "\2766"; position: absolute; left: 2px; top: 5px; color: #f0a046; }
+.mc-way--out li::before { content: "\2694"; color: #8fb4e8; }
+.mc-ways { grid-template-columns: 1fr 1.15fr; }
+.mc-ways-note { max-width: 760px; margin: 18px auto 0; text-align: center; font-style: italic; color: var(--text-dim); }
+
+/* ---------- ORK Core, our own mod ---------- */
+.mc-core {
+  margin: 70px 0 10px;
+  padding: 30px 34px 22px;
+  background: var(--stone-noise), linear-gradient(170deg, #2a2030, var(--stone) 70%);
+  border: 1px solid rgba(214, 166, 72, .4);
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px #0d0a11, 0 0 0 5px rgba(214, 166, 72, .35), 0 24px 50px rgba(0, 0, 0, .5);
+}
+.mc-core-head { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; }
+.mc-core-seal {
+  display: grid; place-items: center;
+  width: 92px; height: 92px;
+  font: 900 24px/1 var(--f-display); letter-spacing: .04em;
+  color: #2a1608;
+  background: radial-gradient(circle at 35% 30%, var(--gold-hi), var(--gold) 55%, var(--gold-lo));
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #1b140b, 0 0 0 5px var(--gold), 0 0 34px rgba(247, 220, 142, .35);
+}
+.mc-core h3 { margin: 4px 0 10px; font: 900 clamp(24px, 3vw, 32px)/1.15 var(--f-head); letter-spacing: .04em; color: var(--gold-hi); }
+.mc-core-head p { margin: 0; font-size: 18px; color: var(--text); }
+.mc-core-list { grid-template-columns: repeat(3, 1fr); margin-top: 24px; }
+
 /* ---------- rules scroll ---------- */
 .mc-scroll { max-width: 860px; margin: 90px auto 0; padding: 18px 50px 34px; }
 .mc-scroll::before, .mc-scroll::after {   /* rolled ends */
@@ -1215,6 +1276,8 @@ body.mc-page {
 /* ---------- smaller screens ---------- */
 @media (max-width: 980px) {
   .mc-info, .mc-tree, .mc-sheet { grid-template-columns: 1fr; }
+  .mc-core-list { grid-template-columns: repeat(2, 1fr); }
+  .mc-ways { grid-template-columns: 1fr; }
   .mc-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mc-stage { position: relative; top: 0; height: 460px; }
   .mc-crest-name { display: none; }
@@ -1239,6 +1302,8 @@ body.mc-page {
   .mc-totals { grid-template-columns: repeat(2, 1fr); }
   .mc-boards { grid-template-columns: 1fr; }
   .mc-branches { grid-template-columns: 1fr; }
+  .mc-core-head { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .mc-core { padding: 24px 20px 18px; }
   .mc-lore, .mc-scroll { padding-left: 24px; padding-right: 24px; }
   .mc-step { padding: 22px 18px 22px 70px; }
   .mc-steps::before { left: 22px; }
