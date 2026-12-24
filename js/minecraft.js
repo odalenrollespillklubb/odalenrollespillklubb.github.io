@@ -16,7 +16,7 @@
   var PACK_SIZE_MB = 38;
   var PROFILE_ZIP_HD = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.09/ORK-HD-Alpha-0.09.zip';
   var PROFILE_ZIP_LITE = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.09/ORK-Lite-Alpha-0.09.zip';
-  var LAUNCH = '';                                         // fallback opening time if status.json has none, e.g. '2027-01-15T18:00:00+01:00'
+  var LAUNCH = '2027-01-01T12:00:00+01:00';                                         // fallback opening time if status.json has none, e.g. '2027-01-15T18:00:00+01:00'
   var OPEN_DAYS = 7;                                       // "the gates are open" shows this long after the opening
   var TZ = 'Europe/Oslo';
   var STALE_MIN = 25;                                      // a status older than this = server unavailable
