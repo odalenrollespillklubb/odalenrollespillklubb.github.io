@@ -1546,6 +1546,44 @@
     }).catch(function () { /* no map yet */ });
   }
 
+  // ---------- pictures ----------
+  (function () {
+    var box = $('mc-gallery');
+    if (!box || !window.HTMLDialogElement) return; // without a dialog the links simply open the picture
+    var pics = [].slice.call(box.querySelectorAll('.mc-pic')), at = 0;
+    var d = document.createElement('dialog');
+    d.className = 'mc-show';
+    d.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure><button type="button" data-go="-1">&#8249;</button>' +
+      '<button type="button" data-go="1">&#8250;</button><button type="button" data-go="0">&#215;</button>';
+    document.body.appendChild(d);
+    function show(i) {
+      at = (i + pics.length) % pics.length;
+      var cap = pics[at].querySelector('.mc-pic-cap span[lang="' + lang + '"]').textContent, img = d.querySelector('img');
+      img.src = pics[at].href;
+      img.alt = cap;
+      d.querySelector('figcaption').textContent = cap;
+      d.querySelector('[data-go="-1"]').setAttribute('aria-label', t('Forrige bilde', 'Previous picture'));
+      d.querySelector('[data-go="1"]').setAttribute('aria-label', t('Neste bilde', 'Next picture'));
+      d.querySelector('[data-go="0"]').setAttribute('aria-label', t('Lukk', 'Close'));
+      if (!d.open) d.showModal();
+    }
+    box.addEventListener('click', function (e) {
+      var a = e.target.closest('.mc-pic');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      show(pics.indexOf(a));
+    });
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) { var g = +b.getAttribute('data-go'); if (g) show(at + g); else d.close(); }
+      else if (e.target === d || e.target.tagName === 'FIGURE') d.close();
+    });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(at - 1);
+      if (e.key === 'ArrowRight') show(at + 1);
+    });
+  })();
+
   // ---------- start ----------
   setLang(lang);
   route();
