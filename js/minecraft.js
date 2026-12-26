@@ -12,10 +12,10 @@
   if (qs.get('data')) DATA = qs.get('data');               // ?data=/test/ for a local preview
   // the newest CurseForge profile zips ('' = the download buttons stay hidden), made by client_profiles/make_export.py
   // and make_editions.py and uploaded as a GitHub release of Tirco/ork-modpack (client_profiles/README.md)
-  var PACK_VERSION = 'Alpha-0.11';
+  var PACK_VERSION = 'Alpha-0.12';
   var PACK_SIZE_MB = 39;
-  var PROFILE_ZIP_HD = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.11/ORK-HD-Alpha-0.11.zip';
-  var PROFILE_ZIP_LITE = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.11/ORK-Lite-Alpha-0.11.zip';
+  var PROFILE_ZIP_HD = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.12/ORK-HD-Alpha-0.12.zip';
+  var PROFILE_ZIP_LITE = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.12/ORK-Lite-Alpha-0.12.zip';
   var LAUNCH = '2027-01-01T12:00:00+01:00';                                         // fallback opening time if status.json has none, e.g. '2027-01-15T18:00:00+01:00'
   var OPEN_DAYS = 7;                                       // "the gates are open" shows this long after the opening
   var TZ = 'Europe/Oslo';
