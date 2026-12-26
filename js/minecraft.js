@@ -12,10 +12,10 @@
   if (qs.get('data')) DATA = qs.get('data');               // ?data=/test/ for a local preview
   // the newest CurseForge profile zips ('' = the download buttons stay hidden), made by client_profiles/make_export.py
   // and make_editions.py and uploaded as a GitHub release of Tirco/ork-modpack (client_profiles/README.md)
-  var PACK_VERSION = 'Alpha-0.12';
-  var PACK_SIZE_MB = 39;
-  var PROFILE_ZIP_HD = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.12/ORK-HD-Alpha-0.12.zip';
-  var PROFILE_ZIP_LITE = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.12/ORK-Lite-Alpha-0.12.zip';
+  var PACK_VERSION = 'Alpha-0.13';
+  var PACK_SIZE_MB = 40;
+  var PROFILE_ZIP_HD = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.13/ORK-HD-Alpha-0.13.zip';
+  var PROFILE_ZIP_LITE = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.13/ORK-Lite-Alpha-0.13.zip';
   var LAUNCH = '2027-01-01T12:00:00+01:00';                                         // fallback opening time if status.json has none, e.g. '2027-01-15T18:00:00+01:00'
   var OPEN_DAYS = 7;                                       // "the gates are open" shows this long after the opening
   var TZ = 'Europe/Oslo';
@@ -1211,11 +1211,16 @@
           img.src = DATA + meta.path.replace('{level}', li).replace('{x}', tt[0]).replace('{z}', tt[1]);
           img.alt = '';
           img.style.position = 'absolute'; img.style.imageRendering = 'pixelated'; img.draggable = false;
+          // the club site's own style keeps every picture inside its box: a tile zoomed past the map's width was squeezed
+          // and left a black gap beside it (26 Dec 2026)
+          img.style.maxWidth = 'none'; img.style.maxHeight = 'none';
           layer.appendChild(img);
         }
         img.style.display = '';
-        img.style.left = sx + 'px'; img.style.top = sz + 'px';
-        img.style.width = px + 'px'; img.style.height = px + 'px';
+        // whole pixels, each tile up to where the next begins: no hairlines between them
+        var x0 = Math.round(sx), z0 = Math.round(sz);
+        img.style.left = x0 + 'px'; img.style.top = z0 + 'px';
+        img.style.width = Math.round(sx + px) - x0 + 'px'; img.style.height = Math.round(sz + px) - z0 + 'px';
       });
       Object.keys(cache).forEach(function (k) { if (!want[k]) cache[k].style.display = 'none'; });
       core.style.left = (spawn[0] - view.x) / view.bpp + w / 2 + 'px';

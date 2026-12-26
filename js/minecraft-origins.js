@@ -1291,14 +1291,14 @@ window.ORK_ORIGINS = {
  "Warlock": {
   "ability": [
    {
-    "d": "Cast Eldritch Blast for a quarter of its usual mana (23 to 34). It grows with you: spell level 1, +1 every 5 ORK levels. Each beam that hits deals 1d10 + your CHA modifier, raised by your spell power. 7 s cooldown. Without enough mana nothing is cast and no cooldown starts.",
+    "d": "Fire a beam of eldritch force: 1d10 + your CHA modifier, raised by your spell power. You get a second beam at ORK level 5, a third at 11 and a fourth at 17. Press the key again within 4 s for each, at the same foe or another. The mana (23 to 34) is paid once, and the 7 s cooldown starts after the last beam. The orbs at the top of the screen show the beams you have left. Without enough mana nothing is cast and no cooldown starts.",
     "t": "Eldritch Blast"
    }
   ],
   "casting": "CHA",
   "desc": "You made a pact with a mysterious patron, trading a promise for power.",
   "feature": {
-   "d": "Learn Ray of Siphoning as an innate spell; it hits twice as hard for you. Your spells deal 15 % more. +12 % eldritch spell power.",
+   "d": "Learn Ray of Siphoning as an innate spell. Ray of Siphoning hits twice as hard for you. Your spells deal 15 % more. +12 % eldritch spell power.",
    "t": "Eldritch Invocation"
   },
   "icon": "warlock",
