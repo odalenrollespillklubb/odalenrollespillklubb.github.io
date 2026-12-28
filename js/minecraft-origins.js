@@ -1027,7 +1027,7 @@ window.ORK_ORIGINS = {
   "icon": "ranger",
   "id": "class_ranger",
   "kind": "class",
-  "kit": "32 arrows and a compass.",
+  "kit": "Bow (Unbreaking III), 32 arrows and a compass.",
   "name": "Ranger",
   "order": 8,
   "perk": [
