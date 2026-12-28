@@ -1309,6 +1309,12 @@
         var x = sx(v.x), z = sz(v.z);
         if (x < -80 || z < -20 || x > w + 80 || z > h + 20) return;
         ctx.globalAlpha = 1;
+        var st = villageState(v), d = 5 + (v.rank > 0 ? v.rank * 0.8 : 0);
+        if (st) {
+          // in trouble: a ring in its colour
+          ctx.strokeStyle = st[1]; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(x, z, d + 5, 0, Math.PI * 2); ctx.stroke();
+        }
         if (v.outpost) {
           // a Wayguard outpost (23 Dec 2026): a blue shield, named at every zoom
           ctx.fillStyle = '#5b9bd5'; ctx.strokeStyle = 'rgba(10, 8, 16, .9)'; ctx.lineWidth = 1.5;
@@ -1320,10 +1326,10 @@
           label(v.name, x, z - 17, view.bpp > 3 ? 12 : 14, '#bfe3ff');
           return;
         }
-        ctx.fillStyle = '#f7dc8e'; ctx.strokeStyle = 'rgba(10, 8, 16, .9)'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(x, z - 5); ctx.lineTo(x + 5, z); ctx.lineTo(x, z + 5); ctx.lineTo(x - 5, z); ctx.closePath();
+        ctx.fillStyle = v.ruin ? '#8f8a80' : v.state === 'fallen' ? '#bfe3ff' : '#f7dc8e'; ctx.strokeStyle = 'rgba(10, 8, 16, .9)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(x, z - d); ctx.lineTo(x + d, z); ctx.lineTo(x, z + d); ctx.lineTo(x - d, z); ctx.closePath();
         ctx.fill(); ctx.stroke();
-        if (view.bpp <= 6) label(v.name, x, z - 14, view.bpp > 3 ? 12 : 14, '#f3ead2');
+        if (view.bpp <= 6) label(v.name, x, z - 14 - (st ? 5 : 0), view.bpp > 3 ? 12 : 14, st ? st[1] : '#f3ead2');
       });
       var hv = c.haven;
       if (hv) {
@@ -1343,6 +1349,70 @@
     function placeName(name) {
       var m = /^Ruins of (.+)$/.exec(name || '');
       return m ? t('Ruinene av ', 'The ruins of ') + m[1] : t('Landsbyen ', 'The village of ') + name;
+    }
+
+    // ---- how a village stands (28 Dec 2026): map/villages.json carries owner, rank, buildings, helpers and state (ORK
+    // Core front/VillageStatus; whoever hides from this site stays unnamed there)
+    var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'], V_RANKS, V_COLD, V_KIND, V_STATES, vLang = null;
+    function vWords() { // the page can change language while the map is open
+      if (vLang === lang) return;
+      vLang = lang;
+      V_RANKS = [t('Grend', 'Hamlet'), t('Bygd', 'Village'), t('By', 'Town'), t('Festning', 'Stronghold')];
+      V_COLD = ['', t('berørt av frost', 'touched by frost'), t('frossen', 'frosted'), t('i Kuldens grep', 'held by the Cold')];
+      V_KIND = {
+        hall: t('Bygdehus', 'Village Hall'), hearth: t('Arne', 'Hearth'), guard_house: t('Vakthus', 'Guard House'), guard_tower: t('Vakttårn', 'Guard Tower'),
+        chapel: t('Ouhs kapell', 'Chapel of Ouh'), tavern: t('Vertshus', 'Tavern'), market: t('Marked', 'Market'), smithy: t('Smie', 'Smithy'),
+        infirmary: t('Sykestue', 'Infirmary'), mill: t('Mølle', 'Mill'), cottage: t('Nybyggerhus', "Settlers' House"), training: t('Treningsplass', 'Training Yard'),
+        stable: t('Stall', 'Stable'), well: t('Brønn', 'Well'), waystone: t('Vardehelligdom', 'Waystone Shrine')
+      };
+      V_STATES = {
+        fallen: ['\u2744', '#bfe3ff', t('Har falt til Kulden', 'Fallen to the Cold')], dragon: ['\u2694', '#ff6b6b', t('En drage er over den', 'A dragon is over it')],
+        siege: ['\u2694', '#ffb07a', t('Beleiret', 'Under siege')], pressed: ['\u2694', '#ff8a5c', t('Hardt presset av Kulden', 'Hard pressed by the Cold')],
+        rift: ['\u2694', '#c08cff', t('Under angrep: en revne står åpen', 'Under attack: a rift is open')],
+        dragon_coming: ['\u2694', '#ffb07a', t('En drage er på vei', 'A dragon is on its way')], scorched: ['\u26A0', '#d9a066', t('Svidd av en drage', 'Scorched by a dragon')],
+        worn: ['\u26A0', '#e6c07b', t('Står, men bygningene er slitte', 'Standing, but its buildings are worn')]
+      };
+    }
+    function villageState(v) { vWords(); return v.state ? V_STATES[v.state] || null : null; }
+    function nearestVillage(bx, bz, reach) {
+      var best = null, bd = reach;
+      (mapVillages || []).forEach(function (v) { var d = Math.hypot(bx - v.x, bz - v.z); if (d <= bd) { bd = d; best = v; } });
+      return best;
+    }
+    function nr(n) { return Number(n || 0).toLocaleString(t('nb-NO', 'en-GB')); }
+    function villageCard(v) {
+      vWords();
+      var out = [];
+      function row(cls) {
+        var e = document.createElement('div'); e.className = cls || '';
+        for (var i = 1; i < arguments.length; i++) e.appendChild(typeof arguments[i] === 'string' ? document.createTextNode(arguments[i]) : arguments[i]);
+        out.push(e); return e;
+      }
+      function bold(s, cls) { var e = document.createElement('b'); e.textContent = s; if (cls) e.className = cls; return e; }
+      row('mc-vt-name', placeName(v.name));
+      var own = v.owner, who = v.outpost ? t('Veivaktens utpost: her tar du på deg oppdrag', 'Wayguard outpost: guild contracts are signed here')
+        : !own ? t('Ingen holder den ennå', "Nobody's yet") : own.server ? t('Holdt åpen av Låvendell', 'Kept open by Låvendell')
+        : own.hidden || !own.name ? t('Holdt av folk som ikke vil vises her', 'Held by people who keep off this map') : t('Holdt av ', 'Held by ') + own.name;
+      if (v.ruin) { row('mc-vt-dim', t('Ingen bor her lenger', 'Nobody lives here any more')); return out; }
+      if (v.rank != null) row('', bold(V_RANKS[v.rank] || '', 'mc-vt-r' + v.rank), (v.walled ? t(' med mur', ', walled') : '')
+        + (v.next ? ' · ' + (v.points || 0) + t(' av ', ' of ') + v.next + t(' poeng til ', ' points to ') + V_RANKS[v.rank + 1].toLowerCase() : ''));
+      if (own || v.outpost || v.rank != null) row('', who);
+      var st = villageState(v);
+      if (st || v.rank != null) row('mc-vt-state', (st ? st[0] + ' ' + st[2] + (v.state === 'siege' && v.days != null ? (v.days <= 1 ? t(', siste dag', ', last day') : ', ' + v.days + t(' dager igjen', ' days left')) : '')
+        : '\u2714 ' + (v.built ? t('Står sterkt', 'Going strong') : t('Fredelig', 'At peace')))).style.color = st ? st[1] : '#7bd88f';
+      if (v.built) row('mc-vt-list', v.built.map(function (b) {
+        return (V_KIND[b[0]] || b[0]) + (b[1] ? ' ' + (ROMAN[b[1]] || b[1]) : '') + (b[3] < 0 ? '' : !b[1] && !b[4] ? ' (' + t('merket opp', 'marked out') + ')' : b[3] > b[1] ? ' (' + t('bygges, ', 'being built, ') + b[4] + ' %)'
+          : b[3] ? ' (' + t('repareres, ', 'repairs, ') + b[4] + ' %)' : b[2] < 100 ? ' (' + t('slitt, ', 'worn, ') + b[2] + ' %)' : '');
+      }).join(', '));
+      else if (v.rank != null) row('mc-vt-dim', t('Ingenting er bygd her ennå', 'Nothing built here yet'));
+      if (v.top && v.top.length) {
+        var nm = function (h) { return h[0] || t('en stille hjelper', 'a quiet helper'); };
+        row('', t('Mest materialer: ', 'Most materials: '), bold(nm(v.top[0])), ' (' + nr(v.top[0][1]) + t(' blokker verdt)', ' blocks\u2019 worth)')
+          + (v.top.length > 1 ? t(', så ', ', then ') + v.top.slice(1).map(function (h) { return nm(h) + ' (' + nr(h[1]) + ')'; }).join(', ') : '')
+          + (v.helpers > v.top.length ? t(' og ', ' and ') + (v.helpers - v.top.length) + t(' til', ' more') : ''));
+      }
+      if (v.cold) row('mc-vt-dim', t('Landet rundt er ', 'The land around it is ') + V_COLD[v.cold]);
+      return out;
     }
 
     function isTown(c, tm) {
@@ -1366,13 +1436,8 @@
         return t('Utenfor verdensgrensen: her slutter dalen', 'Beyond the world border: the Dale ends here');
       var key = Math.floor(bx / 16) + ',' + Math.floor(bz / 16), hit = null;
       (c.teams || []).forEach(function (tm) { if (!hit && tm._set && tm._set[key]) hit = tm; });
-      var vh = null;
-      (mapVillages || []).forEach(function (v) {
-        if (!vh && Math.hypot(bx - v.x, bz - v.z) <= Math.max(48, 7 * view.bpp)) vh = v;
-      });
-      if (vh && vh.outpost) return t('Vaktvernets utpost i ', 'The Wayguard outpost at ') + vh.name
-          + t(': her tar du på deg oppdrag', ': guild contracts are signed here');
-      if (vh && !hit) return placeName(vh.name);
+      var vh = nearestVillage(bx, bz, Math.max(80, 9 * view.bpp));
+      if (vh && !(hit && isTown(c, hit))) return villageCard(vh);
       if (hit && isTown(c, hit)) return t('Låvendell', 'Låvendell');
       if (hit && hit.kind === 'server') {
         // land the server holds out in the dale: since 18 Dec 2026 each village has its own team named after it;
@@ -1384,42 +1449,58 @@
           if (d < nd && d <= 200) { nd = d; nv = v; }
         });
         var pl = own || nv;
-        return pl ? placeName(pl.name) + t(', holdt åpen av Låvendell', ', kept open by Låvendell')
+        return pl ? villageCard(pl)
                   : t('Holdt åpen av Låvendell', 'Kept open by Låvendell');
       }
-      if (hit) return t('Land som tilhører ', 'Land of ') + hit.name;
+      if (hit) {
+        var near = nearestVillage(bx, bz, 240); // the claimed land around a village counts as the village
+        return near && near.owner && near.owner.name === hit.name ? villageCard(near) : t('Land som tilhører ', 'Land of ') + hit.name;
+      }
       var hv = c.haven;
       if (hv && Math.hypot(bx - hv.x, bz - hv.z) <= hv.radius)
         return t('Låvendells trygge sone: ingen monstre', "Låvendell's safe haven: no monsters");
       return null;
     }
-    box.addEventListener('mousemove', function (e) {
-      if (drag) { tip.hidden = true; return; }
+    function showTip(e) {
       var r = box.getBoundingClientRect(), mx = e.clientX - r.left, mz = e.clientY - r.top;
       var bx = view.x + (mx - r.width / 2) * view.bpp, bz = view.z + (mz - r.height / 2) * view.bpp;
       var who = whoAt(bx, bz);
       if (!who) { tip.hidden = true; return; }
-      tip.textContent = who;
+      var card = typeof who !== 'string';
+      tip.classList.toggle('mc-vt', card);
+      tip.textContent = card ? '' : who;
+      if (card) who.forEach(function (n) { tip.appendChild(n); });
       tip.hidden = false;
-      tip.style.left = mx + 14 + 'px'; tip.style.top = mz + 14 + 'px';
+      // on the side of the pointer where there is room
+      var w = tip.offsetWidth, h = tip.offsetHeight;
+      tip.style.left = Math.max(4, mx + 14 + w > r.width ? mx - w - 10 : mx + 14) + 'px';
+      tip.style.top = Math.max(4, mz + 14 + h > r.height ? mz - h - 10 : mz + 14) + 'px';
+    }
+    box.addEventListener('mousemove', function (e) {
+      if (drag) { tip.hidden = true; return; }
+      showTip(e);
     });
     box.addEventListener('mouseleave', function () { tip.hidden = true; });
     mapRedraw = draw;
     var drag = null;
-    box.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY }; box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY }; box.setPointerCapture(e.pointerId); });
     box.addEventListener('pointermove', function (e) {
       if (!drag) return;
+      if (Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) > 8) drag.moved = true;
       view.x -= (e.clientX - drag.x) * view.bpp; view.z -= (e.clientY - drag.y) * view.bpp;
-      drag = { x: e.clientX, y: e.clientY }; draw();
+      drag.x = e.clientX; drag.y = e.clientY; draw();
     });
-    box.addEventListener('pointerup', function () { drag = null; });
+    box.addEventListener('pointerup', function (e) {
+      if (drag && !drag.moved && e.pointerType !== 'mouse') showTip(e); // no hovering on a phone: a tap does it
+      drag = null;
+    });
     box.addEventListener('wheel', function (e) {
       e.preventDefault();
       var r = box.getBoundingClientRect(), mx = e.clientX - r.left - r.width / 2, mz = e.clientY - r.top - r.height / 2;
       var bx = view.x + mx * view.bpp, bz = view.z + mz * view.bpp;
       view.bpp = Math.min(64, Math.max(0.25, view.bpp * (e.deltaY > 0 ? 1.25 : 0.8)));
       view.x = bx - mx * view.bpp; view.z = bz - mz * view.bpp;
-      draw();
+      draw(); if (!tip.hidden) showTip(e);
     }, { passive: false });
     window.addEventListener('resize', draw);
     box.style.touchAction = 'none';
