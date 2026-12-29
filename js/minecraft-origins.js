@@ -1077,7 +1077,7 @@ window.ORK_ORIGINS = {
  "Rogue": {
   "ability": [
    {
-    "d": "Turn invisible for 8 seconds, with Speed II for 4 seconds. 90 s cooldown.",
+    "d": "Turn invisible and Hidden for 8 seconds, with Speed II for 4 seconds, and whatever is after you loses you. 90 s cooldown.",
     "t": "Vanish"
    }
   ],
