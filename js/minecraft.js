@@ -12,10 +12,10 @@
   if (qs.get('data')) DATA = qs.get('data');               // ?data=/test/ for a local preview
   // the newest CurseForge profile zips ('' = the download buttons stay hidden), made by client_profiles/make_export.py
   // and make_editions.py and uploaded as a GitHub release of Tirco/ork-modpack (client_profiles/README.md)
-  var PACK_VERSION = 'Alpha-0.19';
-  var PACK_SIZE_MB = 42;
-  var PROFILE_ZIP_HD = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.19/ORK-HD-Alpha-0.19.zip';
-  var PROFILE_ZIP_LITE = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.19/ORK-Lite-Alpha-0.19.zip';
+  var PACK_VERSION = 'Alpha-0.20';
+  var PACK_SIZE_MB = 43;
+  var PROFILE_ZIP_HD = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.20/ORK-HD-Alpha-0.20.zip';
+  var PROFILE_ZIP_LITE = 'https://github.com/Tirco/ork-modpack/releases/download/alpha-0.20/ORK-Lite-Alpha-0.20.zip';
   var LAUNCH = '2027-01-01T12:00:00+01:00';                                         // fallback opening time if status.json has none, e.g. '2027-01-15T18:00:00+01:00'
   var OPEN_DAYS = 7;                                       // "the gates are open" shows this long after the opening
   var TZ = 'Europe/Oslo';
@@ -1008,13 +1008,13 @@
         return inner;
       }
       var ax = 4 + aw / 2;
-      part(-2, 12, -6, '', [box(4, 12, 4, 0, 16), legacy ? null : box(4, 12, 4, 0, 32, .5)]);                       // right leg
-      part(2, 12, -6, '', [legacy ? box(4, 12, 4, 0, 16) : box(4, 12, 4, 16, 48), legacy ? null : box(4, 12, 4, 0, 48, .5)]); // left leg
+      var legR = part(-2, 12, -6, '', [box(4, 12, 4, 0, 16), legacy ? null : box(4, 12, 4, 0, 32, .5)]);                       // right leg
+      var legL = part(2, 12, -6, '', [legacy ? box(4, 12, 4, 0, 16) : box(4, 12, 4, 16, 48), legacy ? null : box(4, 12, 4, 0, 48, .5)]); // left leg
       var bodyIn = part(0, 18, 0, '', [box(8, 12, 4, 16, 16), legacy ? null : box(8, 12, 4, 16, 32, .5)]);           // body
-      part(-ax, 24, -6, 'is-arm-r', [box(aw, 12, 4, 40, 16), legacy ? null : box(aw, 12, 4, 40, 32, .5)]);           // right arm
-      part(ax, 24, -6, 'is-arm-l', [legacy ? box(aw, 12, 4, 40, 16) : box(aw, 12, 4, 32, 48), legacy ? null : box(aw, 12, 4, 48, 48, .5)]); // left arm
+      var armR = part(-ax, 24, -6, 'is-arm-r', [box(aw, 12, 4, 40, 16), legacy ? null : box(aw, 12, 4, 40, 32, .5)]);           // right arm
+      var armL = part(ax, 24, -6, 'is-arm-l', [legacy ? box(aw, 12, 4, 40, 16) : box(aw, 12, 4, 32, 48), legacy ? null : box(aw, 12, 4, 48, 48, .5)]); // left arm
       var headIn = part(0, 24, 4, 'is-head', [box(8, 8, 8, 0, 0), box(8, 8, 8, 32, 0, 1)]);                       // head and hat
-      addLooks(p, headIn, bodyIn, colors);
+      addLooks(p, { head: [headIn, headIn], body: [bodyIn, bodyIn], arms: [armL, armR], legs: [legL, legR] }, aw / 2 - 1, colors);
     }
 
     // Auto colours for race features come from the skin, as in the game (LookRender): skin tone, hair, horn.
@@ -1062,7 +1062,8 @@
   // window.ORK_LOOKS (js/minecraft-looks.js) holds the same shapes the game draws (design/orkui/make_look_models.py).
   // players.json "looks": { part: { s: style, c: 0xRRGGBB or -1 = Auto } }. Model units: +x = the model's left,
   // y down, -z = the face; CSS here has the same x and y and +z towards the viewer, so z and the x/y turns flip.
-  function addLooks(p, headIn, bodyIn, auto) {
+  // bones: the box holders to hang things on, [left, right]; armX = how far an arm's middle is from its shoulder joint.
+  function addLooks(p, bones, armX, auto) {
     var data = window.ORK_LOOKS, looks = p.looks;
     if (!data || !looks) return;
     Object.keys(looks).forEach(function (id) {
@@ -1072,13 +1073,20 @@
       if (!m) return;
       var col = sel.c >= 0 ? sel.c : lookAuto(m.auto, auto);
       // the model's origin: the neck for the head (4 px under the head's centre), the top of the body (6 px above its centre)
-      var host = el('div', 'mc-look' + (m.anim ? ' is-' + m.anim : ''));
-      host.style.transform = part.bone === 'body' ? 'translate3d(0,' + -6 * PX + 'px,0)' : 'translate3d(0,' + 4 * PX + 'px,0)';
+      var limb = part.bone === 'arms' || part.bone === 'legs';
+      var at = { head: [0, 4], body: [0, -6], arms: [-armX, -4], legs: [0, -6] }[part.bone], on = bones[part.bone];
+      if (!at) return;
+      function hang(side) {
+        var h = el('div', 'mc-look' + (m.anim ? ' is-' + m.anim : ''));
+        h.style.transform = 'translate3d(' + at[0] * side * PX + 'px,' + at[1] * PX + 'px,0)';
+        on[side > 0 ? 0 : 1].appendChild(h);
+        return h;
+      }
+      var host = hang(1), other = limb ? hang(-1) : host;
       m.groups.forEach(function (g) {
-        if (g.mirror) { host.appendChild(lookGroup(g, 1, col, 'is-left')); host.appendChild(lookGroup(g, -1, col, 'is-right')); }
+        if (g.mirror) { host.appendChild(lookGroup(g, 1, col, 'is-left')); other.appendChild(lookGroup(g, -1, col, 'is-right')); }
         else host.appendChild(lookGroup(g, 1, col, g.name === 'left' ? 'is-left' : g.name === 'right' ? 'is-right' : ''));
       });
-      (part.bone === 'body' ? bodyIn : headIn).appendChild(host);
     });
   }
   function lookAuto(from, auto) {
