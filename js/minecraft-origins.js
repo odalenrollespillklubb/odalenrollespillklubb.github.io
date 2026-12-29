@@ -46,7 +46,7 @@ window.ORK_ORIGINS = {
  "Artificer": {
   "ability": [
    {
-    "d": "You and players within 8 blocks get Haste II and Speed I for 3 minutes. 10 min cooldown.",
+    "d": "You and players within 8 blocks get Haste II and Speed I for 3 minutes, and your own turrets within 24 blocks attack twice as fast for 1 minute. 5 min cooldown.",
     "t": "Overdrive"
    }
   ],
@@ -79,7 +79,7 @@ window.ORK_ORIGINS = {
   "subs": [
    {
     "cap": "Explosive Cannon",
-    "d": "Eldritch Cannon: in combat, an arcane cannon at your side shoots the nearest creature within 10 blocks for 1d6 + INT every 2 s. +15 % spell power, +15 % arrow damage.",
+    "d": "Eldritch Cannon: in combat, a small turret unfolds from your back and shoots the nearest creature within 10 blocks for 2d6 + INT every 2 s (3d6 from ORK level 5, 4d6 from level 11, 5d6 from level 17). +15 % spell power, +15 % arrow damage.",
     "t": "Artillerist"
    },
    {
@@ -108,7 +108,7 @@ window.ORK_ORIGINS = {
  "Barbarian": {
   "ability": [
    {
-    "d": "Strength I and Resistance I for 12 seconds. 2 min cooldown.",
+    "d": "Strength I (Strength II from ORK level 11) and Resistance I for 20 seconds. 75 s cooldown.",
     "t": "Rage"
    }
   ],
@@ -169,7 +169,7 @@ window.ORK_ORIGINS = {
  "Bard": {
   "ability": [
    {
-    "d": "You and nearby players gain Regeneration I and Speed I for 10 seconds. 2 min cooldown.",
+    "d": "You and players within 12 blocks get an Inspiration die, a d6: your next 3 hits or rolls add it (each point is 1 damage and 5 % more). It grows to a d8 at ORK level 5, d10 at 10 and d12 at 15. Players within 8 blocks also get Regeneration I and Speed I for 10 seconds. 90 s cooldown.",
     "t": "Bardic Inspiration"
    }
   ],
@@ -296,8 +296,13 @@ window.ORK_ORIGINS = {
   ]
  },
  "Commoner": {
-  "ability": [],
-  "desc": "No class and no special training, just you. Pick this if you'd rather not take a class. You get no class powers or drawbacks, but a few extra skill points along the way. No saving-throw proficiencies.",
+  "ability": [
+   {
+    "d": "For 60 seconds your next roll has advantage, and a blow that would kill you leaves you at 4 hearts instead (once). 3 min cooldown.",
+    "t": "Stubborn Luck"
+   }
+  ],
+  "desc": "No class and no special training, just you and a good deal of luck. Pick this if you'd rather not take a class. You get one ability, no drawbacks and a few extra skill points along the way. No saving-throw proficiencies.",
   "feature": {
    "d": "+15 % experience gained, +15 % block breaking speed, +3 % movement speed.",
    "t": "Common Grit"
@@ -334,7 +339,7 @@ window.ORK_ORIGINS = {
  "Dragonborn": {
   "ability": [
    {
-    "d": "Breathe fire: 3d6 + your CON modifier damage to hostile creatures within 6 blocks, and they burn. One more d6 every 5 ORK levels. Never hits players, pets or villagers. 30 s cooldown.",
+    "d": "Breathe on hostile creatures within 6 blocks: 3d6 + your CON modifier damage. One more d6 every 5 ORK levels. Fire sets them alight; your ancestry (/heritage) can make it frost, lightning or venom. Never hits players, pets or villagers. 30 s cooldown.",
     "t": "Breath Weapon"
    }
   ],
@@ -1014,7 +1019,7 @@ window.ORK_ORIGINS = {
  "Ranger": {
   "ability": [
    {
-    "d": "Creatures within 32 blocks glow for 15 seconds. Never affects players. 60 s cooldown.",
+    "d": "Marks every creature within 32 blocks for 20 seconds: they glow, and your hits hurt them more (30 % and an extra 1d6, growing with your Ranger nodes). Never affects players. 45 s cooldown.",
     "t": "Hunter's Mark"
    }
   ],
